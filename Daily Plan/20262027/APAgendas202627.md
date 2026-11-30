@@ -17,6 +17,55 @@ math: mathjax
 
 <!--- class: christmas--->
 
+<div class='do-now'> 
+ 
+ <div> 
+
+ ### **2026.12.01** AP Physics **Do Now**
+
+ ## You, on the Moon.
+
+ ### What changes — your **mass**, your **weight**, or both?
+
+ </div> 
+
+ </div>
+
+---
+
+# 2026.12.01 **AP Physics**
+
+##### **❓ of the 📅**: If you could stand anywhere in the solar system for ten minutes, where would you go? 🪐
+
+<div class ='columns'>
+
+ <div>
+
+#### 📋 Agenda
+
+0. Do Now
+1. 🥼 [Force of Gravity lab](/Presentations/Forces/talks/Dynamics2026.html#78)
+2. [Equilibrium: $\Sigma \vec{F} = 0$](/Presentations/Forces/talks/Dynamics2026.html#73)
+3. Fan Cart lab: design question
+
+</div>
+
+<div>
+
+### 🎯 Goals
+
+🥅 _Model the force of gravity on an object from its mass_
+
+### 📆 Upcoming
+
+- HW: _**Signs and Components**_ — due Fri 12/4
+- ✅ Quiz 7 **Fri 12/4** — N1L, identifying forces, FBDs, N3L pairs
+
+</div>
+</div>
+
+---
+
 # 2026.11.30 **AP Physics**
 
 ##### **❓ of the 📅**: What is the best Thanksgiving leftover — and is it better cold? 🦃

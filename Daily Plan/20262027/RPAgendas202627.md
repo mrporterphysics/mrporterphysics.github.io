@@ -20,6 +20,55 @@ math: mathjax
 ---
 
 
+<div class='do-now'> 
+
+<div class='columns'>
+<div>
+
+ ###### 4 MINUTES 
+
+ ## You, on the Moon.
+
+ ### What changes — your **mass**, your **weight**, or both?
+
+ </div>
+
+---
+
+# 2026.12.01 **AP Physics**
+
+##### **❓ of the 📅**: If you could stand anywhere in the solar system for ten minutes, where would you go? 🪐
+
+<div class ='columns'>
+
+ <div>
+
+#### 📋 Agenda
+
+0. Do Now
+1. 🥼 [Force of Gravity lab](/Presentations/Forces/talks/Dynamics2026.html#78)
+2. [Equilibrium: $\Sigma \vec{F} = 0$](/Presentations/Forces/talks/Dynamics2026.html#73)
+3. Fan Cart lab: design question
+
+</div>
+
+<div>
+
+### 🎯 Goals
+
+🥅 _Model the force of gravity on an object from its mass_
+
+### 📆 Upcoming
+
+- HW: _**Signs and Components**_ — out today, due Thu 12/3
+- 🥼 Fan Cart lab **Wed 12/2** — full block, both experiments
+- ✅ Quiz 7 **Thu 12/3** — N1L, identifying forces, FBDs, N3L pairs
+
+</div>
+</div>
+
+---
+
 # 2026.11.24 **AP Physics**
 
 ##### **❓ of the 📅**: What Thanksgiving traditions does your family have?
