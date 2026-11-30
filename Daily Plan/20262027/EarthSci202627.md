@@ -14,6 +14,37 @@ math: mathjax
 
 ---
 
+# 2026.11.30 **Earth Science**
+
+##### **❓ of the 📅**: What is the best Thanksgiving leftover — and is it better cold? 🦃
+
+<div class ='columns'>
+
+ <div>
+
+#### 📋 Agenda
+
+1. Finish Mars Lab
+2. Anchor Question — craters on Earth vs. the Moon and Mars
+
+</div>
+
+<div>
+
+### 🎯 Goals
+
+🥅 _Finish the Mars lab, then compare crater density on Earth, the Moon and Mars_
+
+### 📆 Upcoming
+
+- _**Mars written report**_ — due if you did not finish in class
+- Absolute Dating + the Candium lab **Tue 12/1**
+
+</div>
+</div>
+
+---
+
 # 2026.11.24 **Earth Science**
 
 ##### **❓ of the 📅**: What Thanksgiving traditions does your family have?

@@ -15,6 +15,39 @@ math: mathjax
 
 ---
 
+<!--- class: christmas--->
+
+# 2026.11.30 **AP Physics**
+
+##### **❓ of the 📅**: What is the best Thanksgiving leftover — and is it better cold? 🦃
+
+<div class ='columns'>
+
+ <div>
+
+#### 📋 Agenda
+
+1. Finish the monkey FBD/VAD packet
+2. FBD Card Sort
+3. Physics Classroom: Recognizing Forces / Match That FBD
+
+</div>
+
+<div>
+
+### 🎯 Goals
+
+🥅 _Decide whether a force diagram is right, and fix it when it is not_
+
+### 📆 Upcoming
+
+- HW: _**Signs and Components**_
+- ✅ Quiz 7 **Fri 12/4** — N1L, identifying forces, FBDs, N3L pairs
+
+</div>
+</div>
+
+---
 
 # 2026.11.24 **AP Physics**
 
