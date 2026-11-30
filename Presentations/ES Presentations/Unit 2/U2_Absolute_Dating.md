@@ -21,8 +21,10 @@ author: Mr. Porter
   which takes the whole lab with it. The relative half is now
   `U2_Relative_Dating.md` and opens with a stop sign.
 
-  RUNS: the absolute-dating meetings — the Candium lab, the half-life
-  notes block, and the formation / cratering notes block.
+  RUNS: the absolute-dating meetings — the crater opener (slides 1–3),
+  the Candium lab (slides 1–4 only: slide 5 defines half-life and the
+  counting table is Part D's answer), the half-life notes block, and the
+  formation / cratering notes block.
 
   FIXES MADE IN THE SPLIT (all verified against the 2026 Rev. ESSRT):
     * "Page 15 on reference table" -> page 12. The table moved in this
@@ -50,6 +52,51 @@ author: Mr. Porter
 ## Putting a number on a rock
 
 ### Earth & Space Science · Earth's History
+
+---
+
+<!--
+  CRATER OPENER — the unit's anchor phenomenon, added 2026-11-30.
+  Runs with the printed sheet (Crater Opener/ess-u2-crater-opener.pdf):
+  this slide is the stimulus and the links; the See-Think-Wonder is on paper.
+  Do NOT explain the difference here. Erosion / plate tectonics / volcanism
+  is the "cratering record" slide near the end of this deck, days later.
+  The next slide (The question) is the sheet's commit question: board every
+  answer, correct none, photograph it.
+-->
+<!-- _footer: "Earth: confirmed impact craters as reported in *Science*, 2024. Mars: orbital survey catalogs of craters larger than about 1 km." -->
+
+# Same solar system. Same age.
+
+<div class="cards">
+<div class="card">
+
+### 🌍 Earth
+
+# 128
+
+confirmed impact craters — on the **entire** planet
+
+</div>
+<div class="card">
+
+### 🔴 Mars
+
+# 300,000+
+
+impact craters
+
+</div>
+</div>
+
+<div class="question">
+
+**Go and look** — move around, zoom in and out, more than one area:
+[Mars](https://www.google.com/maps/space/mars) · [The Moon](https://www.google.com/maps/space/moon) · Earth: search **Meteor Crater, Arizona** in [Google Maps](https://www.google.com/maps), satellite view
+
+Then **See → Think → Wonder** on your sheet. What do the surfaces *look* like — before you explain anything?
+
+</div>
 
 ---
 

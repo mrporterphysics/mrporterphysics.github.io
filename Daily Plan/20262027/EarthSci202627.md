@@ -14,6 +14,38 @@ math: mathjax
 
 ---
 
+# 2026.12.01 **Earth Science**
+
+##### **❓ of the 📅**: If you could stand anywhere in the solar system for ten minutes, where would you go? 🪐
+
+<div class ='columns'>
+
+ <div>
+
+#### 📋 Agenda
+
+1. Craters on Earth vs. the Moon and Mars
+2. 🥼 Candium Lab — Parts A–D
+
+</div>
+
+<div>
+
+### 🎯 Goals
+
+🥅 _Predict, then model, how a radioactive sample decays — and graph what is left after every shake_
+
+### 📆 Upcoming
+
+- Half-life notes + ESSRT p. 12 **Wed 12/2**
+- 🥼 Candium Lab Parts E–I **Thu 12/3** — lab due at the end of class
+- How the Earth formed **Fri 12/4**
+
+</div>
+</div>
+
+---
+
 # 2026.11.30 **Earth Science**
 
 ##### **❓ of the 📅**: What is the best Thanksgiving leftover — and is it better cold? 🦃
