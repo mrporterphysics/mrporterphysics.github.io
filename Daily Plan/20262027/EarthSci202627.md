@@ -14,6 +14,40 @@ math: mathjax
 
 ---
 
+# 2026.12.02 **Earth Science**
+
+##### **❓ of the 📅**: 
+
+<div class ='columns'>
+
+ <div>
+
+#### 📋 Agenda
+
+0. Do Now: Finish through part D
+1. [Notes on half life](/Presentations/ES%20Presentations/Unit%202/U2_Absolute_Dating.html)
+2. ESSRT page 12
+3. Absolute Dating Practice
+
+</div>
+
+<div>
+
+### 🎯 Goals
+
+🥅 _Name the half-life you read off your own graph, then find any isotope's on the ESSRT_
+
+### 📆 Upcoming
+
+- 🥼 Candium Lab Parts E–I **Thu 12/3** — lab due at the end of class
+- How the Earth formed **Fri 12/4**
+
+</div>
+</div>
+
+---
+
+
 # 2026.12.01 **Earth Science**
 
 ##### **❓ of the 📅**: If you could stand anywhere in the solar system for ten minutes, where would you go? 🪐

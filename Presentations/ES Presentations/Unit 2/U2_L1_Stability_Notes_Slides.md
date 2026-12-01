@@ -5,6 +5,25 @@ paginate: true
 math: mathjax
 ---
 
+<!--
+  ============================================================
+  SUPERSEDED 2026-12-01 -- kept, not deleted.
+
+  Projection companion to the New Visions notes ess-u2-notes-l1 (now in
+  ESS U2/New Visions (superseded)/U2 L1 Guided Notes/). Its schedule is the
+  NV unit's: Notes 1 on Mon 11/30, Notes 4 (the relative-dating principles)
+  on the Reading an Outcrop lab day, which would give away the lab.
+
+  The Earth's History unit's notes are ess-u2-guided-notes (Notes 1-8, one
+  page per notes meeting). They are projected from the teaching decks
+  themselves -- each block is labelled NOTES n on its first slide:
+    Notes 1-2  U2_Absolute_Dating.md
+    Notes 3-5  U2_Relative_Dating.md
+    Notes 6-8  U2_Coevolution.md
+  ============================================================
+-->
+
+
 <!-- _class: title-slide -->
 
 # ☄️ Stability of the Solar System

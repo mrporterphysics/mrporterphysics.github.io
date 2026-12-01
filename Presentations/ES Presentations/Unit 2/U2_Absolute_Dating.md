@@ -336,6 +336,8 @@ Keep the sheet. Your graph is the tool you will use to date an unknown sample.
 
 ## Radioactive decay
 
+<span class="pkt">NOTES 1 — guided notes page 1</span>
+
 - Unstable **parent** isotopes decay into stable **daughter** isotopes.
 - The decay is **exponential**, and its clock is the **half-life**.
 - **Half-life:** the time for half the parent atoms to decay.
@@ -707,6 +709,8 @@ Questions **32 – 34**. Hand in the whole lab at the end of class.
 ---
 
 ## The solar system formed about **4.6 billion** years ago
+
+<span class="pkt">NOTES 2 — guided notes page 2</span>
 
 - One collapsing cloud of gas and dust; the planets grew by **accretion**.
 - Early Earth was **molten** and **differentiated** by density — core, mantle, crust.

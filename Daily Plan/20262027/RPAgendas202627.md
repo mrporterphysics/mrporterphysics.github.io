@@ -19,6 +19,40 @@ math: mathjax
 
 ---
 
+# 2026.12.02 **AP Physics**
+
+##### **❓ of the 📅**: 
+
+<div class ='columns'>
+
+ <div>
+
+#### 📋 Agenda
+
+0. Do Now — FBD for the cart before anything moves
+1. [$\Sigma \vec{F} = m\vec{a}$ — and the $a = 0$ case](/Presentations/Forces/talks/Dynamics2026.html#73)
+2. 🥼 [Fan Cart N2L Lab](/Presentations/Forces/talks/Dynamics2026.html#85) — two experiments
+3. Demo the fan's force, then collect
+
+</div>
+
+<div>
+
+### 🎯 Goals
+
+🥅 _Use $\Sigma \vec{F} = m\vec{a}$ for any force problem — including the ones where the acceleration is zero_
+
+### 📆 Upcoming
+
+- HW: _**Signs and Components**_ — due **Thu 12/3**
+- ✅ Quiz 7 **Thu 12/3** — N1L, identifying forces, FBDs, N3L pairs
+
+</div>
+</div>
+
+---
+
+
 
 <div class='do-now'> 
 

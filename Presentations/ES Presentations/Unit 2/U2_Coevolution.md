@@ -61,7 +61,7 @@ author: Mr. Porter
 
 # Where this sits
 
-<span class="pkt">NOTES 1 — 8 blanks</span>
+<span class="pkt">NOTES 6 — 8 blanks</span>
 
 You have put a **number** on rock (half-life) and an **order** on rock
 (superposition). Now the rock gets read for something else: what was **alive**,
@@ -183,7 +183,7 @@ constructed response you must say which one you read.
 
 ## What "coevolution" actually claims
 
-<span class="pkt">NOTES 2 — 6 blanks</span>
+<span class="pkt">NOTES 7 — 7 blanks</span>
 
 <div class="columns">
 <div class="col">
@@ -292,7 +292,7 @@ of a complete answer.
 
 ## The five mass extinctions
 
-<span class="pkt">NOTES 3 — 5 blanks</span>
+<span class="pkt">NOTES 8 — 5 blanks</span>
 
 ![h:280](l2-extinctions.svg)
 

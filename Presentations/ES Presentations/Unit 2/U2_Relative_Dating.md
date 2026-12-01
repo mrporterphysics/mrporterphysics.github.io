@@ -147,6 +147,8 @@ If you run the slides below first, there is nothing for them to invent and the l
 
 ## Law of Superposition
 
+<span class="pkt">NOTES 3 — guided notes page 3</span>
+
 - In an **undisturbed** sequence, each layer is **older** than the one above and **younger** than the one below.
 - *Bottom = oldest. Top = youngest.*
 
@@ -219,6 +221,8 @@ This is the one that turns a tilt into an **event** you can place in the sequenc
 
 ## Index fossils
 
+<span class="pkt">NOTES 4 — guided notes page 4</span>
+
 A good index fossil is:
 
 1. **Widespread** geographically.
@@ -265,6 +269,8 @@ Correlation is what turns a handful of separate cliff faces into one regional hi
 <!-- _class: compact -->
 
 ## The geologic time scale <span class="badge">ESSRT pp. 6–7</span>
+
+<span class="pkt">NOTES 5 — guided notes page 5</span>
 
 **Eon → Era → Period → Epoch**, largest to smallest.
 
