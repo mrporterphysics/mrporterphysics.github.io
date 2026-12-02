@@ -16,7 +16,7 @@ math: mathjax
 
 # 2026.12.02 **Earth Science**
 
-##### **❓ of the 📅**: 
+##### **❓ of the 📅**: Is there a scientific discovery that you think humanity isn't ready for yet? 🔬
 
 <div class ='columns'>
 

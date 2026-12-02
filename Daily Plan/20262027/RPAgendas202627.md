@@ -19,9 +19,29 @@ math: mathjax
 
 ---
 
+<div class='do-now'> 
+ 
+ <div> 
+
+ ###### 2026.12.02 **AP PHYSICS** - Do Now 
+
+ ####  Various similar boxes are being pushed for 10 m across a floor by a net horizontal force as shown below. The mass of the boxes and the net horizontal force for each case are given in the indicated figures. All boxes have the same initial velocity of 10 m/s to the right.
+
+![center w:900](../../assets/screenshots/RPAgendas202627-image.png)
+
+#### Rank the acceleration of the boxes.
+
+#### Explain your reasoning
+  
+ </div> 
+
+ </div>
+
+---
+
 # 2026.12.02 **AP Physics**
 
-##### **❓ of the 📅**: 
+##### **❓ of the 📅**: Is there a scientific discovery that you think humanity isn't ready for yet? 🔬
 
 <div class ='columns'>
 
