@@ -14,6 +14,40 @@ math: mathjax
 
 ---
 
+# 2026.12.03 **Earth Science**
+
+##### **❓ of the 📅**: If you could safely experience any natural disaster from within it, which would you choose? 🌪
+
+<div class ='columns'>
+
+ <div>
+
+#### 📋 Agenda
+
+1. [Notes on half life](/Presentations/ES%20Presentations/Unit%202/U2_Absolute_Dating.html)
+2. ESSRT page 12
+3. Absolute Dating Practice
+4. 🥼 Candium Lab Parts E–I
+
+</div>
+
+<div>
+
+### 🎯 Goals
+
+🥅 _Model Radioactive Decay_
+
+### 📆 Upcoming
+
+- 🥼 Candium Lab due at the end of class
+- How the Earth formed **Fri 12/4**
+
+</div>
+</div>
+
+---
+
+
 # 2026.12.02 **Earth Science**
 
 ##### **❓ of the 📅**: Is there a scientific discovery that you think humanity isn't ready for yet? 🔬

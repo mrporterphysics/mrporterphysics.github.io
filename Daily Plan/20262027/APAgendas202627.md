@@ -17,6 +17,62 @@ math: mathjax
 
 <!--- class: christmas--->
 
+
+
+<div class='do-now'> 
+ 
+ <div> 
+
+ ###### 2026.12.02 **AP PHYSICS** - Do Now 
+
+Various similar boxes are being pushed for 10 m across a floor by a net horizontal force as shown below. The mass of the boxes and the net horizontal force for each case are given in the indicated figures. All boxes have the same initial velocity of 10 m/s to the right.
+
+![center w:900](../../assets/screenshots/RPAgendas202627-image.png)
+
+ Rank the acceleration of the boxes.
+
+ Explain your reasoning
+  
+ </div> 
+
+ </div>
+
+---
+
+# 2026.12.03 **AP Physics**
+
+##### **❓ of the 📅**: If you could safely experience any natural disaster from within it, which would you choose? 🌪
+
+<div class ='columns'>
+
+ <div>
+
+#### 📋 Agenda
+
+0. Do Now — FBD for the cart before anything moves
+1. [$\Sigma \vec{F} = m\vec{a}$ — and the $a = 0$ case](/Presentations/Forces/talks/Dynamics2026.html#73)
+2. 🥼 [Fan Cart lab: data collection](/Presentations/Forces/talks/Dynamics2026.html#85)
+3. Whiteboard $a$ vs. $\Sigma F$
+
+</div>
+
+<div>
+
+### 🎯 Goals
+
+🥅 _Collect clean data on how a cart's acceleration depends on net force and mass_
+
+### 📆 Upcoming
+
+- HW: _**Signs and Components**_ — due Fri 12/4
+- ✅ Quiz 7 **Fri 12/4** — N1L, identifying forces, FBDs, N3L pairs
+
+</div>
+</div>
+
+---
+
+
 <div class='do-now'> 
  
  <div> 

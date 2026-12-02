@@ -19,6 +19,36 @@ math: mathjax
 
 ---
 
+# 2026.12.03 **AP Physics**
+
+##### **❓ of the 📅**: If you could safely experience any natural disaster from within it, which would you choose? 🌪
+
+<div class ='columns'>
+
+ <div>
+
+#### 📋 Agenda
+
+1. 🥼 [Finish Fan Cart Lab](/Presentations/Forces/talks/Dynamics2026.html#90)
+
+</div>
+
+<div>
+
+### 🎯 Goals
+
+🥅 _Model N2L Experimentally_
+
+### 📆 Upcoming
+
+- Quiz Monday (moved from today)
+
+</div>
+</div>
+
+---
+
+
 <div class='do-now'> 
  
  <div> 
