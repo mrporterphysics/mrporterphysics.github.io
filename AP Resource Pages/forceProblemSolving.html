@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Two Answers, One Equation — Solving Force Problems</title>
+<meta name="description" content="Interactive walkthrough of the Newton's second law problem-solving protocol: why the net force is built from two independent sources, and why the normal force is almost never mg.">
+<style>
+:root{
+  --fx-paper:#FFFCF0; --fx-base-50:#F2F0E5; --fx-base-100:#EFEBD4; --fx-base-150:#E6E2CC;
+  --fx-base-200:#DAD4BA; --fx-base-300:#C8BFA1; --fx-base-400:#B5A988; --fx-base-500:#9C8F70;
+  --fx-base-600:#847759; --fx-base-700:#6F6144; --fx-base-800:#575142; --fx-base-850:#403E39;
+  --fx-base-900:#343331; --fx-base-950:#1C1B1A; --fx-black:#100F0F;
+  --fx-red:#D14D41; --fx-orange:#DA702C; --fx-yellow:#D0A215; --fx-green:#879A39;
+  --fx-cyan:#3AA99F; --fx-blue:#4385BE; --fx-purple:#8B7EC8; --fx-magenta:#CE5D97;
+}
+:root{
+  --bg-primary:var(--fx-paper); --bg-secondary:var(--fx-base-50); --bg-tertiary:var(--fx-base-100);
+  --text-primary:var(--fx-base-950); --text-secondary:var(--fx-base-800); --text-muted:var(--fx-base-700);
+  --border-color:var(--fx-base-200); --border-hover:var(--fx-base-300);
+  --accent-primary:#205EA6; --accent-hover:var(--fx-blue); --accent-secondary:#5E409D;
+  --success:#66800B; --warning:#BC5215; --error:#AF3029;
+  --grid:#DAD4BA; --axis:#6F6144;
+  --shadow:rgba(28,27,26,.10); --shadow-hover:rgba(28,27,26,.16);
+}
+[data-theme="dark"]{
+  --bg-primary:var(--fx-black); --bg-secondary:var(--fx-base-950); --bg-tertiary:var(--fx-base-900);
+  --text-primary:var(--fx-paper); --text-secondary:var(--fx-base-200); --text-muted:var(--fx-base-300);
+  --border-color:var(--fx-base-850); --border-hover:var(--fx-base-700);
+  --accent-primary:var(--fx-blue); --accent-hover:#92BFDB; --accent-secondary:var(--fx-purple);
+  --success:#A0AF54; --warning:#EC8B49; --error:#E8705F;
+  --grid:#343331; --axis:#B5A988;
+  --shadow:rgba(16,15,15,.35); --shadow-hover:rgba(16,15,15,.55);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Fira Code','SF Mono','Monaco','Inconsolata','Roboto Mono',monospace;
+  background-color:var(--bg-primary); color:var(--text-primary);
+  line-height:1.65; padding:20px;
+}
+.container{max-width:1100px;margin:0 auto;background:var(--bg-secondary);
+  border:1px solid var(--border-color);border-radius:8px;box-shadow:0 2px 8px var(--shadow);overflow:hidden}
+header{background:var(--bg-tertiary);border-bottom:1px solid var(--border-color);padding:26px 30px;
+  display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+h1{font-family:'Inconsolata','SF Mono',monospace;font-size:1.9em;font-weight:700;line-height:1.25}
+.subtitle{color:var(--text-muted);font-size:.9em;margin-top:6px}
+.theme-toggle{background:var(--bg-secondary);border:1px solid var(--border-color);color:var(--text-primary);
+  padding:9px 14px;border-radius:6px;cursor:pointer;font:inherit;font-size:.85rem;font-weight:600}
+.theme-toggle:hover{background:var(--accent-primary);color:var(--bg-primary);border-color:var(--accent-primary)}
+.skip-link{position:absolute;left:-9999px;top:0;background:var(--accent-primary);color:#fff;
+  padding:10px 16px;z-index:100;border-radius:0 0 6px 0}
+.skip-link:focus{left:0}
+:focus-visible{outline:3px solid var(--accent-hover);outline-offset:2px}
+.content{padding:30px}
+section{margin:0 0 40px}
+section:last-child{margin-bottom:0}
+h2{font-family:'Inconsolata',monospace;font-size:1.45em;color:var(--accent-primary);
+  margin:0 0 6px;font-weight:700;line-height:1.3}
+h3{font-size:1.08em;color:var(--accent-secondary);margin:22px 0 8px;font-weight:700}
+.lede{color:var(--text-secondary);margin-bottom:18px}
+p{margin:0 0 12px;color:var(--text-secondary)}
+p.tight{margin-bottom:6px}
+ul,ol{margin:10px 0 12px 26px;color:var(--text-secondary)}
+li{margin:7px 0}
+strong{color:var(--text-primary)}
+a{color:var(--accent-primary)}
+.question{background:var(--bg-tertiary);padding:24px 30px;border-left:4px solid var(--accent-primary)}
+.question h2{margin-bottom:10px}
+.panel{background:var(--bg-tertiary);border:1px solid var(--border-color);border-radius:8px;
+  padding:20px;margin:20px 0}
+.controls{background:var(--bg-secondary);border:1px solid var(--border-color);border-radius:8px;
+  padding:18px 20px;margin:18px 0}
+.controls legend{font-weight:700;color:var(--text-primary);padding:0 8px;font-size:.95em}
+.controls fieldset{border:none}
+.ctl{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:14px 0}
+.ctl label{min-width:230px;font-weight:600;color:var(--text-primary);font-size:.92em}
+.ctl input[type=range]{flex:1 1 200px;min-width:160px;accent-color:var(--accent-primary)}
+.val{min-width:92px;text-align:right;font-weight:700;color:var(--accent-primary);font-variant-numeric:tabular-nums}
+.radios{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+.radios label{display:inline-flex;align-items:center;gap:7px;min-width:0;border:1px solid var(--border-color);
+  background:var(--bg-tertiary);padding:8px 13px;border-radius:6px;cursor:pointer;font-size:.9em;font-weight:600}
+.radios input{accent-color:var(--accent-primary)}
+.radios label:hover{border-color:var(--border-hover)}
+button{background:var(--accent-primary);color:var(--bg-primary);border:1px solid var(--accent-primary);
+  padding:10px 20px;border-radius:6px;font:inherit;font-weight:700;cursor:pointer;margin:4px 6px 4px 0}
+button:hover{background:var(--accent-hover);border-color:var(--accent-hover)}
+button.secondary{background:var(--bg-tertiary);color:var(--text-primary);border-color:var(--border-color)}
+button.secondary:hover{background:var(--bg-primary);border-color:var(--border-hover)}
+figure{margin:20px 0}
+canvas{display:block;width:100%;height:auto;max-width:100%;background:var(--bg-primary);
+  border:1px solid var(--border-color);border-radius:6px}
+figcaption{font-size:.88em;color:var(--text-muted);margin-top:10px;line-height:1.6;
+  border-left:3px solid var(--border-hover);padding-left:12px}
+figcaption b{color:var(--text-secondary)}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:.88em;font-variant-numeric:tabular-nums}
+caption{text-align:left;font-weight:700;color:var(--text-primary);padding-bottom:10px;font-size:1em}
+th,td{border:1px solid var(--border-color);padding:8px 10px;text-align:right}
+th[scope=col]{background:var(--bg-tertiary);color:var(--text-primary);text-align:center}
+th[scope=row]{background:var(--bg-tertiary);text-align:right;font-weight:700}
+td.note{text-align:left;color:var(--text-muted);font-size:.95em}
+tr.gap td{background:var(--bg-secondary);color:var(--text-secondary)}
+tr.hilite th,tr.hilite td{background:rgba(67,133,190,.16);border-color:var(--accent-primary)}
+.tablewrap{overflow-x:auto}
+.readout{background:var(--bg-primary);border:1px solid var(--border-color);border-left:4px solid var(--success);
+  border-radius:6px;padding:16px 18px;margin:18px 0}
+.readout h3{margin-top:0;color:var(--success)}
+.readout dl{display:grid;grid-template-columns:1fr auto;gap:6px 18px;margin:0;font-size:.92em}
+.readout dt{color:var(--text-secondary)}
+.readout dd{margin:0;text-align:right;font-weight:700;color:var(--text-primary);font-variant-numeric:tabular-nums}
+.readout dd.bad{color:var(--error)}
+.readout dd.good{color:var(--success)}
+.callout{border:1px solid var(--warning);border-left:4px solid var(--warning);background:var(--bg-tertiary);
+  border-radius:6px;padding:16px 18px;margin:18px 0}
+.callout.key{border-color:var(--success);border-left-color:var(--success)}
+.callout.bad{border-color:var(--error);border-left-color:var(--error)}
+.callout h3{margin:0 0 8px;color:var(--warning)}
+.callout.key h3{color:var(--success)}
+.callout.bad h3{color:var(--error)}
+.callout p:last-child{margin-bottom:0}
+.eq{display:block;text-align:center;font-family:'Inconsolata',monospace;font-size:1.22em;
+  color:var(--text-primary);background:var(--bg-primary);border:1px solid var(--border-color);
+  border-radius:6px;padding:14px 12px;margin:14px 0;overflow-x:auto;font-weight:700}
+.eq .hi{color:var(--error)}
+.eq .ok{color:var(--success)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+  clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin:12px 0;font-size:.85em;color:var(--text-secondary)}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.swatch{width:20px;height:0;border-top-width:3px;border-top-style:solid;display:inline-block}
+.dot{width:11px;height:11px;border-radius:50%;display:inline-block}
+footer{background:var(--bg-tertiary);border-top:1px solid var(--border-color);padding:20px 30px;
+  color:var(--text-muted);font-size:.86em;text-align:center}
+@media (max-width:768px){
+  body{padding:12px}
+  .content{padding:20px}
+  header{padding:20px}
+  h1{font-size:1.5em}
+  .ctl label{min-width:100%}
+  .readout dl{grid-template-columns:1fr}
+  .readout dd{text-align:left}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+/* ---------- additions for this page ---------- */
+/* The organizer, live. Two source columns, one row per axis. */
+table.org{font-size:.92em}
+table.org th,table.org td{text-align:left;vertical-align:top}
+table.org th[scope=col]{text-align:center}
+table.org th.motion{color:var(--accent-secondary)}
+table.org th.fbd{color:var(--accent-primary)}
+table.org td.known{background:color-mix(in srgb,var(--success) 14%, transparent)}
+table.org td.unknown{background:color-mix(in srgb,var(--error) 11%, transparent)}
+table.org .sub{display:block;font-size:.84em;color:var(--text-muted);margin-top:3px}
+
+/* The four MOVES, as cards. Same four as the slides and the packet. */
+.moves{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:14px;margin:18px 0}
+.move{background:var(--bg-primary);border:1px solid var(--border-color);
+  border-top:4px solid var(--accent-secondary);border-radius:8px;padding:14px 16px}
+.move .n{font-size:1.5em;font-weight:700;color:var(--accent-secondary);line-height:1}
+.move h4{margin:4px 0 6px;font-size:1.05em;color:var(--text-primary);font-weight:700}
+.move p{margin:0;font-size:.9em;line-height:1.5}
+.move .sub{display:block;margin-top:6px;font-size:.8em;color:var(--text-muted)}
+
+.figrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(20rem,1fr));gap:20px;align-items:start}
+details{background:var(--bg-primary);border:1px solid var(--border-color);border-radius:6px;
+  padding:12px 16px;margin:12px 0}
+details summary{cursor:pointer;font-weight:700;color:var(--accent-primary)}
+details[open] summary{margin-bottom:8px}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<div class="container">
+<header>
+  <div>
+    <h1>Two Answers, One Equation</h1>
+    <p class="subtitle">&Sigma;F = ma is an equation between two lists you build in two different places &mdash; and the normal force is almost never mg</p>
+  </div>
+  <button class="theme-toggle" type="button" id="themeBtn" aria-pressed="false">&#9790; Dark</button>
+</header>
+
+<div class="question">
+  <h2>The situation</h2>
+  <p>A crate sits on a floor. You pull it with a rope at some angle above the horizontal, and it slides. You are asked for <em>the acceleration</em>.</p>
+  <p>Almost everyone reaches straight for &Sigma;F = ma. <strong>You cannot</strong> &mdash; you do not know &Sigma;F yet, because friction depends on the normal force and the normal force depends on the angle of the rope. This page is about the order you have to do things in, and why that order is a decision rather than a habit.</p>
+</div>
+
+<main id="main" class="content">
+
+<section aria-labelledby="h-moves">
+  <h2 id="h-moves">1. The four moves</h2>
+  <p class="lede">These are the same four that are on the board and at the top of your organizer. The twelve small numbers on the organizer live <em>inside</em> these four &mdash; it is not a thirteen-step ritual.</p>
+
+  <div class="moves">
+    <div class="move"><span class="n">&#9312;</span><h4>Draw</h4>
+      <p>The physical picture. Choose your <em>system</em> and ring it. Put axes on the page and write down which way is positive. Then the free-body diagram &mdash; forces from a <em>dot</em>, one arrow per interaction.
+      <span class="sub">organizer 1 &middot; 2 &middot; 3 &middot; 4 &middot; 7</span></p></div>
+    <div class="move"><span class="n">&#9313;</span><h4>Split</h4>
+      <p>Break any force that lies on neither axis into components. Nothing else gets broken up, and the original is crossed out once it has been replaced.
+      <span class="sub">organizer 7, component form</span></p></div>
+    <div class="move"><span class="n">&#9314;</span><h4>Write</h4>
+      <p>One equation per axis. Build each side from its own source: the left from the <strong>motion</strong>, the right from the <strong>diagram</strong>.
+      <span class="sub">organizer 8 &middot; 9 &middot; 10 &middot; 11</span></p></div>
+    <div class="move"><span class="n">&#9315;</span><h4>Solve</h4>
+      <p>Combine the equations. Only now does a calculator come out.
+      <span class="sub">organizer 12</span></p></div>
+  </div>
+
+  <div class="callout key">
+    <h3>The part that catches people out</h3>
+    <p>On one axis you will know the motion and be solving for a <strong>force</strong>. On the other you will know the forces and be solving for the <strong>motion</strong>. Same equation, read in opposite directions &mdash; so <em>which axis you start with</em> is a decision. Start with the one that already has a complete side.</p>
+  </div>
+</section>
+
+<section aria-labelledby="h-controls">
+  <h2 id="h-controls">2. Set up the situation</h2>
+  <p class="lede">Every number, diagram and table entry below is recomputed from these. The course works problems at <strong>g = 10 N/kg</strong>.</p>
+
+  <div class="controls">
+    <fieldset>
+      <legend>The crate, the rope and the floor</legend>
+
+      <div class="ctl">
+        <label for="m">Mass m (kg)</label>
+        <input type="range" id="m" min="5" max="60" step="1" value="20">
+        <span class="val" id="m-v">20 kg</span>
+      </div>
+
+      <div class="ctl">
+        <label for="F">Pull F (N)</label>
+        <input type="range" id="F" min="0" max="300" step="5" value="100">
+        <span class="val" id="F-v">100 N</span>
+      </div>
+
+      <div class="ctl">
+        <label for="th">Angle &theta; from horizontal (&deg;)</label>
+        <input type="range" id="th" min="0" max="85" step="1" value="34">
+        <span class="val" id="th-v">34&deg;</span>
+      </div>
+
+      <div class="ctl">
+        <label for="mu">Coefficient of friction &mu;</label>
+        <input type="range" id="mu" min="0" max="0.8" step="0.01" value="0.25">
+        <span class="val" id="mu-v">0.25</span>
+      </div>
+
+      <div class="radios" role="radiogroup" aria-label="Direction of the pull">
+        <label><input type="radio" name="dir" value="up" checked> Pull <strong>up</strong> at &theta;</label>
+        <label><input type="radio" name="dir" value="down"> Push <strong>down</strong> at &theta;</label>
+      </div>
+
+      <button type="button" id="resetBtn" class="secondary">Reset to defaults</button>
+    </fieldset>
+  </div>
+</section>
+
+<section aria-labelledby="h-fbd">
+  <h2 id="h-fbd">3. &#9312;&#9313; Draw and split</h2>
+  <p class="lede">The crate is drawn as a <strong>dot</strong> at its center of mass, because that is what a free-body diagram is: every force the environment exerts, with nothing about the object's shape. Arrow lengths are to scale against each other.</p>
+
+  <figure>
+    <canvas id="fbdCanvas" width="880" height="470" role="img"
+      aria-describedby="fbd-sr"></canvas>
+    <figcaption id="fbd-cap"></figcaption>
+  </figure>
+  <p class="sr-only" id="fbd-sr"></p>
+
+  <div class="legend">
+    <span><i class="swatch" style="border-top-color:var(--fx-purple)"></i> the pull F</span>
+    <span><i class="swatch" style="border-top-color:var(--fx-green)"></i> normal force N</span>
+    <span><i class="swatch" style="border-top-color:var(--fx-red)"></i> friction f = &mu;N</span>
+    <span><i class="swatch" style="border-top-color:var(--fx-blue)"></i> gravity F<sub>g</sub> = mg</span>
+    <span><i class="swatch" style="border-top-color:var(--fx-orange);border-top-style:dashed"></i> components of F</span>
+  </div>
+</section>
+
+<section aria-labelledby="h-org">
+  <h2 id="h-org">4. &#9314; Write &mdash; two sources, one equation</h2>
+  <p class="lede">Green is a side you can fill in now. Red is one that still has an unknown in it. Watch which column the unknown sits in as you change the sliders.</p>
+
+  <div class="tablewrap">
+    <table class="org">
+      <caption>One row per axis. The left side of each equation comes from the motion, the right side from the diagram.</caption>
+      <thead>
+        <tr><th scope="col"></th>
+            <th scope="col" class="motion">&#9314; from the MOTION</th>
+            <th scope="col" class="fbd">&#9314; from the DIAGRAM</th></tr>
+      </thead>
+      <tbody id="orgBody"></tbody>
+    </table>
+  </div>
+
+  <div class="readout">
+    <h3>&#9315; Solve</h3>
+    <dl id="readout"></dl>
+  </div>
+
+  <div class="callout">
+    <h3>Why y has to go first here</h3>
+    <p>The x equation contains friction, friction is &mu;N, and N is unknown until the y equation is solved. Try to do x first and you have one equation with two unknowns. That is not a rule about forces &mdash; it is just where the complete side happens to be in this problem, and in a different problem it will be the other way round.</p>
+  </div>
+</section>
+
+<section aria-labelledby="h-normal">
+  <h2 id="h-normal">5. Where <em>N = mg</em> dies</h2>
+  <p class="lede">N is whatever the surface has to push with. It equals mg only when nothing else has a vertical component <em>and</em> the object is not accelerating vertically. Both conditions fail more often than not.</p>
+
+  <div class="figrow">
+    <figure>
+      <canvas id="nCanvas" width="640" height="420" role="img" aria-describedby="n-sr"></canvas>
+      <figcaption>Normal force against the angle of the rope, at the current m, F and direction. The marker is where you have the slider.</figcaption>
+    </figure>
+    <div>
+      <p class="eq" id="nEq"></p>
+      <p>Pulling <strong>up</strong> at an angle takes part of the weight off the floor, so N falls below mg. Pushing <strong>down</strong> at an angle adds to it, so N rises above mg. Only a perfectly horizontal force leaves N alone.</p>
+      <div class="callout bad">
+        <h3>It costs you twice</h3>
+        <p>Friction is &mu;N, and friction lives on the <em>other</em> axis. One wrong N means both equations are wrong &mdash; and the error has a direction, so you will be consistently wrong rather than randomly wrong.</p>
+      </div>
+      <p class="sr-only" id="n-sr"></p>
+    </div>
+  </div>
+
+  <details>
+    <summary>Three more situations where N is not mg &mdash; check yourself before opening</summary>
+    <ul>
+      <li><strong>In a lift accelerating upward.</strong> a<sub>y</sub> is no longer zero, so the motion side of the y row is ma<sub>y</sub> rather than 0, and N = m(g + a). This is what a bathroom scale reads, which is why it is called your <em>apparent weight</em>.</li>
+      <li><strong>On a ramp.</strong> Once the axes are rotated to lie along the slope, gravity is the force that is on neither axis, and N = mg&thinsp;cos&thinsp;&theta;. At &theta; = 0 that is mg again; at 90&deg; it is zero.</li>
+      <li><strong>Anything stacked.</strong> The floor under two boxes carries both weights; the surface between them carries only the top one. "N = mg" has to be asked about a named pair of surfaces, never about an object on its own.</li>
+    </ul>
+  </details>
+</section>
+
+<section aria-labelledby="h-elevator">
+  <h2 id="h-elevator">6. The elevator, where the sign bites</h2>
+  <p class="lede">A person weighing 500 N stands on a scale in a lift. The scale reads the normal force. Decide each case before you check it.</p>
+
+  <div class="tablewrap">
+    <table>
+      <caption>Take up as positive throughout. &Sigma;F<sub>y</sub> = N &minus; F<sub>g</sub> = ma<sub>y</sub> in every row &mdash; only a<sub>y</sub> changes.</caption>
+      <thead><tr><th scope="col">What the lift is doing</th><th scope="col">a<sub>y</sub></th>
+        <th scope="col">Scale reading</th><th scope="col">Why</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">At rest, or moving at constant speed</th><td>0</td><td>500 N</td>
+            <td class="note">Constant velocity is a<sub>y</sub> = 0, whether it is moving or not.</td></tr>
+        <tr><th scope="row">Moving up, speeding up</th><td>+</td><td>&gt; 500 N</td>
+            <td class="note">N &minus; F<sub>g</sub> must be positive, so N &gt; F<sub>g</sub>.</td></tr>
+        <tr><th scope="row">Moving up, slowing down</th><td>&minus;</td><td>&lt; 500 N</td>
+            <td class="note">Moving up tells you nothing. The <em>change</em> is downward.</td></tr>
+        <tr><th scope="row">Moving down, speeding up</th><td>&minus;</td><td>&lt; 500 N</td>
+            <td class="note">Same row as the one above it &mdash; same acceleration, different motion.</td></tr>
+        <tr><th scope="row">Moving down, slowing down</th><td>+</td><td>&gt; 500 N</td>
+            <td class="note">Same as moving up and speeding up.</td></tr>
+        <tr class="hilite"><th scope="row">Cable cut, free fall</th><td>&minus;g</td><td>0 N</td>
+            <td class="note">N &minus; F<sub>g</sub> = &minus;mg gives N = 0. You feel weightless; gravity has not changed.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout key">
+    <h3>The pattern</h3>
+    <p>Only <strong>four</strong> of those six rows are distinct, because the scale reads the <em>acceleration</em>, not the velocity. "Going up" and "going down" appear twice each and land in different rows both times. If you are sorting these by which way the lift is traveling, you are sorting on the wrong variable.</p>
+  </div>
+</section>
+
+<section aria-labelledby="h-error">
+  <h2 id="h-error">7. Find the error</h2>
+  <p class="lede">A baserunner dives headfirst into second base. His 80 kg body meets 360 N of friction as he slides. Find his acceleration.</p>
+
+  <div class="panel">
+    <p><strong>A student's work.</strong> Take the direction he is sliding as +x, up as +y.</p>
+    <p class="tight">&#9314; &nbsp; y: &nbsp; a<sub>y</sub> = 0 &rArr; N &minus; mg = 0 &nbsp;&nbsp;&middot;&nbsp;&nbsp; x: &nbsp; &Sigma;F<sub>x</sub> = ma<sub>x</sub>, and the diagram gives f = 360 N</p>
+    <p class="eq">360 = 80 a<sub>x</sub> &nbsp;&rArr;&nbsp; a<sub>x</sub> = <span class="hi">+4.5 m/s&sup2;</span></p>
+    <p><em>&ldquo;So he accelerates at 4.5 m/s&sup2;. Friction is the only horizontal force, so it is the net force.&rdquo;</em></p>
+  </div>
+
+  <details>
+    <summary>Where is the single mistake? Decide, then open.</summary>
+    <p>He chose the sliding direction as +x, and friction <em>opposes</em> the sliding &mdash; so friction points in the &minus;x direction and the diagram side is &minus;360, not +360. He wrote a <em>magnitude</em> into a slot that needs a signed component.</p>
+    <p class="eq">&minus;360 = 80 a<sub>x</sub> &nbsp;&rArr;&nbsp; a<sub>x</sub> = <span class="ok">&minus;4.5 m/s&sup2;</span></p>
+    <p><strong>The number was right and the sign was wrong, and that is not a small error.</strong> +4.5 m/s&sup2; claims friction is pushing him <em>faster</em> toward the base. The sign is the entire physical content of the answer here.</p>
+    <p>His last sentence is even true: friction <em>is</em> the only horizontal force, so it <em>is</em> the net force. A true sentence still produced a wrong answer, because "which forces there are" says nothing about direction. The habit that catches it: once you have chosen a positive direction in &#9312;, write every force into &#9314; <em>with its sign already attached</em>, instead of substituting magnitudes and hoping the direction sorts itself out.</p>
+  </details>
+</section>
+
+<section aria-labelledby="h-check">
+  <h2 id="h-check">8. Check yourself</h2>
+  <p class="lede">Work these out before you move the sliders to confirm.</p>
+  <ol>
+    <li>Set &theta; to 0 and note N. Now raise &theta; to 30&deg; without changing anything else. Predict the new N first. <em>(Answer: N = mg &minus; F&thinsp;sin&thinsp;&theta;, so it drops by exactly F&thinsp;sin&thinsp;30&deg; = half the pull.)</em></li>
+    <li>With the pull up at an angle, there is an angle beyond which the crate stops accelerating altogether, even though you are pulling just as hard. Find it with the slider, then say what is happening to the two components. <em>(Answer: F&thinsp;cos&thinsp;&theta; is falling while &mu;N falls too, but not fast enough &mdash; past that angle the forward component has dropped below the friction it is fighting.)</em></li>
+    <li>Switch to <strong>push down</strong> and raise &theta;. Why does the acceleration fall off so much faster than it did pulling up? <em>(Answer: pushing down raises N, so friction grows at the same time the forward component shrinks. Both effects push the same way instead of against each other.)</em></li>
+    <li>Set &mu; = 0. Now the angle only costs you forward force. Where is the best angle, and why is that different from the &mu; &gt; 0 answer? <em>(Answer: &theta; = 0. With no friction there is nothing to be gained by unloading the floor, so tilting the pull is pure loss.)</em></li>
+    <li>A classmate computes a problem with a 30&deg; pull by using N = mg. Will their friction be too big or too small, and will their acceleration be too big or too small? <em>(Answer: N too big &rarr; friction too big &rarr; acceleration too small. The error always runs the same way, which is what makes it a bias rather than a slip.)</em></li>
+  </ol>
+</section>
+
+</main>
+<footer>
+  Mr. Porter&rsquo;s Physics &mdash; AP Resource Pages &middot; Unit 2: Force and Translational Dynamics &middot;
+  <a href="forceProblemPresent.html">classroom presenter version</a>
+</footer>
+</div>
+
+<script>
+(function(){
+"use strict";
+
+/* ---------- theme ---------- */
+var btn = document.getElementById('themeBtn');
+function applyTheme(t){
+  document.documentElement.setAttribute('data-theme', t);
+  btn.setAttribute('aria-pressed', t === 'dark' ? 'true' : 'false');
+  btn.innerHTML = t === 'dark' ? '☼ Light' : '☾ Dark';
+  try{ localStorage.setItem('theme', t); }catch(e){}
+  if(typeof S !== 'undefined' && S) drawAll();
+}
+var saved = 'light';
+try{ saved = localStorage.getItem('theme') || 'light'; }catch(e){}
+applyTheme(saved);
+btn.addEventListener('click', function(){
+  applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+});
+
+/* ---------- state and model ----------
+   One crate, one angled force, friction under it. g = 10 N/kg is the house
+   value; the figures and the tables all read from here.                     */
+var DEFAULTS = { m:20, F:100, th:34, mu:0.25, dir:'up' };
+var S = Object.assign({}, DEFAULTS);
+var G = 10;
+
+function rad(d){ return d*Math.PI/180; }
+function sgn(){ return S.dir === 'up' ? 1 : -1; }   /* vertical sense of F */
+function Fg(){ return S.m*G; }
+function Fx(){ return S.F*Math.cos(rad(S.th)); }
+function Fy(){ return sgn()*S.F*Math.sin(rad(S.th)); }   /* signed, +y up */
+/* N from the y row. Clamped at zero: once the pull would lift the crate the
+   surface is simply gone, and a negative N would be a surface that pulls. */
+function N(){ return Math.max(0, Fg() - Fy()); }
+function lifted(){ return Fg() - Fy() <= 0; }
+function Ff(){ return S.mu*N(); }
+function ax(){ return (Fx() - Ff())/S.m; }
+
+function num(v, d){ return Number(v).toFixed(d == null ? 1 : d); }
+
+/* ---------- canvas helpers ---------- */
+function prep(cv){
+  var dpr = window.devicePixelRatio || 1;
+  var w = cv.clientWidth || cv.width;
+  var h = Math.round(w * (cv.getAttribute('height')/cv.getAttribute('width')));
+  if(cv.width !== Math.round(w*dpr) || cv.height !== Math.round(h*dpr)){
+    cv.width = Math.round(w*dpr); cv.height = Math.round(h*dpr);
+  }
+  cv.style.height = h + 'px';
+  var ctx = cv.getContext('2d');
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  ctx.clearRect(0,0,w,h);
+  return { ctx:ctx, w:w, h:h };
+}
+function cssVar(name){
+  return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+}
+function colors(){
+  return {
+    bg: cssVar('--bg-primary'), text: cssVar('--text-primary'),
+    muted: cssVar('--text-muted'), grid: cssVar('--grid'), axis: cssVar('--axis'),
+    pull: cssVar('--fx-purple'), normal: cssVar('--fx-green'),
+    fric: cssVar('--fx-red'), grav: cssVar('--fx-blue'), comp: cssVar('--fx-orange')
+  };
+}
+function arrow(ctx, x, y, dx, dy, color, lw, dash){
+  var len = Math.hypot(dx, dy);
+  if(len < 1.5) return;
+  var head = Math.min(len*0.4, Math.max(7, lw*3.2));
+  var ux = dx/len, uy = dy/len;
+  var bx = x + ux*(len-head), by = y + uy*(len-head);
+  ctx.save();
+  ctx.strokeStyle = color; ctx.lineWidth = lw; ctx.lineCap = 'round';
+  if(dash) ctx.setLineDash(dash);
+  ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(bx, by); ctx.stroke();
+  ctx.restore();
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.moveTo(x + ux*len, y + uy*len);
+  ctx.lineTo(bx - uy*head*0.4, by + ux*head*0.4);
+  ctx.lineTo(bx + uy*head*0.4, by - ux*head*0.4);
+  ctx.closePath(); ctx.fill();
+}
+function label(ctx, x, y, text, color, align, bg){
+  ctx.font = '700 13px "Fira Code", monospace';
+  ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
+  var tw = ctx.measureText(text).width;
+  var ox = align === 'right' ? -tw : align === 'center' ? -tw/2 : 0;
+  ctx.fillStyle = bg; ctx.globalAlpha = 0.9;
+  ctx.fillRect(x + ox - 4, y - 10, tw + 8, 20);
+  ctx.globalAlpha = 1;
+  ctx.fillStyle = color; ctx.fillText(text, x + ox, y);
+}
+
+/* ---------- the free-body diagram ----------
+   The picture across the top, the diagram below it. One pixels-per-newton
+   scale fixed against the LARGEST force on screen, so the arrows stay
+   comparable to each other as the sliders move.                            */
+function drawFBD(){
+  var cv = document.getElementById('fbdCanvas');
+  var g = prep(cv), ctx = g.ctx, c = colors();
+  var th = S.th, up = S.dir === 'up';
+  var splitTop = Math.round(g.h*0.33);
+
+  /* --- the physical picture --- */
+  var floorY = splitTop - 10;
+  var bw = Math.min(g.w*0.15, 96), bh = bw*0.62;
+  var bx = g.w*0.30, by = floorY - bh;
+  ctx.strokeStyle = c.axis; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(g.w*0.06, floorY); ctx.lineTo(g.w*0.94, floorY); ctx.stroke();
+  ctx.strokeStyle = c.grid; ctx.lineWidth = 1;
+  ctx.beginPath();
+  for(var hx = g.w*0.06; hx < g.w*0.94; hx += 12){ ctx.moveTo(hx, floorY); ctx.lineTo(hx-7, floorY+7); }
+  ctx.stroke();
+  ctx.fillStyle = cssVar('--bg-tertiary'); ctx.strokeStyle = c.axis; ctx.lineWidth = 1.8;
+  ctx.beginPath(); ctx.rect(bx, by, bw, bh); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = c.text; ctx.font = '700 13px "Fira Code", monospace';
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText(S.m + ' kg', bx + bw/2, by + bh/2);
+
+  /* the rope: up from the top corner, or down onto the top face */
+  var rx, ry, dirY;
+  if(up){ rx = bx + bw; ry = by + bh*0.25; dirY = -1; }
+  else  { rx = bx;      ry = by + bh*0.15; dirY = +1; }
+  var rl = Math.min(g.w*0.22, 120);
+  if(up){
+    arrow(ctx, rx, ry, Math.cos(rad(th))*rl, -Math.sin(rad(th))*rl, c.pull, 3);
+    label(ctx, rx + Math.cos(rad(th))*rl + 6, ry - Math.sin(rad(th))*rl - 6,
+          'F = ' + num(S.F,0) + ' N', c.pull, 'left', c.bg);
+  } else {
+    /* the push comes IN from up-left and lands on the crate */
+    var sx = rx - Math.cos(rad(th))*rl, sy = ry - Math.sin(rad(th))*rl;
+    arrow(ctx, sx, sy, Math.cos(rad(th))*rl, Math.sin(rad(th))*rl, c.pull, 3);
+    label(ctx, sx - 6, sy, 'F = ' + num(S.F,0) + ' N', c.pull, 'right', c.bg);
+  }
+  /* The angle arc goes on the side the rope comes from. Drawn the other way
+     for the push, it lands inside the crate on top of the mass label. */
+  ctx.strokeStyle = c.muted; ctx.lineWidth = 1;
+  ctx.beginPath();
+  if(up) ctx.arc(rx, ry, 26, -rad(th), 0);
+  else   ctx.arc(rx, ry, 26, Math.PI, Math.PI + rad(th));
+  ctx.stroke();
+  ctx.fillStyle = c.muted; ctx.font = '600 11px "Fira Code", monospace';
+  ctx.textAlign = up ? 'left' : 'right';
+  ctx.fillText(num(th,0) + '°', rx + (up ? 30 : -30), ry + dirY*9);
+
+  /* --- the free-body diagram --- */
+  var cx = g.w*0.50, cy = splitTop + (g.h - splitTop)*0.47;
+  var room = Math.min((g.h - splitTop)*0.36, g.w*0.26);
+  var biggest = Math.max(Fg(), S.F, N(), 1);
+  var SC = room/biggest;
+
+  ctx.strokeStyle = c.grid; ctx.lineWidth = 1; ctx.setLineDash([4,4]);
+  ctx.beginPath();
+  ctx.moveTo(cx - g.w*0.36, cy); ctx.lineTo(cx + g.w*0.36, cy);
+  ctx.moveTo(cx, cy - room*1.1); ctx.lineTo(cx, cy + room*1.1);
+  ctx.stroke(); ctx.setLineDash([]);
+  ctx.fillStyle = c.muted; ctx.font = '600 11px "Fira Code", monospace';
+  ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+  ctx.fillText('+x', cx + g.w*0.365, cy);
+  ctx.fillText('+y', cx + 8, cy - room*1.1);
+
+  /* The resolution triangle: the x leg along the axis, then the y leg up (or
+     down) to the tip of F. Drawing both components from the dot would bury
+     the vertical one under N, which points the same way. */
+  if(th > 0.5 && S.F > 0){
+    var lx = Fx()*SC, ly = -Fy()*SC;   /* screen y is down */
+    /* The x leg is nudged clear of the axis, and its label sits out near the
+       arrowhead rather than at the midpoint: centered on the leg it lands on
+       the gravity arrow and its opaque plate punches a hole in it. */
+    var off = (Fy() > 0 ? 11 : -11);
+    arrow(ctx, cx, cy + off, lx, 0, c.comp, 1.6, [6,4]);
+    arrow(ctx, cx + lx, cy + off, 0, ly - off, c.comp, 1.6, [6,4]);
+    label(ctx, cx + lx*0.80, cy + off + (Fy() > 0 ? 15 : -15),
+          'F cosθ = ' + num(Fx()), c.comp, 'center', c.bg);
+    /* Pushing down, the y leg ends exactly where F's own arrowhead is, so the
+       two labels land on each other. Put this one on the far side of the leg. */
+    label(ctx, cx + lx + (Fy() > 0 ? 8 : -8), cy + ly*0.5,
+          'F sinθ = ' + num(Math.abs(Fy())), c.comp,
+          Fy() > 0 ? 'left' : 'right', c.bg);
+  }
+
+  arrow(ctx, cx, cy, Math.cos(rad(th))*S.F*SC, -sgn()*Math.sin(rad(th))*S.F*SC, c.pull, 3);
+  arrow(ctx, cx, cy, 0, Fg()*SC, c.grav, 3);
+  if(!lifted()) arrow(ctx, cx, cy, 0, -N()*SC, c.normal, 3);
+  arrow(ctx, cx, cy, -Ff()*SC, 0, c.fric, 3);
+
+  ctx.beginPath(); ctx.arc(cx, cy, 6, 0, Math.PI*2);
+  ctx.fillStyle = c.text; ctx.fill();
+
+  label(ctx, cx + Math.cos(rad(th))*S.F*SC + 8, cy - sgn()*Math.sin(rad(th))*S.F*SC - 8,
+        'F  ' + num(S.F,0) + ' N', c.pull, 'left', c.bg);
+  label(ctx, cx + 8, cy + Fg()*SC + 10, 'Fg = mg  ' + num(Fg(),0) + ' N', c.grav, 'left', c.bg);
+  if(!lifted())
+    label(ctx, cx + 8, cy - N()*SC - 10, 'N  ' + num(N()) + ' N', c.normal, 'left', c.bg);
+  if(Ff() > 0.5)
+    label(ctx, cx - Ff()*SC - 8, cy - 16, 'f = μN  ' + num(Ff()) + ' N', c.fric, 'right', c.bg);
+
+  /* how far N sits from mg -- the one comparison the section is about */
+  if(!lifted() && Math.abs(Fy()) > 0.5){
+    ctx.strokeStyle = c.fric; ctx.lineWidth = 1.6; ctx.setLineDash([5,4]);
+    var gx = cx - room*0.60;
+    ctx.beginPath(); ctx.moveTo(gx, cy - N()*SC); ctx.lineTo(gx, cy - Fg()*SC); ctx.stroke();
+    ctx.setLineDash([]);
+    label(ctx, gx - 8, (cy - N()*SC + cy - Fg()*SC)/2,
+          (Fy() > 0 ? 'mg − N = ' : 'N − mg = ') + num(Math.abs(Fy())) + ' N',
+          c.fric, 'right', c.bg);
+  }
+
+  var cap = document.getElementById('fbd-cap');
+  if(lifted()){
+    cap.innerHTML = '<b>The crate has left the floor.</b> The vertical component of the pull, ' +
+      num(Math.abs(Fy())) + ' N, now exceeds the weight of ' + num(Fg(),0) +
+      ' N, so N would have to be negative &mdash; a floor that pulls down. ' +
+      'The model has run out: this is no longer a surface problem.';
+  } else {
+    cap.innerHTML = '<b>' + (S.dir === 'up' ? 'Pulling up' : 'Pushing down') + ' at ' + num(th,0) +
+      '&deg;.</b> N = ' + num(N()) + ' N against a weight of ' + num(Fg(),0) + ' N, so friction is ' +
+      num(Ff()) + ' N and the net horizontal force is ' + num(Fx() - Ff()) + ' N.';
+  }
+  document.getElementById('fbd-sr').textContent =
+    'Free-body diagram. The pull is ' + num(S.F,0) + ' newtons at ' + num(th,0) +
+    ' degrees ' + (S.dir === 'up' ? 'above' : 'below') + ' the horizontal, with components ' +
+    num(Fx()) + ' newtons horizontally and ' + num(Math.abs(Fy())) + ' newtons vertically. ' +
+    'Weight is ' + num(Fg(),0) + ' newtons, normal force ' + num(N()) +
+    ' newtons, friction ' + num(Ff()) + ' newtons.';
+}
+
+/* ---------- normal force against angle ---------- */
+function drawN(){
+  var cv = document.getElementById('nCanvas');
+  var g = prep(cv), ctx = g.ctx, c = colors();
+  var padL = 62, padR = 18, padT = 20, padB = 46;
+  var pw = g.w - padL - padR, ph = g.h - padT - padB;
+  if(pw < 20 || ph < 20) return;
+
+  function Nat(t){ return Math.max(0, Fg() - sgn()*S.F*Math.sin(rad(t))); }
+  var hi = Math.max(Fg(), Nat(85)) * 1.12, lo = 0;
+  function X(t){ return padL + t/90*pw; }
+  function Y(v){ return padT + ph - (v - lo)/(hi - lo)*ph; }
+
+  ctx.strokeStyle = c.grid; ctx.lineWidth = 1;
+  ctx.beginPath();
+  for(var t = 0; t <= 90; t += 15){ var xx = Math.round(X(t))+0.5; ctx.moveTo(xx, padT); ctx.lineTo(xx, padT+ph); }
+  ctx.stroke();
+
+  /* mg, as the line the whole section is about */
+  ctx.strokeStyle = c.muted; ctx.lineWidth = 1.5; ctx.setLineDash([6,4]);
+  ctx.beginPath(); ctx.moveTo(padL, Y(Fg())); ctx.lineTo(padL+pw, Y(Fg())); ctx.stroke();
+  ctx.setLineDash([]);
+  label(ctx, padL + 8, Y(Fg()) - 13, 'N = mg = ' + num(Fg(),0) + ' N', c.muted, 'left', c.bg);
+
+  ctx.strokeStyle = c.axis; ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(padL, padT); ctx.lineTo(padL, padT+ph); ctx.lineTo(padL+pw, padT+ph);
+  ctx.stroke();
+
+  ctx.fillStyle = c.muted; ctx.font = '12px "Fira Code", monospace';
+  ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+  for(var t2 = 0; t2 <= 90; t2 += 15) ctx.fillText(t2 + '°', X(t2), padT+ph+7);
+  ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+  var stepN = Math.max(50, Math.round(hi/5/50)*50);
+  for(var v = 0; v <= hi; v += stepN) ctx.fillText(num(v,0), padL-8, Y(v));
+
+  ctx.fillStyle = c.text; ctx.font = '600 13px "Fira Code", monospace';
+  ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
+  ctx.fillText('angle of the force  θ', padL + pw/2, g.h - 6);
+  ctx.save();
+  ctx.translate(14, padT + ph/2); ctx.rotate(-Math.PI/2);
+  ctx.textBaseline = 'top'; ctx.fillText('normal force N (N)', 0, 0);
+  ctx.restore();
+
+  ctx.save();
+  ctx.beginPath(); ctx.rect(padL, padT, pw, ph); ctx.clip();
+  ctx.strokeStyle = c.normal; ctx.lineWidth = 2.6;
+  ctx.beginPath();
+  for(var i = 0; i <= 180; i++){
+    var tt = i/2;
+    if(i === 0) ctx.moveTo(X(tt), Y(Nat(tt))); else ctx.lineTo(X(tt), Y(Nat(tt)));
+  }
+  ctx.stroke();
+
+  ctx.strokeStyle = c.muted; ctx.lineWidth = 1; ctx.setLineDash([3,3]);
+  ctx.beginPath(); ctx.moveTo(X(S.th), padT+ph); ctx.lineTo(X(S.th), Y(N())); ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.beginPath(); ctx.arc(X(S.th), Y(N()), 6, 0, Math.PI*2);
+  ctx.fillStyle = c.normal; ctx.fill();
+  ctx.lineWidth = 1.6; ctx.strokeStyle = c.bg; ctx.stroke();
+  ctx.restore();
+
+  label(ctx, X(S.th) + 10, Y(N()) - 14, 'N = ' + num(N()) + ' N', c.normal, 'left', c.bg);
+
+  document.getElementById('nEq').innerHTML = S.dir === 'up'
+    ? 'N = mg &minus; F&thinsp;sin&thinsp;&theta; = ' + num(Fg(),0) + ' &minus; ' + num(Math.abs(Fy())) + ' = <span class="ok">' + num(N()) + ' N</span>'
+    : 'N = mg + F&thinsp;sin&thinsp;&theta; = ' + num(Fg(),0) + ' + ' + num(Math.abs(Fy())) + ' = <span class="ok">' + num(N()) + ' N</span>';
+  document.getElementById('n-sr').textContent =
+    'The normal force is ' + num(N()) + ' newtons at the current angle of ' + num(S.th,0) +
+    ' degrees, compared with a weight of ' + num(Fg(),0) + ' newtons.';
+}
+
+/* ---------- the organizer, live ---------- */
+function drawOrg(){
+  var yKnownMotion = true;              /* a_y = 0 is always available here */
+  var liftedNow = lifted();
+  document.getElementById('orgBody').innerHTML =
+    '<tr><th scope="row">y</th>' +
+      '<td class="known">a<sub>y</sub> = 0' +
+        '<span class="sub">it stays on the floor, so &Sigma;F<sub>y</sub> = m(0) = 0</span></td>' +
+      '<td class="known">N ' + (Fy() >= 0 ? '+' : '&minus;') + ' F&thinsp;sin&thinsp;&theta; &minus; mg = 0' +
+        '<span class="sub">N = ' + num(Fg(),0) + ' ' + (Fy() >= 0 ? '&minus;' : '+') + ' ' +
+        num(Math.abs(Fy())) + ' = <strong>' + num(N()) + ' N</strong>' +
+        (liftedNow ? ' &mdash; clamped: the crate has lifted off' : '') + '</span></td></tr>' +
+    '<tr><th scope="row">x</th>' +
+      '<td class="unknown">&Sigma;F<sub>x</sub> = ma<sub>x</sub>' +
+        '<span class="sub">a<sub>x</sub> is what you were asked for</span></td>' +
+      '<td class="known">F&thinsp;cos&thinsp;&theta; &minus; &mu;N' +
+        '<span class="sub">' + num(Fx()) + ' &minus; ' + num(Ff()) + ' = <strong>' +
+        num(Fx() - Ff()) + ' N</strong></span></td></tr>';
+
+  var a = ax();
+  document.getElementById('readout').innerHTML =
+    '<dt>Normal force N</dt><dd>' + num(N()) + ' N</dd>' +
+    '<dt>Weight mg</dt><dd>' + num(Fg(),0) + ' N</dd>' +
+    '<dt>Friction f = &mu;N</dt><dd>' + num(Ff()) + ' N</dd>' +
+    '<dt>Forward component F&thinsp;cos&thinsp;&theta;</dt><dd>' + num(Fx()) + ' N</dd>' +
+    '<dt>Net horizontal force</dt><dd class="' + (Fx()-Ff() > 0 ? 'good' : 'bad') + '">' +
+      num(Fx() - Ff()) + ' N</dd>' +
+    '<dt><strong>Acceleration a</strong></dt><dd class="' + (a > 0 ? 'good' : 'bad') + '">' +
+      num(a, 2) + ' m/s&sup2;</dd>';
+}
+
+/* ---------- wiring ---------- */
+function drawAll(){ drawFBD(); drawN(); drawOrg(); }
+
+function syncLabels(){
+  document.getElementById('m-v').textContent  = S.m + ' kg';
+  document.getElementById('F-v').textContent  = num(S.F,0) + ' N';
+  document.getElementById('th-v').textContent = num(S.th,0) + '°';
+  document.getElementById('mu-v').textContent = S.mu.toFixed(2);
+}
+
+[['m','m',1],['F','F',1],['th','th',1],['mu','mu',2]].forEach(function(spec){
+  var el = document.getElementById(spec[0]);
+  el.addEventListener('input', function(){
+    S[spec[1]] = parseFloat(this.value);
+    syncLabels(); drawAll();
+  });
+});
+document.querySelectorAll('input[name=dir]').forEach(function(r){
+  r.addEventListener('change', function(){
+    if(this.checked){ S.dir = this.value; drawAll(); }
+  });
+});
+document.getElementById('resetBtn').addEventListener('click', function(){
+  S = Object.assign({}, DEFAULTS);
+  document.getElementById('m').value  = S.m;
+  document.getElementById('F').value  = S.F;
+  document.getElementById('th').value = S.th;
+  document.getElementById('mu').value = S.mu;
+  document.querySelector('input[name=dir][value="' + S.dir + '"]').checked = true;
+  syncLabels(); drawAll();
+});
+
+var rz;
+window.addEventListener('resize', function(){
+  clearTimeout(rz); rz = setTimeout(drawAll, 90);
+});
+
+syncLabels();
+drawAll();
+})();
+</script>
+</body>
+</html>

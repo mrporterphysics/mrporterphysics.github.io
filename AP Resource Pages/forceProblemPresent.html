@@ -1,0 +1,1490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Two Answers, One Equation — Classroom Presenter</title>
+<link rel="stylesheet" href="../css/flexoki-theme.css">
+<style>
+:root{
+  --fx-paper:#FFFCF0; --fx-base-50:#F2F0E5; --fx-base-100:#EFEBD4; --fx-base-150:#E6E2CC;
+  --fx-base-200:#DAD4BA; --fx-base-300:#C8BFA1; --fx-base-400:#B5A988; --fx-base-500:#9C8F70;
+  --fx-base-600:#847759; --fx-base-700:#6F6144; --fx-base-800:#575142; --fx-base-850:#403E39;
+  --fx-base-900:#343331; --fx-base-950:#1C1B1A; --fx-black:#100F0F;
+  --fx-red:#AF3029; --fx-orange:#BC5215; --fx-yellow:#AD8301; --fx-green:#66800B;
+  --fx-cyan:#24837B; --fx-blue:#205EA6; --fx-purple:#5E409D; --fx-magenta:#A02F6F;
+
+  --bg:var(--fx-paper); --panel:var(--fx-base-50); --ink:var(--fx-base-950);
+  --dim:var(--fx-base-700); --rule:var(--fx-base-200);
+  --accent:var(--fx-blue); --accent2:var(--fx-purple);
+  --ok:var(--fx-green); --no:var(--fx-red); --warn:var(--fx-yellow);
+}
+html[data-theme="dark"], body[data-theme="dark"]{
+  --bg:var(--fx-black); --panel:var(--fx-base-950); --ink:var(--fx-paper);
+  --dim:var(--fx-base-300); --rule:var(--fx-base-850);
+  --fx-red:#D14D41; --fx-orange:#DA702C; --fx-yellow:#D0A215; --fx-green:#879A39;
+  --fx-cyan:#3AA99F; --fx-blue:#4385BE; --fx-purple:#8B7EC8; --fx-magenta:#CE5D97;
+  --accent:var(--fx-blue); --accent2:var(--fx-purple);
+  --ok:var(--fx-green); --no:var(--fx-red); --warn:var(--fx-yellow);
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0; padding:0;
+  background:var(--bg); color:var(--ink);
+  font-family:'Fira Code','SF Mono','Monaco','Inconsolata','Roboto Mono',monospace;
+  overflow:hidden;
+  /* One value drives every size. Legibility from the back of a room depends on
+     the fraction of the screen the text covers, so scale off viewport HEIGHT
+     with a width guard. */
+  font-size:clamp(15px, min(2.7vh, 2.2vw), 31px);
+}
+.stage{
+  height:100vh; height:100dvh;
+  display:flex; flex-direction:column;
+  padding:.9rem 2.5rem .7rem; gap:.7rem;
+}
+
+.bar{display:flex; align-items:center; gap:.8rem; flex:0 0 auto}
+.eyebrow{
+  font-size:clamp(11px,.62em,15px); letter-spacing:.14em; text-transform:uppercase;
+  color:var(--accent2); font-weight:700;
+}
+.bar .spacer{flex:1}
+.bar .meta{font-size:clamp(11px,.6em,15px); color:var(--dim)}
+
+h1{
+  margin:0; font-family:'Inconsolata','SF Mono',monospace;
+  font-size:clamp(2rem, min(4.2vw, 7.4vh), 4.6rem); line-height:1.07; font-weight:700;
+  letter-spacing:-.01em;
+}
+h2{
+  margin:0; font-family:'Inconsolata','SF Mono',monospace;
+  font-size:clamp(1.6rem, min(3.2vw, 5.6vh), 3.3rem); line-height:1.13; font-weight:700;
+}
+.lede{font-size:clamp(1.1rem,min(1.85vw,3.3vh),1.9rem); line-height:1.45; color:var(--dim); max-width:66ch}
+
+.body{flex:1 1 auto; display:grid; gap:1.5rem; min-height:0}
+.body.split{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); grid-template-rows:minmax(0,1fr)}
+.body.single{
+  grid-template-columns:minmax(0,1fr);
+  align-content:center; align-content:safe center;
+  justify-items:center; overflow:auto; min-height:0;
+}
+.body.center{
+  grid-template-columns:minmax(0,1fr);
+  align-content:center; align-content:safe center;
+  justify-items:stretch; overflow:auto; min-height:0;
+}
+/* Figure plus a control bar beneath it, for the slider step. */
+.body.demo{
+  grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);
+  grid-template-rows:minmax(0,1fr) auto;
+  gap:1rem;
+}
+.duobar{
+  grid-column:1 / -1;
+  display:flex; align-items:center; gap:1rem; flex-wrap:wrap;
+  background:var(--panel); border:1px solid var(--rule); border-radius:12px;
+  padding:.7rem 1.1rem;
+}
+.duobar label{font-weight:700; font-size:1.15em; color:var(--accent2); white-space:nowrap}
+.duobar input[type=range]{flex:1 1 11rem; min-width:8rem; accent-color:var(--accent2); height:1.5rem; cursor:pointer}
+.duobar input[type=range]:focus-visible{outline:3px solid var(--accent2); outline-offset:3px}
+.duobar .readout{flex:4 1 26rem; gap:.35rem}
+@media (max-height:780px){ .duobar{padding:.5rem .8rem; gap:.7rem} }
+
+/* Figure steps give the header the smallest share they can: pixels spent on
+   the lede come straight out of the diagram. */
+#head.tight h2{font-size:clamp(1.35rem, min(2.5vw, 4.3vh), 2.5rem)}
+#head.tight .lede{font-size:clamp(.92rem, min(1.35vw, 2.3vh), 1.3rem); margin-top:.2rem; max-width:88ch}
+
+.prose-wrap{width:100%; max-width:120ch; margin:0 auto}
+.prose-wrap h2{max-width:34ch; margin-bottom:1.1rem}
+.cardgrid{display:grid; grid-template-columns:repeat(auto-fit,minmax(24ch,1fr)); gap:1rem; align-items:start}
+.prose-foot{margin-top:1.2rem; max-width:72ch}
+
+.plotwrap{
+  background:var(--panel); border:1px solid var(--rule); border-radius:14px;
+  padding:1rem; min-height:0; display:flex; flex-direction:column;
+}
+canvas{flex:1 1 auto; width:100%; min-height:0; display:block}
+.plotcap{flex:0 0 auto; text-align:center; padding-top:.5rem; font-size:1.12em; font-weight:600; color:var(--dim)}
+
+.side{display:flex; flex-direction:column; gap:.75rem; min-height:0; overflow:auto}
+.card{
+  background:var(--panel); border:1px solid var(--rule);
+  border-left:5px solid var(--accent); border-radius:12px; padding:.85rem 1.1rem;
+}
+.card h3{margin:0 0 .35rem; font-size:1.22em; color:var(--accent); font-weight:700}
+.card p{margin:.35rem 0; line-height:1.5; font-size:1.08em}
+.card.ok{border-left-color:var(--ok)} .card.ok h3{color:var(--ok)}
+.card.no{border-left-color:var(--no)} .card.no h3{color:var(--no)}
+.card.warn{border-left-color:var(--warn)} .card.warn h3{color:var(--warn)}
+
+.theory{font-size:clamp(1.4rem,min(2.6vw,4.6vh),2.7rem); font-weight:700; color:var(--accent2); letter-spacing:.02em}
+
+.readout{display:flex; flex-wrap:wrap; gap:.45rem}
+.chip{background:var(--bg); border:1px solid var(--rule); border-radius:8px; padding:.45rem .8rem; font-size:1.06em; font-weight:600}
+.chip b{color:var(--accent); font-weight:700}
+.chip.big{font-size:1.38em; border-color:var(--ok); border-width:2px}
+.chip.big b{color:var(--ok)}
+.chip.bad{border-color:var(--no); border-width:2px}
+.chip.bad b{color:var(--no)}
+
+.mathline{font-size:1.32em; line-height:1.75; color:var(--ink)}
+.mathline .op{color:var(--dim)}
+.mathline .hi{color:var(--no); font-weight:700}
+.mathline .good{color:var(--ok); font-weight:700}
+
+.picker{display:flex; flex-wrap:wrap; gap:.7rem}
+.pick{
+  background:var(--panel); color:var(--ink);
+  border:2px solid var(--rule); border-radius:10px;
+  padding:.65rem 1rem; font:inherit; font-size:1.22em; font-weight:700;
+  cursor:pointer; transition:transform .12s ease, border-color .2s, background .2s;
+}
+.pick:hover{border-color:var(--accent); transform:translateY(-2px)}
+.pick:focus-visible{outline:3px solid var(--accent2); outline-offset:3px}
+.pick .k{
+  display:inline-block; min-width:1.5em; margin-right:.5em; padding:.05em .35em;
+  background:var(--rule); color:var(--dim); border-radius:5px;
+  font-size:.78em; text-align:center;
+}
+.pick.tried{opacity:.55}
+.pick.tried.wrong{border-color:var(--no)}
+.pick.tried.right{border-color:var(--ok); opacity:1; background:color-mix(in srgb,var(--ok) 12%, var(--panel))}
+
+/* ---------- the two-column organizer, live on the slide ---------- */
+.twocol{
+  background:var(--panel); border:1px solid var(--rule); border-radius:14px;
+  padding:1rem 1.1rem; min-height:0; overflow:auto;
+}
+table.org{border-collapse:collapse; width:100%; font-size:1.02em; font-variant-numeric:tabular-nums}
+table.org caption{text-align:left; color:var(--dim); font-size:.9em; padding-bottom:.5rem}
+table.org th, table.org td{border:1px solid var(--rule); padding:.4rem .6rem; text-align:left; vertical-align:top}
+table.org thead th{background:var(--bg); text-align:center; font-weight:700}
+table.org thead th.motion{color:var(--accent2)}
+table.org thead th.fbd{color:var(--accent)}
+table.org tbody th{background:var(--bg); font-weight:700; text-align:center; width:3.2em}
+table.org td.known{background:color-mix(in srgb,var(--ok) 13%, var(--bg))}
+table.org td.unknown{background:color-mix(in srgb,var(--no) 10%, var(--bg))}
+table.org .tagline{display:block; font-size:.82em; color:var(--dim); font-weight:400; margin-top:.2rem}
+table.org tr.solved td{background:color-mix(in srgb,var(--ok) 20%, var(--bg))}
+
+/* The four MOVES, as a strip students can read from the back. */
+.moves{display:grid; grid-template-columns:repeat(auto-fit,minmax(18ch,1fr)); gap:.8rem; margin:1rem 0}
+.move{
+  background:var(--panel); border:1px solid var(--rule); border-top:5px solid var(--accent2);
+  border-radius:12px; padding:.8rem .9rem;
+}
+.move .n{font-size:1.7em; font-weight:700; color:var(--accent2); line-height:1}
+.move h4{margin:.2rem 0 .3rem; font-size:1.22em; font-weight:700}
+.move p{margin:0; font-size:.98em; line-height:1.45; color:var(--dim)}
+.move .sub{display:block; margin-top:.35rem; font-size:.86em; color:var(--dim)}
+
+.rail{flex:0 0 auto; display:flex; align-items:center; gap:.8rem; padding-top:.2rem}
+.dots{display:flex; gap:.3rem; flex:1; flex-wrap:wrap}
+.dot{height:5px; flex:1 1 0; min-width:6px; background:var(--rule); border-radius:3px; transition:background .25s}
+.dot.done{background:var(--accent)}
+.dot.now{background:var(--accent2)}
+.hint{font-size:clamp(10px,.58em,14px); color:var(--dim); white-space:nowrap}
+kbd{background:var(--panel); border:1px solid var(--rule); border-bottom-width:2px; border-radius:4px; padding:.1em .4em; font:inherit; font-size:.92em}
+
+.ctl{
+  background:var(--panel); border:1px solid var(--rule); color:var(--ink);
+  border-radius:7px; padding:.35rem .65rem; font:inherit; font-size:clamp(11px,.6em,15px);
+  font-weight:600; cursor:pointer;
+}
+.ctl:hover{border-color:var(--accent); color:var(--accent)}
+
+.overlay{
+  position:fixed; inset:0; background:color-mix(in srgb,var(--bg) 93%, transparent);
+  backdrop-filter:blur(3px); display:none; place-items:center; z-index:50; padding:2rem;
+}
+.overlay.on{display:grid}
+.overlay .sheet{
+  background:var(--panel); border:1px solid var(--rule); border-radius:14px;
+  padding:2rem 2.5rem; max-width:64ch; max-height:80vh; overflow:auto;
+}
+.overlay h3{margin-top:0; color:var(--accent)}
+.overlay table{border-collapse:collapse; width:100%; font-size:.95em}
+.overlay th,.overlay td{border:1px solid var(--rule); padding:.35rem .6rem; text-align:right}
+.overlay th{background:var(--bg); color:var(--accent)}
+.keylist{list-style:none; padding:0; margin:0}
+.keylist li{display:flex; gap:1rem; padding:.35rem 0; border-bottom:1px solid var(--rule)}
+.keylist li span:first-child{flex:0 0 9rem}
+
+/* screen-reader-only live data: a canvas alone is not accessible */
+.sr-only{position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0}
+
+/* 768-tall projectors are still common; reclaim vertical space so the side
+   panel never has to scroll during a lesson. */
+@media (max-height:780px){
+  .stage{padding:.6rem 1.8rem .5rem; gap:.5rem}
+  .card{padding:.7rem .9rem}
+  .card h3{margin-bottom:.25rem}
+  .card p{margin:.25rem 0; line-height:1.42}
+  .side{gap:.6rem}
+  .chip{padding:.35rem .65rem}
+  .readout{gap:.4rem}
+  .lede{line-height:1.35}
+  .mathline{line-height:1.6}
+  table.org th, table.org td{padding:.28rem .45rem}
+  .move{padding:.6rem .7rem}
+}
+
+/* ---------- the MOVE strip ----------
+   Always on screen during the twelve-step walk, with the current MOVE lit.
+   The whole point of the walk is that every box has a parent, so the parent
+   has to be visible at the moment the box is being filled. */
+.movestrip{display:flex; gap:.5rem; margin:.45rem 0 0; flex-wrap:wrap}
+.movepill{
+  flex:1 1 0; min-width:9ch;
+  background:var(--panel); border:1px solid var(--rule); border-radius:9px;
+  padding:.3rem .6rem; display:flex; align-items:baseline; gap:.45rem;
+  opacity:.42; transition:opacity .2s, border-color .2s, background .2s;
+}
+.movepill .n{font-size:1.15em; font-weight:700; color:var(--dim)}
+.movepill .nm{font-size:.92em; font-weight:700; color:var(--dim)}
+.movepill.done{opacity:.72}
+.movepill.now{
+  opacity:1; border-color:var(--accent2); border-width:2px;
+  background:color-mix(in srgb,var(--accent2) 12%, var(--panel));
+}
+.movepill.now .n, .movepill.now .nm{color:var(--accent2)}
+@media (max-height:780px){ .movepill{padding:.22rem .5rem} }
+
+/* the box number being filled, as a big marker beside the title */
+.boxnum{
+  display:inline-block; min-width:2.1em; text-align:center;
+  background:var(--accent2); color:var(--bg); border-radius:8px;
+  padding:.05em .3em; margin-right:.5rem; font-weight:700;
+}
+
+/* the ladder, filling a row at a time on the walk */
+table.ladder{border-collapse:collapse; width:100%; font-size:.93em; font-variant-numeric:tabular-nums}
+table.ladder th, table.ladder td{border:1px solid var(--rule); padding:.3rem .5rem; text-align:left}
+table.ladder thead th{background:var(--bg); text-align:center; font-weight:700; font-size:.88em}
+table.ladder thead th.motion{color:var(--accent2)}
+table.ladder thead th.fbd{color:var(--accent)}
+table.ladder tbody th{background:var(--bg); font-weight:700; width:6.5em; font-size:.86em}
+table.ladder tr.lit td{background:color-mix(in srgb,var(--accent2) 13%, var(--bg))}
+table.ladder tr.solved td{background:color-mix(in srgb,var(--ok) 16%, var(--bg))}
+
+.fade{animation:fade .4s ease}
+@keyframes fade{from{opacity:0; transform:translateY(6px)} to{opacity:1; transform:none}}
+@media (prefers-reduced-motion:reduce){ .fade{animation:none} }
+</style>
+</head>
+<body>
+
+<div class="stage">
+  <div class="bar">
+    <span class="eyebrow" id="eyebrow">The N2L protocol</span>
+    <span class="spacer"></span>
+    <button class="ctl" id="themeBtn" type="button">Dark</button>
+    <button class="ctl" id="dataBtn" type="button" title="Show the numbers (D)">Data</button>
+    <button class="ctl" id="helpBtn" type="button" title="Keyboard help (?)">Keys</button>
+    <span class="meta" id="counter">1 / 1</span>
+  </div>
+
+  <div id="head"></div>
+  <div class="body" id="body"></div>
+
+  <div class="rail">
+    <div class="dots" id="dots"></div>
+    <span class="hint"><kbd>&larr;</kbd> <kbd>&rarr;</kbd> move &middot; <kbd>R</kbd> reset &middot; <kbd>?</kbd> keys</span>
+  </div>
+</div>
+
+<div class="overlay" id="dataOverlay"><div class="sheet" id="dataSheet"></div></div>
+<div class="overlay" id="helpOverlay"><div class="sheet">
+  <h3>Presenter keys</h3>
+  <ul class="keylist">
+    <li><span><kbd>&rarr;</kbd> <kbd>Space</kbd> <kbd>PgDn</kbd></span><span>Next step</span></li>
+    <li><span><kbd>&larr;</kbd> <kbd>PgUp</kbd></span><span>Previous step</span></li>
+    <li><span><kbd>1</kbd>&ndash;<kbd>3</kbd></span><span>Take the class's vote on the normal-force step</span></li>
+    <li><span><kbd>1</kbd> <kbd>2</kbd></span><span>On the two-column step, solve the y axis then the x axis</span></li>
+    <li><span><kbd>Space</kbd></span><span>On the slider step, sweep the angle before moving on</span></li>
+    <li><span><kbd>&uarr;</kbd> <kbd>&darr;</kbd></span><span>On the slider step, nudge the angle</span></li>
+    <li><span><kbd>R</kbd></span><span>Reset this step (clear the class's guesses)</span></li>
+    <li><span><kbd>F</kbd></span><span>Change the pull (100 &rarr; 150 &rarr; 60 N)</span></li>
+    <li><span><kbd>D</kbd></span><span>Show the raw numbers</span></li>
+    <li><span><kbd>T</kbd></span><span>Light / dark</span></li>
+    <li><span><kbd>Home</kbd></span><span>Back to the first step</span></li>
+    <li><span><kbd>Esc</kbd></span><span>Close an overlay</span></li>
+  </ul>
+  <p style="color:var(--dim);font-size:.9em">A presentation remote usually sends PgUp/PgDn, so it drives this directly.</p>
+</div></div>
+
+<div class="sr-only" id="srLive" aria-live="polite"></div>
+
+<script src="../js/linearization-engine.js"></script>
+<script>
+(function(){
+'use strict';
+var E = window.LinEngine;
+
+/* =====================================================================
+   Theme — persisted, and shared with the rest of the site's convention.
+   ===================================================================== */
+function applyTheme(t){
+  if(t === 'dark') document.body.setAttribute('data-theme','dark');
+  else document.body.removeAttribute('data-theme');
+  document.getElementById('themeBtn').textContent = t === 'dark' ? 'Light' : 'Dark';
+  try{ localStorage.setItem('theme', t); }catch(e){}
+  render();
+}
+function currentTheme(){
+  return document.body.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+}
+try{ if(localStorage.getItem('theme') === 'dark') document.body.setAttribute('data-theme','dark'); }catch(e){}
+
+/* =====================================================================
+   The situation. One crate, one rope at an angle, friction under it.
+
+   Every number on every step comes from here, so pressing F re-runs the
+   whole lesson with a different pull. Chosen so that F < F_g at all times:
+   the crate never lifts off, which keeps N > 0 and the y equation honest.
+
+   g = 10 N/kg — the house value. The full page says what changes at 9.8.
+   ===================================================================== */
+var M = { m:20, g:10, F:100, muk:0.25, theta:34 };
+var F_CYCLE = [100, 150, 60];
+
+function rad(d){ return d*Math.PI/180; }
+function Fg(){ return M.m*M.g; }                              // 200 N
+function Fpar(th){ return M.F*Math.cos(rad(th)); }            // the useful part
+function Fperp(th){ return M.F*Math.sin(rad(th)); }           // the part that unloads the floor
+function N(th){ return Math.max(0, Fg() - Fperp(th)); }       // from the y axis
+function Ff(th){ return M.muk*N(th); }
+function ax(th){ return (Fpar(th) - Ff(th))/M.m; }
+
+/* The angle where pulling up has cost you all of your acceleration.
+   Solved numerically so it stays correct when F changes. */
+function thetaStall(){
+  var lo = 0, hi = 89.9;
+  if(ax(lo) <= 0) return 0;
+  if(ax(hi) > 0) return null;
+  for(var i=0;i<60;i++){ var mid=(lo+hi)/2; if(ax(mid) > 0) lo=mid; else hi=mid; }
+  return (lo+hi)/2;
+}
+
+function num(v, d){ return Number(v).toFixed(d == null ? 1 : d); }
+function esc(t){ return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+/* =====================================================================
+   Figure primitives. E.prepareCanvas gives device-resolution backing and
+   E.themeColors the shared palette; the arrows and the angle arc below are
+   local because a free-body diagram has no equivalent in the engine.
+   ===================================================================== */
+function figBase(){
+  try{ return parseFloat(getComputedStyle(document.body).fontSize) || 20; }
+  catch(e){ return 20; }
+}
+function accent(name){
+  var dark = document.body.getAttribute('data-theme') === 'dark';
+  var P = dark
+    ? { orange:'#DA702C', purple:'#8B7EC8', green:'#879A39', red:'#D14D41', blue:'#4385BE',
+        cyan:'#3AA99F', magenta:'#CE5D97', yellow:'#D0A215' }
+    : { orange:'#BC5215', purple:'#5E409D', green:'#66800B', red:'#AF3029', blue:'#205EA6',
+        cyan:'#24837B', magenta:'#A02F6F', yellow:'#AD8301' };
+  return P[name];
+}
+/* Each force keeps the SAME color on every step and on the packet, so the
+   normal force is the green one everywhere it appears. */
+var COL = {
+  pull:   function(){ return accent('purple'); },
+  grav:   function(){ return accent('blue'); },
+  normal: function(){ return accent('green'); },
+  fric:   function(){ return accent('red'); },
+  comp:   function(){ return accent('orange'); }
+};
+
+function ctxOf(cv){
+  var g = E.prepareCanvas(cv), c = E.themeColors();
+  /* The canvas is transparent over .plotwrap, so the color that hides a line
+     behind a label is the CARD's background, not the page's. */
+  try{
+    var panel = getComputedStyle(document.body).getPropertyValue('--panel').trim();
+    if(panel) c = Object.assign({}, c, { bg: panel });
+  }catch(e){}
+  return { ctx:g.ctx, w:g.w, h:g.h, c:c, base:figBase() };
+}
+
+/* An arrow with a solid head. dx/dy are in pixels, y already screen-down. */
+function arrow(F, x, y, dx, dy, color, width){
+  var ctx = F.ctx, len = Math.hypot(dx, dy);
+  if(len < 1) return;
+  var lw = width || Math.max(2.4, F.base*0.15);
+  var head = Math.min(len*0.42, Math.max(7, lw*3.1));
+  var ux = dx/len, uy = dy/len;
+  var bx = x + ux*(len-head), by = y + uy*(len-head);
+  ctx.strokeStyle = color; ctx.lineWidth = lw; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(bx, by); ctx.stroke();
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.moveTo(x + ux*len, y + uy*len);
+  ctx.lineTo(bx - uy*head*0.40, by + ux*head*0.40);
+  ctx.lineTo(bx + uy*head*0.40, by - ux*head*0.40);
+  ctx.closePath(); ctx.fill();
+}
+function dashedArrow(F, x, y, dx, dy, color){
+  var ctx = F.ctx;
+  ctx.save();
+  ctx.setLineDash([F.base*0.26, F.base*0.22]);
+  arrow(F, x, y, dx, dy, color, Math.max(1.8, F.base*0.09));
+  ctx.restore();
+}
+/* A label on an opaque plate, clamped inside the figure so nothing is lost
+   off the edge when the projector is a different shape than the laptop. */
+function tag(F, x, y, text, color, align){
+  var ctx = F.ctx, fs = Math.max(11, Math.round(F.base*0.76));
+  ctx.font = '700 ' + fs + 'px "Fira Code", monospace';
+  ctx.textBaseline = 'middle';
+  var tw = ctx.measureText(text).width;
+  var ox = align === 'right' ? -tw : align === 'center' ? -tw/2 : 0;
+  var left = Math.max(2, Math.min(x + ox, F.w - tw - 2));
+  var top  = Math.max(fs*0.8, Math.min(y, F.h - fs*0.8));
+  ctx.fillStyle = F.c.bg; ctx.globalAlpha = 0.9;
+  ctx.fillRect(left - fs*0.3, top - fs*0.78, tw + fs*0.6, fs*1.56);
+  ctx.globalAlpha = 1;
+  ctx.fillStyle = color; ctx.textAlign = 'left'; ctx.fillText(text, left, top);
+}
+function angleArc(F, x, y, r, th, color){
+  var ctx = F.ctx;
+  ctx.strokeStyle = color; ctx.lineWidth = Math.max(1.5, F.base*0.07);
+  ctx.setLineDash([]);
+  ctx.beginPath(); ctx.arc(x, y, r, -rad(th), 0); ctx.stroke();
+  var fs = Math.max(10, Math.round(F.base*0.66));
+  ctx.font = '600 ' + fs + 'px "Fira Code", monospace';
+  ctx.fillStyle = color; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+  ctx.fillText(num(th,0) + '°', x + r*1.12, y - r*0.42);
+}
+
+/* ---------------------------------------------------------------------
+   The figure: the physical picture across the top, the free-body diagram
+   below it. Both in one canvas, because the point of the step is that the
+   second is a reading of the first — and splitting them into two cards
+   invites students to treat the FBD as a separate ritual.
+   --------------------------------------------------------------------- */
+function drawScene(cv, o){
+  o = o || {};
+  var F = ctxOf(cv), ctx = F.ctx, c = F.c, base = F.base;
+  var th = o.theta == null ? M.theta : o.theta;
+  var splitTop = Math.round(F.h*0.34);
+
+  /* ---------- the physical picture ---------- */
+  var floorY = splitTop - base*0.5;
+  var bw = Math.min(F.w*0.17, base*4.6), bh = bw*0.66;
+  var bx = F.w*0.30, by = floorY - bh;
+
+  ctx.strokeStyle = c.axis; ctx.lineWidth = Math.max(2, base*0.11);
+  ctx.beginPath(); ctx.moveTo(F.w*0.06, floorY); ctx.lineTo(F.w*0.94, floorY); ctx.stroke();
+  /* hatching under the floor reads as "ground" at projector distance */
+  ctx.strokeStyle = c.grid; ctx.lineWidth = Math.max(1, base*0.05);
+  ctx.beginPath();
+  for(var hx = F.w*0.06; hx < F.w*0.94; hx += base*0.6){
+    ctx.moveTo(hx, floorY); ctx.lineTo(hx - base*0.32, floorY + base*0.34);
+  }
+  ctx.stroke();
+
+  ctx.fillStyle = c.grid; ctx.strokeStyle = c.axis; ctx.lineWidth = Math.max(1.8, base*0.09);
+  ctx.beginPath(); ctx.rect(bx, by, bw, bh); ctx.fill(); ctx.stroke();
+  var fs0 = Math.max(10, Math.round(base*0.68));
+  ctx.fillStyle = c.text; ctx.font = '700 ' + fs0 + 'px "Fira Code", monospace';
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText(M.m + ' kg', bx + bw/2, by + bh/2);
+
+  /* the rope, pulled from the top corner at theta above the horizontal */
+  var rx = bx + bw, ry = by + bh*0.22, rl = Math.min(F.w*0.26, base*7);
+  arrow(F, rx, ry, Math.cos(rad(th))*rl, -Math.sin(rad(th))*rl, COL.pull(), Math.max(2.6,base*0.14));
+  angleArc(F, rx, ry, Math.min(rl*0.45, base*2.3), th, c.muted);
+  tag(F, rx + Math.cos(rad(th))*rl + base*0.3, ry - Math.sin(rad(th))*rl,
+      'F = ' + num(M.F,0) + ' N', COL.pull(), 'left');
+  if(o.showMotion){
+    var my = floorY + base*1.15;
+    arrow(F, bx, my, -base*2.0, 0, c.muted, Math.max(1.6,base*0.08));
+    tag(F, bx - base*2.3, my, 'slides this way → along the floor only', c.muted, 'right');
+  }
+
+  /* ---------- the free-body diagram ---------- */
+  /* One pixels-per-newton scale for every vector, fixed against F_g, so the
+     normal force visibly shrinks instead of being renormalised each frame. */
+  /* The vertical budget is tight: the gravity arrow is a full `room` long and
+     its label sits below the tip, so cy sits slightly above center and `room`
+     leaves a margin at both ends. The +y label goes BESIDE the axis — above it
+     it lands on the floor hatching of the picture overhead. */
+  var cx = F.w*0.52, cy = splitTop + (F.h - splitTop)*0.47;
+  var room = Math.min((F.h - splitTop)*0.355, F.w*0.28);
+  var S = room/Fg();
+
+  ctx.strokeStyle = c.grid; ctx.lineWidth = 1; ctx.setLineDash([3,3]);
+  ctx.beginPath();
+  ctx.moveTo(cx - F.w*0.34, cy); ctx.lineTo(cx + F.w*0.34, cy);
+  ctx.moveTo(cx, cy - room*1.08); ctx.lineTo(cx, cy + room*1.08);
+  ctx.stroke(); ctx.setLineDash([]);
+  var fsa = Math.max(9, Math.round(base*0.6));
+  ctx.font = '600 ' + fsa + 'px "Fira Code", monospace';
+  ctx.fillStyle = c.muted; ctx.textBaseline = 'middle';
+  ctx.textAlign = 'left';
+  ctx.fillText('+x', cx + F.w*0.345, cy);
+  ctx.fillText('+y', cx + base*0.35, cy - room*1.08);
+
+  /* the object, as a dot at the center of mass — CED 2.2.B.3 */
+  ctx.beginPath(); ctx.arc(cx, cy, Math.max(5, base*0.26), 0, Math.PI*2);
+  ctx.fillStyle = c.text; ctx.fill();
+
+  var nMag = N(th), fMag = Ff(th);
+
+  if(o.components){
+    /* gravity and normal are already on an axis; only the pull breaks up */
+    dashedArrow(F, cx, cy, Fpar(th)*S, 0, COL.comp());
+    dashedArrow(F, cx, cy, 0, -Fperp(th)*S, COL.comp());
+    tag(F, cx + Fpar(th)*S*0.55, cy + base*0.95, 'F cosθ = ' + num(Fpar(th)) + ' N', COL.comp(), 'center');
+    tag(F, cx + base*0.45, cy - Fperp(th)*S - base*0.5, 'F sinθ = ' + num(Fperp(th)) + ' N', COL.comp(), 'left');
+  }
+
+  arrow(F, cx, cy, Math.cos(rad(th))*M.F*S, -Math.sin(rad(th))*M.F*S, COL.pull());
+  arrow(F, cx, cy, 0, Fg()*S, COL.grav());
+  arrow(F, cx, cy, 0, -nMag*S, COL.normal());
+  arrow(F, cx, cy, -fMag*S, 0, COL.fric());
+
+  tag(F, cx + Math.cos(rad(th))*M.F*S + base*0.35, cy - Math.sin(rad(th))*M.F*S - base*0.35,
+      'F  ' + num(M.F,0) + ' N', COL.pull(), 'left');
+  tag(F, cx + base*0.45, cy + Fg()*S + base*0.45, 'Fₒ = mg  ' + num(Fg(),0) + ' N', COL.grav(), 'left');
+  tag(F, cx + base*0.45, cy - nMag*S - base*0.45,
+      'N  ' + num(nMag) + ' N' + (o.flagN ? '   ← not mg' : ''),
+      o.flagN ? COL.fric() : COL.normal(), 'left');
+  tag(F, cx - fMag*S - base*0.45, cy - base*0.8, 'f = μN  ' + num(fMag) + ' N', COL.fric(), 'right');
+
+  /* How far N has fallen below mg — the one number the whole vote is about. */
+  if(o.showGap && Fperp(th) > 1){
+    ctx.strokeStyle = COL.fric(); ctx.lineWidth = Math.max(1.6, base*0.08);
+    ctx.setLineDash([base*0.24, base*0.2]);
+    var gx = cx - room*0.52;
+    ctx.beginPath();
+    ctx.moveTo(gx, cy - nMag*S); ctx.lineTo(gx, cy - Fg()*S);
+    ctx.stroke(); ctx.setLineDash([]);
+    tag(F, gx - base*0.4, (cy - nMag*S + cy - Fg()*S)/2,
+        'mg − N = ' + num(Fg() - nMag) + ' N', COL.fric(), 'right');
+  }
+}
+
+/* The a-vs-theta curve for the sweep step. Flat it is not: the whole point is
+   that pulling upward trades useful force for a lighter floor, and past a
+   certain angle the trade stops paying. */
+function drawAngleCurve(cv){
+  var F = ctxOf(cv), ctx = F.ctx, c = F.c, base = F.base;
+  var fs = Math.max(10, Math.round(base*0.74)), ls = Math.max(12, Math.round(base*0.96));
+  var padL = Math.round(fs*3.0 + ls*1.3), padB = Math.round(fs*1.5 + ls*1.4);
+  var padT = Math.round(ls*1.0), padR = Math.round(ls*1.5);
+  var pw = F.w - padL - padR, ph = F.h - padT - padB;
+  if(pw <= 10 || ph <= 10) return;
+
+  var amax = ax(0), amin = Math.min(0, ax(85));
+  var hi = amax + (amax - amin)*0.18, lo = amin - (amax - amin)*0.12;
+  function X(t){ return padL + t/90*pw; }
+  function Y(v){ return padT + ph - (v - lo)/(hi - lo)*ph; }
+
+  ctx.strokeStyle = c.grid; ctx.lineWidth = 1;
+  ctx.beginPath();
+  for(var t = 0; t <= 90; t += 15){ var xx = Math.round(X(t))+0.5; ctx.moveTo(xx, padT); ctx.lineTo(xx, padT+ph); }
+  ctx.stroke();
+  ctx.strokeStyle = c.axis; ctx.lineWidth = Math.max(2, base*0.10);
+  ctx.beginPath();
+  ctx.moveTo(padL, padT); ctx.lineTo(padL, padT+ph); ctx.lineTo(padL+pw, padT+ph);
+  ctx.stroke();
+
+  /* a = 0 is the line that matters, so it is drawn and labeled */
+  if(lo < 0 && hi > 0){
+    ctx.strokeStyle = c.muted; ctx.lineWidth = 1; ctx.setLineDash([4,3]);
+    ctx.beginPath(); ctx.moveTo(padL, Y(0)); ctx.lineTo(padL+pw, Y(0)); ctx.stroke();
+    ctx.setLineDash([]);
+  }
+
+  ctx.fillStyle = c.muted; ctx.font = fs + 'px "Fira Code", monospace';
+  ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+  for(var t2 = 0; t2 <= 90; t2 += 15) ctx.fillText(t2 + '°', X(t2), padT+ph+fs*0.45);
+  ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+  var step = (hi-lo) > 4 ? 1 : 0.5;
+  for(var v = Math.ceil(lo/step)*step; v <= hi; v += step)
+    ctx.fillText(v.toFixed(1), padL-fs*0.5, Y(v));
+
+  ctx.fillStyle = c.text; ctx.font = '600 ' + ls + 'px "Fira Code", monospace';
+  ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
+  ctx.fillText('angle of the rope  θ', padL + pw/2, F.h - ls*0.2);
+  ctx.save();
+  ctx.translate(ls*0.9, padT + ph/2); ctx.rotate(-Math.PI/2);
+  ctx.textBaseline = 'top'; ctx.fillText('acceleration a (m/s²)', 0, 0);
+  ctx.restore();
+
+  ctx.save();
+  ctx.beginPath(); ctx.rect(padL, padT, pw, ph); ctx.clip();
+  ctx.strokeStyle = c.point; ctx.lineWidth = Math.max(2.4, base*0.13);
+  ctx.beginPath();
+  for(var i = 0; i <= 180; i++){
+    var tt = i/2, yy = Y(ax(tt));
+    if(i === 0) ctx.moveTo(X(tt), yy); else ctx.lineTo(X(tt), yy);
+  }
+  ctx.stroke();
+
+  var th = M.theta;
+  ctx.strokeStyle = c.muted; ctx.lineWidth = 1; ctx.setLineDash([3,3]);
+  ctx.beginPath(); ctx.moveTo(X(th), padT+ph); ctx.lineTo(X(th), Y(ax(th))); ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.beginPath(); ctx.arc(X(th), Y(ax(th)), Math.max(5, base*0.28), 0, Math.PI*2);
+  ctx.fillStyle = ax(th) > 0 ? accent('green') : accent('red'); ctx.fill();
+  ctx.lineWidth = Math.max(1.4, base*0.07); ctx.strokeStyle = c.bg; ctx.stroke();
+
+  var st = thetaStall();
+  if(st != null){
+    ctx.beginPath(); ctx.arc(X(st), Y(0), Math.max(4, base*0.22), 0, Math.PI*2);
+    ctx.strokeStyle = accent('red'); ctx.lineWidth = Math.max(1.8, base*0.09); ctx.stroke();
+  }
+  ctx.restore();
+
+  if(st != null)
+    tag(F, X(st), Y(0) - base*1.5, 'a = 0 at θ = ' + num(st,0) + '°', accent('red'), 'center');
+  tag(F, X(th) + base*0.5, Y(ax(th)) - base*1.0,
+      'a = ' + num(ax(th),2) + ' m/s²', c.point, 'left');
+}
+
+/* =====================================================================
+   EXAMPLE 1 — the brick on the bench.
+
+   No angles anywhere, deliberately. The first pass through the protocol has
+   to be about the PROTOCOL; an angle in it turns all twelve steps into
+   trigonometry practice and the structure is what gets lost. The angled
+   case is example 2, once the twelve boxes mean something.
+
+   Same numbers as WORKED EXAMPLE 1 in the n2l_protocol packet, so what goes
+   up on the board is what is in their hands.
+   ===================================================================== */
+var B = { m:3.0, T:12, f:6.0, g:10 };
+function bFg(){ return B.m*B.g; }          /* 30 N */
+function bN(){ return bFg(); }             /* nothing else is vertical here */
+function bNet(){ return B.T - B.f; }       /* +6.0 N */
+function bA(){ return bNet()/B.m; }        /* +2.0 m/s^2 */
+
+var MOVE_NAMES = ['Draw', 'Split', 'Write', 'Solve'];
+
+/* The twelve boxes on the organizer, one per arrow press, each tagged with
+   the MOVE it lives inside. `fig` is how much of the figure is drawn by
+   then and `org` how many rows of the ladder are filled. */
+var WALK = [
+  { n:1, move:1, title:'Physical diagram', fig:1,
+    todo:'Sketch what is actually there — the bench, the brick, the rope pulling it.',
+    why:'This is a picture of the situation, not a free-body diagram. You cannot choose a system you have not drawn, and you cannot list forces on an object you cannot see touching anything.' },
+
+  { n:2, move:1, title:'Choose your system', fig:2,
+    todo:'Ring the brick, and only the brick. Everything outside the ring is the environment.',
+    why:'Change the ring and you change the list. Tension is external to the brick — ring the brick AND the rope together and it becomes internal, and disappears from the diagram entirely.' },
+
+  { n:3, move:1, title:'Coordinate axes', fig:3,
+    todo:'Put axes on the page: +x along the bench in the direction it slides, +y up.',
+    why:'Axes are a choice, not a law. Choose them so the acceleration lies along one of them — that is what keeps each equation down to one unknown.' },
+
+  { n:4, move:1, title:'Sign conventions', fig:4,
+    todo:'Write it down: along +x or +y is positive, opposite is negative.',
+    why:'This is the step everyone skips, and it is where the sign errors come from. Decide it once, in ink, before any force has a number attached.' },
+
+  { n:5, move:1, title:'Givens', fig:4,
+    todo:'m = ' + B.m.toFixed(1) + ' kg,  T = ' + B.T + ' N,  f = ' + B.f.toFixed(1) + ' N. That is everything stated.',
+    why:'Notice what you were NOT given: the normal force. Something missing from the givens is usually a hint about which axis is going to hand it to you.' },
+
+  { n:6, move:1, title:'Finds', fig:4,
+    todo:'The net force on the brick, and its acceleration.',
+    why:'Writing the target down stops you solving for the first thing that happens to fall out of the algebra and calling it the answer.' },
+
+  { n:7, move:1, title:'Force diagram', fig:7,
+    todo:'Four arrows from the dot: T forward, f backward, N up, F₉ down. Length shows size.',
+    why:'One arrow per interaction, and you must be able to name the other object. If you cannot name it, it is not a force — there is no "force of moving".' },
+
+  { n:8, move:2, title:'Component form', fig:7,
+    todo:'Nothing to do. Every force here already lies on an axis.',
+    why:'The step is not optional, it is just free today. The moment a force arrives at an angle this becomes the step that decides whether everything after it works.' },
+
+  { n:9, move:3, title:'Vector equations', fig:7, org:1,
+    todo:'ΣF = ma on each axis — and build each side from its own source.',
+    why:'Both columns say ΣF, because they are the same ΣF. The left one is built from what the brick is DOING; the right one from what is TOUCHING it. Writing them as one line hides that there were two jobs.' },
+
+  { n:10, move:3, title:'Scalar', fig:10, org:2,
+    todo:'Put the signs on, from step 4. T is +' + B.T + ', f is −' + B.f.toFixed(1) + ', N is +N, F₉ is −' + bFg().toFixed(0) + '.',
+    why:'This is where step 4 pays for itself. Magnitudes become signed components, and nothing after this line has to remember which way anything was pointing.' },
+
+  { n:11, move:3, title:'Simplify', fig:10, org:3,
+    todo:'y: ΣFy = 0 and ΣFy = N − ' + bFg().toFixed(0) + '.   x: ΣFx = ' + B.m.toFixed(1) + 'ax and ΣFx = ' + B.T + ' − ' + B.f.toFixed(1) + '.',
+    why:'One equation, one unknown, on each axis. If an equation has two unknowns in it, you went to the wrong axis first.' },
+
+  { n:12, move:4, title:'Combine equations', fig:10, org:4,
+    todo:'N = ' + bN().toFixed(0) + ' N.   a = ' + bNet().toFixed(1) + '/' + B.m.toFixed(1) + ' = ' + bA().toFixed(1) + ' m/s², forward.',
+    why:'The net force is ' + bNet().toFixed(1) + ' N, not ' + (B.T + B.f).toFixed(0) + ' N. Opposite vectors subtract — and that is the only arithmetic in the entire problem.' }
+];
+
+/* =====================================================================
+   Steps. Each is a small declarative object; `kind` picks the layout.
+   ===================================================================== */
+var STEPS = [
+  { kind:'title', eyebrow:'AP Physics · Unit 2',
+    h1:'Two Answers, One Equation',
+    lede:'ΣF = ma is not a formula with a blank in it. It is an equation between two lists you build in two different places — and the problem is solved the moment you make them agree.' },
+
+  { kind:'prose', eyebrow:'Example 1 · the ask',
+    h2:'A brick, a string, and one question.',
+    bullets:[
+      ['The situation','A 3.0 kg brick is dragged across a bench. The string pulls it forward with 12 N. Friction drags backward with 6.0 N.'],
+      ['The question','What is the net force on the brick, and what is its acceleration?'],
+      ['No angles','Every force here lies flat along an axis. That is on purpose — today is about the twelve boxes, not about trigonometry.']
+    ],
+    foot:'We are going to do this one box at a time. Twelve presses of the arrow key, twelve boxes on your organizer — and each one will tell you which of the four MOVES it belongs to.' }
+]
+  /* the twelve, injected so the array above stays readable */
+  .concat(WALK.map(function(w){ return { kind:'walk', eyebrow:'①②③④ step ' + w.n + ' of 12', walk:w }; }))
+  .concat([
+
+  { kind:'prose', eyebrow:'That was all twelve',
+    h2:'Four moves. Twelve boxes. One division.',
+    moves:true,
+    foot:'You have now filled every box on the sheet once. Nothing in example 2 is a new step — the only thing that changes is that MOVE ② stops being free.' },
+
+  { kind:'prose', eyebrow:'Example 2 · the ask',
+    h2:'Now tilt the rope.',
+    bullets:[
+      ['The change','Same idea, but the rope on a {m} kg crate pulls {F} N at {th}° above the horizontal instead of flat along the bench.'],
+      ['Step ② wakes up','One force is now on neither axis, so it gets split into components. That is the only difference.'],
+      ['And one thing breaks','In example 1 the y axis gave N = mg. Do not assume that again — look first.']
+    ],
+    foot:'Same twelve boxes, same four moves. Watch what happens to the normal force.' },
+
+  { kind:'vote', eyebrow:'You decide' },
+
+  { kind:'columns', eyebrow:'Two sources, one equation' },
+
+  { kind:'sweep', eyebrow:'Change the angle' },
+
+  { kind:'title', eyebrow:'Your turn',
+    h1:'Start on the y axis.',
+    lede:'Open the full page to change the pull, the mass and the friction yourself, work the elevator cases, and diagnose the one worked solution that is wrong.' }
+]);
+
+/* =====================================================================
+   State
+   ===================================================================== */
+var state = {
+  i: 0,
+  pick: null,      // the class's vote on the normal force
+  tried: {},
+  axis: 0,         // how many axes have been solved on the two-column step
+  played: {}       // demo steps already run once
+};
+
+function step(){ return STEPS[state.i]; }
+
+function votes(){
+  return [
+    { id:'gt',  label:'GREATER than mg' },
+    { id:'eq',  label:'EQUAL to mg' },
+    { id:'lt',  label:'LESS than mg' }
+  ];
+}
+
+function resetStep(){
+  state.pick = null; state.tried = {}; state.axis = 0;
+  M.theta = 34;
+  delete state.played[state.i];
+  stopAnim();
+  render();
+}
+
+/* =====================================================================
+   Animation. Respects prefers-reduced-motion by jumping to the end state —
+   the point of every animation here is the destination, not the travel.
+   ===================================================================== */
+var anim = null;
+function easeInOut(t){ return t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3)/2; }
+function reduced(){
+  return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+function stopAnim(){ if(anim){ cancelAnimationFrame(anim.raf); anim = null; } }
+function run(ms, onFrame, onDone){
+  stopAnim();
+  if(reduced()){ onFrame(1); if(onDone) onDone(); render(); return; }
+  var t0 = performance.now();
+  function frame(now){
+    var p = Math.min(1, (now - t0)/ms);
+    onFrame(easeInOut(p));
+    if(p < 1){ anim.raf = requestAnimationFrame(frame); }
+    else { anim = null; if(onDone) onDone(); render(); }
+  }
+  anim = { raf: requestAnimationFrame(frame) };
+}
+function lerp(a, b, t){ return a + (b-a)*t; }
+
+/* =====================================================================
+   Rendering
+   ===================================================================== */
+var head = document.getElementById('head');
+var body = document.getElementById('body');
+
+function render(){
+  var st = step();
+  document.getElementById('eyebrow').textContent = st.eyebrow || 'The N2L protocol';
+  document.getElementById('counter').textContent = (state.i + 1) + ' / ' + STEPS.length;
+  renderDots();
+
+  if(st.kind === 'title')   renderTitle(st);
+  if(st.kind === 'walk')    renderWalk(st);
+  if(st.kind === 'prose')   renderProse(st);
+  if(st.kind === 'vote')    renderVote(st);
+  if(st.kind === 'columns') renderColumns(st);
+  if(st.kind === 'sweep')   renderSweep(st);
+  schedFit();
+}
+
+function renderDots(){
+  var d = document.getElementById('dots');
+  if(d.children.length !== STEPS.length){
+    d.innerHTML = STEPS.map(function(){ return '<span class="dot"></span>'; }).join('');
+  }
+  for(var i=0;i<d.children.length;i++){
+    d.children[i].className = 'dot' + (i < state.i ? ' done' : i === state.i ? ' now' : '');
+  }
+}
+
+function renderTitle(st){
+  head.className = ''; head.innerHTML = '';
+  body.className = 'body single';
+  body.innerHTML =
+    '<div class="fade" style="text-align:center;max-width:32ch;margin:auto">' +
+      '<h1>' + esc(st.h1) + '</h1>' +
+      '<p class="lede" style="margin:1.5rem auto 0">' + esc(st.lede) + '</p>' +
+      (state.i === STEPS.length - 1
+        ? '<p style="margin-top:2rem"><a class="ctl" style="text-decoration:none;display:inline-block;padding:.7rem 1.2rem;font-size:1em" href="forceProblemSolving.html">Open the full page →</a></p>'
+        : '') +
+    '</div>';
+  setSR('');
+}
+
+/* Copy written once, numbers filled in from the live situation. */
+function subst(t){
+  return String(t).replace(/\{m\}/g, M.m)
+                  .replace(/\{F\}/g, num(M.F,0))
+                  .replace(/\{th\}/g, num(M.theta,0))
+                  .replace(/\{mu\}/g, M.muk)
+                  .replace(/\{g\}/g, M.g);
+}
+
+var MOVES = [
+  ['①','Draw','The physical picture, the system you chose, your axes and sign convention, then the free-body diagram.',
+   'organizer 1 · 2 · 3 · 4 · 7'],
+  ['②','Split','Break any force that sits on neither axis into components. Nothing else gets broken up.',
+   'organizer 7, component form'],
+  ['③','Write','One equation per axis — and build each side from its own source: ΣF from the motion, ΣF from the diagram.',
+   'organizer 8 · 9 · 10 · 11'],
+  ['④','Solve','Combine the equations. Only now does a calculator come out.',
+   'organizer 12']
+];
+
+function renderProse(st){
+  head.className = ''; head.innerHTML = '';
+  body.className = 'body center';
+  var h = '<div class="fade prose-wrap">';
+  h += '<h2>' + esc(subst(st.h2)) + '</h2>';
+  if(st.bullets){
+    h += '<div class="cardgrid">';
+    st.bullets.forEach(function(b){
+      h += '<div class="card' + (st.warn ? ' warn' : '') + '">' +
+             '<h3>' + esc(b[0]) + '</h3><p>' + esc(subst(b[1])) + '</p></div>';
+    });
+    h += '</div>';
+  }
+  if(st.moves){
+    h += '<div class="moves">';
+    MOVES.forEach(function(mv){
+      h += '<div class="move"><span class="n">' + mv[0] + '</span>' +
+           '<h4>' + esc(mv[1]) + '</h4><p>' + esc(mv[2]) +
+           '<span class="sub">' + esc(mv[3]) + '</span></p></div>';
+    });
+    h += '</div>';
+  }
+  if(st.foot) h += '<p class="lede prose-foot">' + esc(subst(st.foot)) + '</p>';
+  h += '</div>';
+  body.innerHTML = h;
+  setSR('');
+}
+
+/* =====================================================================
+   EXAMPLE 1's figure: the brick, built up one step at a time.
+
+   `lvl` is the walk step number. Nothing appears before the box that puts
+   it there, so the picture on screen is always exactly what a student who
+   has been following along has on their own sheet.
+   ===================================================================== */
+function drawBrick(cv, lvl){
+  var F = ctxOf(cv), ctx = F.ctx, c = F.c, base = F.base;
+  var hasFBD = lvl >= 7;
+  var splitTop = hasFBD ? Math.round(F.h*0.40) : F.h;
+
+  /* ---------- the physical picture ---------- */
+  var floorY = hasFBD ? splitTop - base*0.6 : F.h*0.62;
+  var bw = Math.min(F.w*0.17, base*5.0), bh = bw*0.62;
+  var bx = F.w*0.30, by = floorY - bh;
+
+  ctx.strokeStyle = c.axis; ctx.lineWidth = Math.max(2, base*0.11);
+  ctx.beginPath(); ctx.moveTo(F.w*0.08, floorY); ctx.lineTo(F.w*0.80, floorY); ctx.stroke();
+  ctx.strokeStyle = c.grid; ctx.lineWidth = Math.max(1, base*0.05);
+  ctx.beginPath();
+  for(var hx = F.w*0.08; hx < F.w*0.80; hx += base*0.6){
+    ctx.moveTo(hx, floorY); ctx.lineTo(hx - base*0.32, floorY + base*0.34);
+  }
+  ctx.stroke();
+
+  ctx.fillStyle = c.grid; ctx.strokeStyle = c.axis; ctx.lineWidth = Math.max(1.8, base*0.09);
+  ctx.beginPath(); ctx.rect(bx, by, bw, bh); ctx.fill(); ctx.stroke();
+  var fs0 = Math.max(10, Math.round(base*0.68));
+  ctx.fillStyle = c.text; ctx.font = '700 ' + fs0 + 'px "Fira Code", monospace';
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText(B.m.toFixed(1) + ' kg', bx + bw/2, by + bh/2);
+
+  /* the string */
+  var rl = Math.min(F.w*0.16, base*4.2);
+  arrow(F, bx + bw, by + bh*0.4, rl, 0, COL.pull(), Math.max(2.4, base*0.13));
+  tag(F, bx + bw + rl + base*0.3, by + bh*0.4, 'T = ' + B.T + ' N', COL.pull(), 'left');
+
+  /* (2) the system ring */
+  if(lvl >= 2){
+    ctx.strokeStyle = accent('cyan'); ctx.lineWidth = Math.max(1.6, base*0.08);
+    ctx.setLineDash([base*0.3, base*0.24]);
+    ctx.beginPath();
+    ctx.rect(bx - base*0.5, by - base*0.5, bw + base*1.0, bh + base*1.0);
+    ctx.stroke(); ctx.setLineDash([]);
+    tag(F, bx - base*0.5, by - base*0.95, 'system: the brick', accent('cyan'), 'left');
+  }
+
+  /* (3) the axes, and (4) what counts as positive */
+  if(lvl >= 3){
+    var axx = F.w*0.84, axy = floorY - base*1.6;
+    arrow(F, axx, axy, base*1.9, 0, c.muted, Math.max(1.6, base*0.08));
+    arrow(F, axx, axy, 0, -base*1.9, c.muted, Math.max(1.6, base*0.08));
+    ctx.fillStyle = c.muted;
+    ctx.font = '700 ' + Math.max(10, Math.round(base*0.66)) + 'px "Fira Code", monospace';
+    ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+    ctx.fillText('+x', axx + base*2.05, axy);
+    ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
+    ctx.fillText('+y', axx, axy - base*2.05);
+    if(lvl >= 4)
+      tag(F, axx + base*0.1, axy + base*1.2, 'these ways are +', accent('cyan'), 'center');
+  }
+
+  if(!hasFBD) return;
+
+  /* ---------- the free-body diagram ---------- */
+  var cx = F.w*0.46, cy = splitTop + (F.h - splitTop)*0.47;
+  var room = Math.min((F.h - splitTop)*0.355, F.w*0.26);
+  var SC = room/bFg();
+  var signed = lvl >= 10;
+
+  ctx.strokeStyle = c.grid; ctx.lineWidth = 1; ctx.setLineDash([3,3]);
+  ctx.beginPath();
+  ctx.moveTo(cx - F.w*0.34, cy); ctx.lineTo(cx + F.w*0.34, cy);
+  ctx.moveTo(cx, cy - room*1.08); ctx.lineTo(cx, cy + room*1.08);
+  ctx.stroke(); ctx.setLineDash([]);
+  ctx.fillStyle = c.muted;
+  ctx.font = '600 ' + Math.max(9, Math.round(base*0.6)) + 'px "Fira Code", monospace';
+  ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+  ctx.fillText('+x', cx + F.w*0.345, cy);
+  ctx.fillText('+y', cx + base*0.35, cy - room*1.08);
+
+  arrow(F, cx, cy, B.T*SC, 0, COL.pull());
+  arrow(F, cx, cy, -B.f*SC, 0, COL.fric());
+  arrow(F, cx, cy, 0, -bN()*SC, COL.normal());
+  arrow(F, cx, cy, 0, bFg()*SC, COL.grav());
+
+  ctx.beginPath(); ctx.arc(cx, cy, Math.max(5, base*0.26), 0, Math.PI*2);
+  ctx.fillStyle = c.text; ctx.fill();
+
+  /* Step 10 is where magnitudes become signed components, so that is the
+     step where the signs appear on the labels. */
+  tag(F, cx + B.T*SC + base*0.35, cy - base*0.85,
+      'T  ' + (signed ? '+' : '') + B.T, COL.pull(), 'left');
+  tag(F, cx - B.f*SC - base*0.35, cy - base*0.85,
+      'f  ' + (signed ? '−' : '') + B.f.toFixed(1), COL.fric(), 'right');
+  tag(F, cx + base*0.4, cy - bN()*SC - base*0.45,
+      'N  ' + (signed ? '+N' : 'N = ?'), COL.normal(), 'left');
+  tag(F, cx + base*0.4, cy + bFg()*SC + base*0.45,
+      'F₉ = mg  ' + (signed ? '−' : '') + bFg().toFixed(0), COL.grav(), 'left');
+}
+
+/* The four pills, with the current MOVE lit. */
+function moveStrip(cur){
+  var h = '<div class="movestrip">';
+  for(var i = 1; i <= 4; i++){
+    var cls = i === cur ? 'now' : (i < cur ? 'done' : '');
+    h += '<span class="movepill ' + cls + '">' +
+           '<span class="n">' + String.fromCharCode(0x245F + i) + '</span>' +
+           '<span class="nm">' + MOVE_NAMES[i-1] + '</span></span>';
+  }
+  return h + '</div>';
+}
+
+/* The ladder, filling one row per step from 9 to 12. */
+function ladderHTML(org){
+  var rows = [
+    ['(9) Vector',
+     '\u03A3<b>F</b><sub>x</sub> = m<b>a</b><sub>x</sub>',
+     '\u03A3<b>F</b><sub>x</sub> = <b>T</b> + <b>f</b>',
+     '\u03A3<b>F</b><sub>y</sub> = m<b>a</b><sub>y</sub>',
+     '\u03A3<b>F</b><sub>y</sub> = <b>N</b> + <b>F</b><sub>g</sub>'],
+    ['(10) scalar',
+     '\u03A3F<sub>x</sub> = ma<sub>x</sub>',
+     '\u03A3F<sub>x</sub> = +T \u2212 f',
+     '\u03A3F<sub>y</sub> = ma<sub>y</sub>, and a<sub>y</sub> = 0',
+     '\u03A3F<sub>y</sub> = +N \u2212 F<sub>g</sub>'],
+    ['(11) simplify',
+     '\u03A3F<sub>x</sub> = ' + B.m.toFixed(1) + 'a<sub>x</sub>',
+     '\u03A3F<sub>x</sub> = ' + B.T + ' \u2212 ' + B.f.toFixed(1) + ' = +' + bNet().toFixed(1),
+     '\u03A3F<sub>y</sub> = ' + B.m.toFixed(1) + '(0) = 0',
+     '\u03A3F<sub>y</sub> = N \u2212 ' + bFg().toFixed(0)],
+    ['(12) Combine',
+     B.m.toFixed(1) + 'a<sub>x</sub> = +' + bNet().toFixed(1),
+     '\u21D2 a<sub>x</sub> = ' + bA().toFixed(1) + ' m/s\u00B2',
+     'N \u2212 ' + bFg().toFixed(0) + ' = 0',
+     '\u21D2 N = ' + bN().toFixed(0) + ' N']
+  ];
+  var h = '<p style="margin:0 0 .3rem;font-size:.84em;color:var(--dim)"><b>bold</b> = vector</p><table class="ladder"><thead><tr><th></th>' +
+          '<th class="motion" colspan="1">x: MOTION</th><th class="fbd">x: DIAGRAM</th>' +
+          '<th class="motion">y: MOTION</th><th class="fbd">y: DIAGRAM</th></tr></thead><tbody>';
+  for(var r = 0; r < 4; r++){
+    if(r >= org) break;
+    var cls = (r === org - 1) ? (r === 3 ? 'solved' : 'lit') : '';
+    h += '<tr class="' + cls + '"><th scope="row">' + rows[r][0] + '</th>' +
+         '<td>' + rows[r][1] + '</td><td>' + rows[r][2] + '</td>' +
+         '<td>' + rows[r][3] + '</td><td>' + rows[r][4] + '</td></tr>';
+  }
+  return h + '</tbody></table>';
+}
+
+function renderWalk(st){
+  var w = st.walk;
+
+  head.className = 'tight';
+  head.innerHTML =
+    '<h2><span class="boxnum">' + w.n + '</span>' + esc(w.title) + '</h2>' +
+    '<p class="lede">' + esc(w.todo) + '</p>' +
+    moveStrip(w.move);
+
+  body.className = 'body split';
+  body.innerHTML =
+    '<div class="plotwrap"><canvas id="fig"></canvas>' +
+      '<div class="plotcap">' +
+        (w.fig >= 7 ? 'the situation, and the free-body diagram read off it'
+                    : 'the situation — the free-body diagram comes at box 7') +
+      '</div></div>' +
+    '<div class="side" id="side"></div>';
+
+  drawBrick(document.getElementById('fig'), w.fig);
+
+  var h = '<div class="card"><h3>Why this box exists</h3><p>' + esc(w.why) + '</p></div>';
+  if(w.org) h += '<div class="card" style="border-left-color:var(--accent2)">' +
+                   '<h3>The organizer, so far</h3>' + ladderHTML(w.org) + '</div>';
+  document.getElementById('side').innerHTML = h;
+
+  setSR('Box ' + w.n + ' of 12, inside MOVE ' + w.move + ', ' +
+        MOVE_NAMES[w.move-1] + '. ' + w.todo);
+}
+
+/* ---------------------------------------------------------------------
+   The vote. N = mg is the habit that survives into the unit test, so it
+   gets the diagram, a commitment, and then the number.
+   --------------------------------------------------------------------- */
+function renderVote(st){
+  var th = M.theta, settled = !!state.pick;
+
+  head.className = 'tight';
+  head.innerHTML =
+    '<h2>The floor pushes up with N. Is it bigger than mg, smaller, or exactly mg?</h2>' +
+    '<p class="lede">Commit before you compute. The rope is pulling partly upward — and the crate is not leaving the floor.</p>';
+
+  body.className = 'body split';
+  body.innerHTML =
+    '<div class="plotwrap"><canvas id="fig"></canvas>' +
+      '<div class="plotcap">the situation, and the free-body diagram read off it</div></div>' +
+    '<div class="side" id="side"></div>';
+
+  drawScene(document.getElementById('fig'), {
+    theta: th, showGap: settled, flagN: settled && state.pick !== 'lt'
+  });
+
+  var h = '<div class="card"><h3>Pick one — press 1, 2 or 3</h3><div class="picker" id="picker">';
+  votes().forEach(function(v, i){
+    var tried = state.tried[v.id], right = v.id === 'lt';
+    var cls = 'pick' + (tried ? ' tried ' + (right ? 'right' : 'wrong') : '');
+    h += '<button class="' + cls + '" data-v="' + v.id + '">' +
+           '<span class="k">' + (i+1) + '</span>' + esc(v.label) + '</button>';
+  });
+  h += '</div></div>';
+
+  if(settled){
+    var right = state.pick === 'lt';
+    h += '<div class="card ' + (right ? 'ok' : 'no') + '">' +
+         '<h3>' + (right ? 'Less than mg.' : 'Not this one.') + '</h3>' +
+         '<p>The rope takes <b>' + num(Fperp(th)) + ' N</b> of the crate’s weight off the floor, so the floor only has to supply the rest. ' +
+         'N is <b>' + num(N(th)) + ' N</b>, not ' + num(Fg(),0) + ' N.</p>' +
+         '<p class="readout" style="margin-top:.6rem">' +
+           '<span class="chip">mg <b>' + num(Fg(),0) + '</b> N</span>' +
+           '<span class="chip">F sinθ <b>' + num(Fperp(th)) + '</b> N</span>' +
+           '<span class="chip' + (right ? ' big' : ' bad') + '">N <b>' + num(N(th)) + '</b> N</span>' +
+         '</p></div>' +
+         '<div class="card warn"><h3>Why it matters twice</h3>' +
+         '<p>Friction is μN, so getting N wrong gets friction wrong too — and friction is on the <em>other</em> axis. One error, both equations.</p></div>';
+  } else {
+    h += '<div class="card warn"><h3>Before you vote</h3>' +
+         '<p>N = mg is true for a crate sitting on a floor with nothing else touching it. Look at the diagram and count what else is touching this one.</p></div>' +
+         '<div class="card"><h3>Ask the class</h3>' +
+         '<p>If you pulled straight up with ' + num(M.F,0) + ' N, what would the floor push with then?</p></div>';
+  }
+  document.getElementById('side').innerHTML = h;
+
+  var picker = document.getElementById('picker');
+  if(picker) picker.addEventListener('click', function(e){
+    var b = e.target.closest('[data-v]');
+    if(b) vote(b.getAttribute('data-v'));
+  });
+  srScene();
+}
+
+/* ---------------------------------------------------------------------
+   The two-column step. This is the whole lesson: on y the motion side is
+   known and the diagram side is not; on x it is the other way round. Press
+   1 then 2 to solve them in that order and watch the unknown swap sides.
+   --------------------------------------------------------------------- */
+function renderColumns(st){
+  var th = M.theta;
+
+  head.className = 'tight';
+  head.innerHTML =
+    '<h2>Every axis gives one equation — but the unknown is on a different side each time.</h2>' +
+    '<p class="lede">Press <kbd>1</kbd> to solve the y axis, then <kbd>2</kbd> for x. Watch which column you are reading the answer out of.</p>';
+
+  body.className = 'body split';
+  body.innerHTML =
+    '<div class="twocol" id="org"></div>' +
+    '<div class="side" id="side"></div>';
+
+  var yDone = state.axis >= 1, xDone = state.axis >= 2;
+
+  var rows =
+    '<tr class="' + (yDone ? 'solved' : '') + '"><th scope="row">y</th>' +
+      '<td class="known">a<sub>y</sub> = 0' +
+        '<span class="tagline">it stays on the floor, so ΣF<sub>y</sub> = m(0) = 0</span></td>' +
+      '<td class="' + (yDone ? 'known' : 'unknown') + '">N + F sinθ − mg' +
+        '<span class="tagline">' + (yDone
+          ? 'N = mg − F sinθ = ' + num(Fg(),0) + ' − ' + num(Fperp(th)) + ' = <b>' + num(N(th)) + ' N</b>'
+          : 'N is unknown — this is what the y axis is for') + '</span></td></tr>' +
+    '<tr class="' + (xDone ? 'solved' : '') + '"><th scope="row">x</th>' +
+      '<td class="' + (xDone ? 'known' : 'unknown') + '">ΣF<sub>x</sub> = ma<sub>x</sub>' +
+        '<span class="tagline">' + (xDone
+          ? 'a<sub>x</sub> = <b>' + num(ax(th),2) + ' m/s²</b>'
+          : 'a<sub>x</sub> is the thing you were asked for') + '</span></td>' +
+      '<td class="' + (yDone ? 'known' : 'unknown') + '">F cosθ − μN' +
+        '<span class="tagline">' + (yDone
+          ? num(Fpar(th)) + ' − ' + M.muk + '(' + num(N(th)) + ') = ' + num(Fpar(th) - Ff(th)) + ' N'
+          : 'needs N from the y axis first') + '</span></td></tr>';
+
+  document.getElementById('org').innerHTML =
+    '<table class="org"><caption>Green is known. Red is not. Each row is one equation.</caption>' +
+      '<thead><tr><th scope="col"></th>' +
+        '<th scope="col" class="motion">③ from the MOTION</th>' +
+        '<th scope="col" class="fbd">③ from the DIAGRAM</th></tr></thead>' +
+      '<tbody>' + rows + '</tbody></table>';
+
+  var h = '';
+  if(!yDone){
+    h += '<div class="card"><h3>Start where you know something</h3>' +
+         '<p>You know nothing about ΣF<sub>x</sub> yet. But you know the crate is not sinking into the floor or lifting off it — so a<sub>y</sub> = 0, and the motion column hands you a complete left side for free.</p></div>' +
+         '<div class="card warn"><h3>Ask the class</h3>' +
+         '<p>Which row has a side you can fill in with no arithmetic at all?</p></div>';
+  } else if(!xDone){
+    h += '<div class="card ok"><h3>y gave you a force</h3>' +
+         '<p>The motion side was 0, so the diagram side had to be 0 too. That is one equation with one unknown, and the unknown was <b>N = ' + num(N(th)) + ' N</b>.</p></div>' +
+         '<div class="card"><h3>Now x, and it runs backwards</h3>' +
+         '<p>On x the diagram side is now fully known — ' + num(Fpar(th)) + ' N forward, ' + num(Ff(th)) + ' N of friction back. The unknown has moved to the <em>motion</em> side. Press <kbd>2</kbd>.</p></div>';
+  } else {
+    h += '<div class="card ok"><h3>Both axes, opposite directions</h3>' +
+         '<p class="theory">a = ' + num(ax(th),2) + ' m/s²</p>' +
+         '<p>On y you knew the motion and solved for a force. On x you knew the forces and solved for the motion. Same equation, read both ways.</p></div>' +
+         '<div class="card"><h3>This is the whole method</h3>' +
+         '<p>Every force problem you will meet is this, with different words on the arrows. The elevator, the sled, the block on a ramp — all of them.</p>' +
+         '<p class="readout" style="margin-top:.6rem">' +
+           '<span class="chip">N <b>' + num(N(th)) + '</b> N</span>' +
+           '<span class="chip">f <b>' + num(Ff(th)) + '</b> N</span>' +
+           '<span class="chip big">a <b>' + num(ax(th),2) + '</b> m/s²</span>' +
+         '</p></div>' +
+         '<div class="card warn"><h3>Ask the class</h3>' +
+         '<p>Could you have done x first? What would have stopped you?</p></div>';
+  }
+  document.getElementById('side').innerHTML = h;
+  srScene();
+}
+
+/* ---------------------------------------------------------------------
+   The sweep. Dragging theta trades useful force against a lighter floor,
+   and past a certain angle the trade stops paying. The viewport is held
+   still so the curve does not rescale under the marker.
+   --------------------------------------------------------------------- */
+function renderSweep(st){
+  head.className = 'tight';
+  head.innerHTML =
+    '<h2>Pull more upward. Does the crate accelerate more, or less?</h2>' +
+    '<p class="lede">Press <kbd>Space</kbd> to sweep the angle, or drag it. Watch N and a at the same time.</p>';
+
+  if(!document.getElementById('thSlider')){
+    body.className = 'body demo';
+    body.innerHTML =
+      '<div class="plotwrap"><canvas id="figS"></canvas>' +
+        '<div class="plotcap">free-body diagram — N shrinks as the rope lifts</div></div>' +
+      '<div class="plotwrap"><canvas id="curve"></canvas>' +
+        '<div class="plotcap">acceleration against the angle of the rope</div></div>' +
+      '<div class="duobar">' +
+        '<label for="thSlider">θ</label>' +
+        '<input type="range" id="thSlider" min="0" max="85" step="0.5" ' +
+          'aria-label="Angle of the rope, degrees" value="' + M.theta + '">' +
+        '<span class="readout" id="sweepChips"></span>' +
+      '</div>';
+    document.getElementById('thSlider').addEventListener('input', function(){
+      stopAnim();
+      M.theta = parseFloat(this.value);
+      drawSweep();
+    });
+  }
+  drawSweep();
+}
+
+/* Everything that changes as theta changes. Kept out of renderSweep so a drag
+   or an animation frame redraws without rebuilding the slider being dragged. */
+function drawSweep(){
+  var sl = document.getElementById('thSlider');
+  if(!sl) return;
+  if(document.activeElement !== sl) sl.value = M.theta;
+  sl.setAttribute('aria-valuetext', num(M.theta,0) + ' degrees');
+
+  drawScene(document.getElementById('figS'), { theta:M.theta, showGap:true });
+  drawAngleCurve(document.getElementById('curve'));
+
+  var th = M.theta, a = ax(th), st = thetaStall();
+  document.getElementById('sweepChips').innerHTML =
+    '<span class="chip">θ <b>' + num(th,0) + '°</b></span>' +
+    '<span class="chip">N <b>' + num(N(th)) + '</b> N</span>' +
+    '<span class="chip">f = μN <b>' + num(Ff(th)) + '</b> N</span>' +
+    '<span class="chip">F cosθ <b>' + num(Fpar(th)) + '</b> N</span>' +
+    '<span class="chip' + (a > 0.001 ? ' big' : ' bad') + '">a <b>' + num(a,2) + '</b> m/s²</span>' +
+    (st != null ? '<span class="chip bad">stalls at <b>' + num(st,0) + '°</b></span>' : '');
+  srScene();
+}
+
+function srScene(){
+  var th = M.theta;
+  setSR('<p>With the rope at ' + num(th,0) + ' degrees, the pull of ' + num(M.F,0) +
+        ' newtons has a horizontal component of ' + num(Fpar(th)) +
+        ' newtons and a vertical component of ' + num(Fperp(th)) +
+        ' newtons. The weight is ' + num(Fg(),0) + ' newtons, so the normal force is ' +
+        num(N(th)) + ' newtons, which is less than the weight. Friction is ' +
+        num(Ff(th)) + ' newtons and the acceleration is ' + num(ax(th),2) +
+        ' meters per second squared.</p>');
+}
+function setSR(html){ document.getElementById('srLive').innerHTML = html; }
+
+/* =====================================================================
+   Fit-to-height
+
+   Type is sized off viewport height, but how many LINES a card wraps to
+   depends on the column's width — so a 1280x800 projector can overflow at a
+   size that fits on 1920x1080. Rather than hand-tune breakpoints, shrink the
+   offending panel until it fits. Nothing is clipped and the type stays as
+   large as the room allows.
+   ===================================================================== */
+function fitToHeight(el, box, floor){
+  if(!el || !box) return;
+  el.style.fontSize = '';
+  if(box.scrollHeight <= box.clientHeight + 1) return;
+  var scale = 1;
+  for(var i = 0; i < 16 && scale > floor; i++){
+    scale -= 0.035;
+    el.style.fontSize = scale.toFixed(3) + 'em';
+    if(box.scrollHeight <= box.clientHeight + 1) return;
+  }
+}
+
+function redraw(){
+  var k = step().kind;
+  if(k === 'sweep'){ drawSweep(); return; }
+  if(k === 'walk'){
+    var cvw = document.getElementById('fig');
+    if(cvw) drawBrick(cvw, step().walk.fig);
+    return;
+  }
+  if(k === 'vote'){
+    var cv = document.getElementById('fig');
+    if(cv) drawScene(cv, { theta:M.theta, showGap:!!state.pick,
+                           flagN: !!state.pick && state.pick !== 'lt' });
+  }
+}
+
+function fitStep(){
+  var side = document.querySelector('.side');
+  if(side) fitToHeight(side, side, 0.72);
+  var wrap = document.querySelector('.prose-wrap');
+  if(wrap) fitToHeight(wrap, body, 0.72);
+  var org = document.getElementById('org');
+  if(org) fitToHeight(org, org, 0.7);
+  redraw();
+}
+
+var fitRaf;
+function schedFit(){
+  // Run immediately — reading scrollHeight forces layout, so this is accurate
+  // right away and does not depend on requestAnimationFrame firing (which the
+  // browser throttles in background tabs).
+  fitStep();
+  cancelAnimationFrame(fitRaf);
+  fitRaf = requestAnimationFrame(fitStep);
+}
+
+/* =====================================================================
+   Interaction
+   ===================================================================== */
+function vote(id){
+  if(step().kind !== 'vote') return;
+  state.tried[id] = true;
+  state.pick = id;
+  renderVote(step());
+  schedFit();
+}
+
+function solveAxis(n){
+  if(step().kind !== 'columns') return;
+  // y must come first: that ordering IS the lesson, so x alone is refused.
+  if(n === 2 && state.axis < 1) return;
+  state.axis = Math.max(state.axis, n);
+  renderColumns(step());
+  schedFit();
+}
+
+function playSweep(){
+  state.played[state.i] = true;
+  var from = 0, to = 85;
+  M.theta = from;
+  run(4600, function(p){
+    M.theta = Math.round(lerp(from, to, p)*2)/2;
+    drawSweep();
+  });
+}
+
+function go(delta){
+  var n = Math.min(STEPS.length - 1, Math.max(0, state.i + delta));
+  if(n === state.i) return;
+  state.i = n;
+  resetStep();
+}
+
+function nudgeTheta(d){
+  if(step().kind !== 'sweep') return;
+  stopAnim();
+  M.theta = Math.max(0, Math.min(85, M.theta + d));
+  drawSweep();
+}
+
+document.addEventListener('keydown', function(e){
+  if(e.metaKey || e.ctrlKey || e.altKey) return;
+  var k = e.key, kind = step().kind;
+
+  if(k === 'Escape'){ closeOverlays(); return; }
+  if(document.querySelector('.overlay.on') && k !== '?'){ closeOverlays(); return; }
+
+  // On the sweep step, Space runs the demo the first time and advances after.
+  if(k === ' ' && kind === 'sweep' && !state.played[state.i]){
+    e.preventDefault(); playSweep(); return;
+  }
+  if(k === 'ArrowUp'   && kind === 'sweep'){ e.preventDefault(); nudgeTheta(+2.5); return; }
+  if(k === 'ArrowDown' && kind === 'sweep'){ e.preventDefault(); nudgeTheta(-2.5); return; }
+
+  if(k === 'ArrowRight' || k === ' ' || k === 'PageDown' || k === 'Enter'){ e.preventDefault(); go(1); return; }
+  if(k === 'ArrowLeft'  || k === 'PageUp' || k === 'Backspace'){ e.preventDefault(); go(-1); return; }
+  if(k === 'Home'){ e.preventDefault(); state.i = 0; resetStep(); return; }
+  if(k === 'End'){ e.preventDefault(); state.i = STEPS.length-1; resetStep(); return; }
+
+  if(k === 'r' || k === 'R'){ resetStep(); return; }
+  if(k === 'f' || k === 'F'){
+    var j = (F_CYCLE.indexOf(M.F) + 1) % F_CYCLE.length;
+    M.F = F_CYCLE[j < 0 ? 0 : j];
+    resetStep();
+    return;
+  }
+  if(k === 'd' || k === 'D'){ toggleData(); return; }
+  if(k === 't' || k === 'T'){ applyTheme(currentTheme() === 'dark' ? 'light' : 'dark'); return; }
+  if(k === '?'){ toggleHelp(); return; }
+
+  if(/^[1-3]$/.test(k) && kind === 'vote'){
+    var v = votes()[parseInt(k,10) - 1];
+    if(v) vote(v.id);
+  }
+  if(/^[12]$/.test(k) && kind === 'columns') solveAxis(parseInt(k,10));
+});
+
+function closeOverlays(){
+  document.getElementById('dataOverlay').classList.remove('on');
+  document.getElementById('helpOverlay').classList.remove('on');
+}
+function toggleHelp(){
+  var o = document.getElementById('helpOverlay');
+  var on = o.classList.contains('on'); closeOverlays();
+  if(!on) o.classList.add('on');
+}
+function toggleData(){
+  var o = document.getElementById('dataOverlay');
+  var on = o.classList.contains('on'); closeOverlays();
+  if(on) return;
+  var rows = '';
+  for(var t = 0; t <= 85; t += 5){
+    rows += '<tr><td>' + t + '</td><td>' + num(Fpar(t)) + '</td><td>' + num(Fperp(t)) +
+            '</td><td>' + num(N(t)) + '</td><td>' + num(Ff(t)) + '</td><td>' + num(ax(t),2) + '</td></tr>';
+  }
+  var st = thetaStall();
+  document.getElementById('dataSheet').innerHTML =
+    '<h3>The numbers — m = ' + M.m + ' kg, F = ' + num(M.F,0) + ' N, μ = ' + M.muk +
+      ', g = ' + M.g + ' N/kg</h3>' +
+    '<table><caption style="text-align:left;padding-bottom:.5rem;color:var(--dim)">' +
+      'N never equals mg except at θ = 0' +
+      (st != null ? ', and a reaches zero at θ = ' + num(st,1) + '°' : '') + '.</caption>' +
+    '<thead><tr><th>θ (°)</th><th>F cosθ</th><th>F sinθ</th><th>N</th><th>f = μN</th><th>a</th></tr></thead>' +
+    '<tbody>' + rows + '</tbody></table>' +
+    '<p style="color:var(--dim);font-size:.9em">Forces in N, a in m/s². The course works problems at ' +
+      'g = 10 N/kg; at 9.8 the weight is ' + num(M.m*9.8,0) + ' N and every N and f falls with it.</p>';
+  o.classList.add('on');
+}
+
+document.getElementById('helpBtn').addEventListener('click', toggleHelp);
+document.getElementById('dataBtn').addEventListener('click', toggleData);
+document.getElementById('themeBtn').addEventListener('click', function(){
+  applyTheme(currentTheme() === 'dark' ? 'light' : 'dark');
+});
+document.querySelectorAll('.overlay').forEach(function(o){
+  o.addEventListener('click', function(e){ if(e.target === o) closeOverlays(); });
+});
+
+// Projectors resize the viewport when they sync. Redraw instead of stretching.
+var rz;
+window.addEventListener('resize', function(){
+  clearTimeout(rz);
+  rz = setTimeout(function(){ fitStep(); }, 80);
+});
+
+applyTheme(currentTheme());
+resetStep();
+})();
+</script>
+</body>
+</html>
