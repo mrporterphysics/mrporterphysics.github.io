@@ -18,6 +18,41 @@ math: mathjax
 <!--- class: christmas--->
 
 
+# 2026.12.04 **AP Physics**
+
+##### **❓ of the 📅**: Is luck real, or just probability nobody was keeping track of? 🎲
+
+<div class ='columns'>
+
+ <div>
+
+#### 📋 Agenda
+
+1. ✅ Quiz 7
+2. Whiteboard both graphs
+3. Board Meeting
+4. Linearize $a$ vs. $1/m$
+5. Lab summary
+
+</div>
+
+<div>
+
+### 🎯 Goals
+
+🥅 _Build a model for how net force and mass determine acceleration_
+
+### 📆 Upcoming
+
+- HW: _**Signs and Components**_ — due today
+- Quiz 8 **Fri 12/11** — equilibrium, $F_g = mg$, Newton's 2nd Law
+
+</div>
+</div>
+
+---
+
+
 
 <div class='do-now'> 
  

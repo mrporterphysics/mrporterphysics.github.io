@@ -14,6 +14,35 @@ math: mathjax
 
 ---
 
+# 2026.12.04 **Earth Science**
+
+##### **❓ of the 📅**: Is luck real, or just probability nobody was keeping track of? 🎲
+
+<div class ='columns'>
+
+ <div>
+
+#### 📋 Agenda
+
+1. 🥼 Finish Candium Lab and Turn in
+2. How the earth was formed notes
+3. Intro Relative Dating (if time)
+
+</div>
+
+<div>
+
+### 🎯 Goals
+
+🥅 _Model with radioactive decay_
+
+### 📆 Upcoming
+
+</div>
+</div>
+
+---
+
 # 2026.12.03 **Earth Science**
 
 ##### **❓ of the 📅**: If you could safely experience any natural disaster from within it, which would you choose? 🌪
