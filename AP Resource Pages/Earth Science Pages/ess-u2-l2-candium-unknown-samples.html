@@ -8,9 +8,14 @@
 <!-- Self-contained on purpose, like the other Earth Science pages: it does not
      load the site theme.
 
-     The four samples match the lab key (ESS U2 L2, Part E) exactly:
-       A  50 parent : 50 daughter   B  25 : 75
-       C  12 parent : 88 daughter   D   6 : 94
+     The four samples are deliberately off the textbook ratios, and the totals
+     are not 100, so percent remaining has to be calculated from the total,
+     not read off the parent count. Ages at a 1,000-yr half-life:
+       A  44 : 54  (98)   44.9%  1.16 half-lives  ~1,160 yr
+       B  27 : 75  (102)  26.5%  1.92 half-lives  ~1,920 yr
+       C  14 : 90  (104)  13.5%  2.89 half-lives  ~2,890 yr
+       D   6 : 91  (97)    6.2%  4.01 half-lives  ~4,010 yr
+     These differ from the 50:50 / 25:75 / 12:88 / 6:94 bags in the printed key.
      Layouts come from a seeded generator, so every student who opens sample B
      sees the same tray, and the teacher sees the one they see.
      No answers (percent, half-lives, age) appear anywhere on this page. -->
@@ -278,12 +283,12 @@ footer a { color: inherit; }
 (function () {
   'use strict';
 
-  // Counts match the lab key exactly. Do not change one without the other.
+  // Ages for these counts are in the comment at the top of the file.
   var SAMPLES = {
-    A: { parent: 50, daughter: 50, seed: 1101 },
-    B: { parent: 25, daughter: 75, seed: 2203 },
-    C: { parent: 12, daughter: 88, seed: 3307 },
-    D: { parent: 6,  daughter: 94, seed: 4409 }
+    A: { parent: 44, daughter: 54, seed: 1101 },
+    B: { parent: 27, daughter: 75, seed: 2203 },
+    C: { parent: 14, daughter: 90, seed: 3307 },
+    D: { parent: 6,  daughter: 91, seed: 4409 }
   };
   var COLORS = ['#C62F2B', '#E0762A', '#E8B923', '#3C8D3F', '#2D6CB5', '#6B4226'];
   var W = 800, H = 520, R = 16, PAD = 26, MIN_GAP = 37;
