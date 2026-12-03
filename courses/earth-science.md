@@ -48,6 +48,7 @@ Content-only decks that follow the guided-notes packets part for part. Every bla
 
 ### Geology
 - [Rocks & Rock Cycle](/Presentations/ES Presentations/Rocks/Rocks2025.html)
+- [Candium: Unknown Samples](/AP%20Resource%20Pages/Earth%20Science%20Pages/ess-u2-l2-candium-unknown-samples.html) — interactive: four sealed samples to date in Part E of the Absolute Dating Lab
 
 ### More Units Coming Soon
 Additional presentations for meteorology, oceanography, and environmental science will be added throughout the year.
