@@ -374,6 +374,9 @@ function thetaStall(){
 
 function num(v, d){ return Number(v).toFixed(d == null ? 1 : d); }
 function esc(t){ return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+/* The same F_<symbol> convention for escaped prose. Applied AFTER esc(), so
+   the <sub> it adds is the only markup in the string. */
+function subs(t){ return String(t).replace(/_(.)/g, '<sub>$1</sub>'); }
 
 /* =====================================================================
    Figure primitives. E.prepareCanvas gives device-resolution backing and
@@ -440,18 +443,40 @@ function dashedArrow(F, x, y, dx, dy, color){
 }
 /* A label on an opaque plate, clamped inside the figure so nothing is lost
    off the edge when the projector is a different shape than the laptop. */
+/* "F_N" -> F with a real subscript N. One underscore subscripts exactly the
+   next character; canvas has no <sub>, so the runs are measured and drawn
+   separately. The house notation is F_<symbol>, so these labels carry real
+   subscripts rather than a lookalike character or a flat "FN". */
+function splitSub(text){
+  var runs = [], buf = '';
+  for(var i = 0; i < text.length; i++){
+    if(text[i] === '_' && i + 1 < text.length){
+      if(buf){ runs.push([buf, false]); buf = ''; }
+      runs.push([text[i+1], true]); i++;
+    } else buf += text[i];
+  }
+  if(buf) runs.push([buf, false]);
+  return runs;
+}
 function tag(F, x, y, text, color, align){
   var ctx = F.ctx, fs = Math.max(11, Math.round(F.base*0.76));
-  ctx.font = '700 ' + fs + 'px "Fira Code", monospace';
+  var ss = Math.max(8, Math.round(fs*0.70)), runs = splitSub(text), tw = 0, i;
   ctx.textBaseline = 'middle';
-  var tw = ctx.measureText(text).width;
+  function setFont(sub){ ctx.font = '700 ' + (sub ? ss : fs) + 'px "Fira Code", monospace'; }
+  for(i = 0; i < runs.length; i++){ setFont(runs[i][1]); tw += ctx.measureText(runs[i][0]).width; }
   var ox = align === 'right' ? -tw : align === 'center' ? -tw/2 : 0;
   var left = Math.max(2, Math.min(x + ox, F.w - tw - 2));
   var top  = Math.max(fs*0.8, Math.min(y, F.h - fs*0.8));
   ctx.fillStyle = F.c.bg; ctx.globalAlpha = 0.9;
   ctx.fillRect(left - fs*0.3, top - fs*0.78, tw + fs*0.6, fs*1.56);
   ctx.globalAlpha = 1;
-  ctx.fillStyle = color; ctx.textAlign = 'left'; ctx.fillText(text, left, top);
+  ctx.fillStyle = color; ctx.textAlign = 'left';
+  var cxp = left;
+  for(i = 0; i < runs.length; i++){
+    setFont(runs[i][1]);
+    ctx.fillText(runs[i][0], cxp, top + (runs[i][1] ? fs*0.24 : 0));
+    cxp += ctx.measureText(runs[i][0]).width;
+  }
 }
 function angleArc(F, x, y, r, th, color){
   var ctx = F.ctx;
@@ -503,7 +528,7 @@ function drawScene(cv, o){
   arrow(F, rx, ry, Math.cos(rad(th))*rl, -Math.sin(rad(th))*rl, COL.pull(), Math.max(2.6,base*0.14));
   angleArc(F, rx, ry, Math.min(rl*0.45, base*2.3), th, c.muted);
   tag(F, rx + Math.cos(rad(th))*rl + base*0.3, ry - Math.sin(rad(th))*rl,
-      'F = ' + num(M.F,0) + ' N', COL.pull(), 'left');
+      'F_A = ' + num(M.F,0) + ' N', COL.pull(), 'left');
   if(o.showMotion){
     var my = floorY + base*1.15;
     arrow(F, bx, my, -base*2.0, 0, c.muted, Math.max(1.6,base*0.08));
@@ -543,8 +568,8 @@ function drawScene(cv, o){
     /* gravity and normal are already on an axis; only the pull breaks up */
     dashedArrow(F, cx, cy, Fpar(th)*S, 0, COL.comp());
     dashedArrow(F, cx, cy, 0, -Fperp(th)*S, COL.comp());
-    tag(F, cx + Fpar(th)*S*0.55, cy + base*0.95, 'F cosθ = ' + num(Fpar(th)) + ' N', COL.comp(), 'center');
-    tag(F, cx + base*0.45, cy - Fperp(th)*S - base*0.5, 'F sinθ = ' + num(Fperp(th)) + ' N', COL.comp(), 'left');
+    tag(F, cx + Fpar(th)*S*0.55, cy + base*0.95, 'F_A cosθ = ' + num(Fpar(th)) + ' N', COL.comp(), 'center');
+    tag(F, cx + base*0.45, cy - Fperp(th)*S - base*0.5, 'F_A sinθ = ' + num(Fperp(th)) + ' N', COL.comp(), 'left');
   }
 
   arrow(F, cx, cy, Math.cos(rad(th))*M.F*S, -Math.sin(rad(th))*M.F*S, COL.pull());
@@ -553,12 +578,12 @@ function drawScene(cv, o){
   arrow(F, cx, cy, -fMag*S, 0, COL.fric());
 
   tag(F, cx + Math.cos(rad(th))*M.F*S + base*0.35, cy - Math.sin(rad(th))*M.F*S - base*0.35,
-      'F  ' + num(M.F,0) + ' N', COL.pull(), 'left');
-  tag(F, cx + base*0.45, cy + Fg()*S + base*0.45, 'Fₒ = mg  ' + num(Fg(),0) + ' N', COL.grav(), 'left');
+      'F_A  ' + num(M.F,0) + ' N', COL.pull(), 'left');
+  tag(F, cx + base*0.45, cy + Fg()*S + base*0.45, 'F_g = mg  ' + num(Fg(),0) + ' N', COL.grav(), 'left');
   tag(F, cx + base*0.45, cy - nMag*S - base*0.45,
-      'N  ' + num(nMag) + ' N' + (o.flagN ? '   ← not mg' : ''),
+      'F_N  ' + num(nMag) + ' N' + (o.flagN ? '   ← not mg' : ''),
       o.flagN ? COL.fric() : COL.normal(), 'left');
-  tag(F, cx - fMag*S - base*0.45, cy - base*0.8, 'f = μN  ' + num(fMag) + ' N', COL.fric(), 'right');
+  tag(F, cx - fMag*S - base*0.45, cy - base*0.8, 'F_f_k = μ_kF_N  ' + num(fMag) + ' N', COL.fric(), 'right');
 
   /* How far N has fallen below mg — the one number the whole vote is about. */
   if(o.showGap && Fperp(th) > 1){
@@ -569,7 +594,7 @@ function drawScene(cv, o){
     ctx.moveTo(gx, cy - nMag*S); ctx.lineTo(gx, cy - Fg()*S);
     ctx.stroke(); ctx.setLineDash([]);
     tag(F, gx - base*0.4, (cy - nMag*S + cy - Fg()*S)/2,
-        'mg − N = ' + num(Fg() - nMag) + ' N', COL.fric(), 'right');
+        'mg − F_N = ' + num(Fg() - nMag) + ' N', COL.fric(), 'right');
   }
 }
 
@@ -692,7 +717,7 @@ var WALK = [
     why:'This is the step everyone skips, and it is where the sign errors come from. Decide it once, in ink, before any force has a number attached.' },
 
   { n:5, move:1, title:'Givens', fig:4,
-    todo:'m = ' + B.m.toFixed(1) + ' kg,  T = ' + B.T + ' N,  f = ' + B.f.toFixed(1) + ' N. That is everything stated.',
+    todo:'m = ' + B.m.toFixed(1) + ' kg,  F_T = ' + B.T + ' N,  F_f_k = ' + B.f.toFixed(1) + ' N. That is everything stated.',
     why:'Notice what you were NOT given: the normal force. Something missing from the givens is usually a hint about which axis is going to hand it to you.' },
 
   { n:6, move:1, title:'Finds', fig:4,
@@ -700,7 +725,7 @@ var WALK = [
     why:'Writing the target down stops you solving for the first thing that happens to fall out of the algebra and calling it the answer.' },
 
   { n:7, move:1, title:'Force diagram', fig:7,
-    todo:'Four arrows from the dot: T forward, f backward, N up, F₉ down. Length shows size.',
+    todo:'Four arrows from the dot: F_T forward, F_f_k backward, F_N up, F_g down. Length shows size.',
     why:'One arrow per interaction, and you must be able to name the other object. If you cannot name it, it is not a force — there is no "force of moving".' },
 
   { n:8, move:2, title:'Component form', fig:7,
@@ -712,15 +737,15 @@ var WALK = [
     why:'Both columns say ΣF, because they are the same ΣF. The left one is built from what the brick is DOING; the right one from what is TOUCHING it. Writing them as one line hides that there were two jobs.' },
 
   { n:10, move:3, title:'Scalar', fig:10, org:2,
-    todo:'Put the signs on, from step 4. T is +' + B.T + ', f is −' + B.f.toFixed(1) + ', N is +N, F₉ is −' + bFg().toFixed(0) + '.',
+    todo:'Put the signs on, from step 4. F_T is +' + B.T + ', F_f_k is −' + B.f.toFixed(1) + ', F_N is +F_N, F_g is −' + bFg().toFixed(0) + '.',
     why:'This is where step 4 pays for itself. Magnitudes become signed components, and nothing after this line has to remember which way anything was pointing.' },
 
   { n:11, move:3, title:'Simplify', fig:10, org:3,
-    todo:'y: ΣFy = 0 and ΣFy = N − ' + bFg().toFixed(0) + '.   x: ΣFx = ' + B.m.toFixed(1) + 'ax and ΣFx = ' + B.T + ' − ' + B.f.toFixed(1) + '.',
+    todo:'y: ΣF_y = 0 and ΣF_y = F_N − ' + bFg().toFixed(0) + '.   x: ΣF_x = ' + B.m.toFixed(1) + 'a_x and ΣF_x = ' + B.T + ' − ' + B.f.toFixed(1) + '.',
     why:'One equation, one unknown, on each axis. If an equation has two unknowns in it, you went to the wrong axis first.' },
 
   { n:12, move:4, title:'Combine equations', fig:10, org:4,
-    todo:'N = ' + bN().toFixed(0) + ' N.   a = ' + bNet().toFixed(1) + '/' + B.m.toFixed(1) + ' = ' + bA().toFixed(1) + ' m/s², forward.',
+    todo:'F_N = ' + bN().toFixed(0) + ' N.   a = ' + bNet().toFixed(1) + '/' + B.m.toFixed(1) + ' = ' + bA().toFixed(1) + ' m/s², forward.',
     why:'The net force is ' + bNet().toFixed(1) + ' N, not ' + (B.T + B.f).toFixed(0) + ' N. Opposite vectors subtract — and that is the only arithmetic in the entire problem.' }
 ];
 
@@ -755,7 +780,7 @@ var STEPS = [
     bullets:[
       ['The change','Same idea, but the rope on a {m} kg crate pulls {F} N at {th}° above the horizontal instead of flat along the bench.'],
       ['Step ② wakes up','One force is now on neither axis, so it gets split into components. That is the only difference.'],
-      ['And one thing breaks','In example 1 the y axis gave N = mg. Do not assume that again — look first.']
+      ['And one thing breaks','In example 1 the y axis gave F_N = mg. Do not assume that again — look first.']
     ],
     foot:'Same twelve boxes, same four moves. Watch what happens to the normal force.' },
 
@@ -892,12 +917,12 @@ function renderProse(st){
   head.className = ''; head.innerHTML = '';
   body.className = 'body center';
   var h = '<div class="fade prose-wrap">';
-  h += '<h2>' + esc(subst(st.h2)) + '</h2>';
+  h += '<h2>' + subs(esc(subst(st.h2))) + '</h2>';
   if(st.bullets){
     h += '<div class="cardgrid">';
     st.bullets.forEach(function(b){
       h += '<div class="card' + (st.warn ? ' warn' : '') + '">' +
-             '<h3>' + esc(b[0]) + '</h3><p>' + esc(subst(b[1])) + '</p></div>';
+             '<h3>' + subs(esc(b[0])) + '</h3><p>' + subs(esc(subst(b[1]))) + '</p></div>';
     });
     h += '</div>';
   }
@@ -905,12 +930,12 @@ function renderProse(st){
     h += '<div class="moves">';
     MOVES.forEach(function(mv){
       h += '<div class="move"><span class="n">' + mv[0] + '</span>' +
-           '<h4>' + esc(mv[1]) + '</h4><p>' + esc(mv[2]) +
-           '<span class="sub">' + esc(mv[3]) + '</span></p></div>';
+           '<h4>' + subs(esc(mv[1])) + '</h4><p>' + subs(esc(mv[2])) +
+           '<span class="sub">' + subs(esc(mv[3])) + '</span></p></div>';
     });
     h += '</div>';
   }
-  if(st.foot) h += '<p class="lede prose-foot">' + esc(subst(st.foot)) + '</p>';
+  if(st.foot) h += '<p class="lede prose-foot">' + subs(esc(subst(st.foot))) + '</p>';
   h += '</div>';
   body.innerHTML = h;
   setSR('');
@@ -952,7 +977,7 @@ function drawBrick(cv, lvl){
   /* the string */
   var rl = Math.min(F.w*0.16, base*4.2);
   arrow(F, bx + bw, by + bh*0.4, rl, 0, COL.pull(), Math.max(2.4, base*0.13));
-  tag(F, bx + bw + rl + base*0.3, by + bh*0.4, 'T = ' + B.T + ' N', COL.pull(), 'left');
+  tag(F, bx + bw + rl + base*0.3, by + bh*0.4, 'F_T = ' + B.T + ' N', COL.pull(), 'left');
 
   /* (2) the system ring */
   if(lvl >= 2){
@@ -1009,13 +1034,13 @@ function drawBrick(cv, lvl){
   /* Step 10 is where magnitudes become signed components, so that is the
      step where the signs appear on the labels. */
   tag(F, cx + B.T*SC + base*0.35, cy - base*0.85,
-      'T  ' + (signed ? '+' : '') + B.T, COL.pull(), 'left');
+      'F_T  ' + (signed ? '+' : '') + B.T, COL.pull(), 'left');
   tag(F, cx - B.f*SC - base*0.35, cy - base*0.85,
-      'f  ' + (signed ? '−' : '') + B.f.toFixed(1), COL.fric(), 'right');
+      'F_f_k  ' + (signed ? '−' : '') + B.f.toFixed(1), COL.fric(), 'right');
   tag(F, cx + base*0.4, cy - bN()*SC - base*0.45,
-      'N  ' + (signed ? '+N' : 'N = ?'), COL.normal(), 'left');
+      'F_N  ' + (signed ? '+F_N' : 'F_N = ?'), COL.normal(), 'left');
   tag(F, cx + base*0.4, cy + bFg()*SC + base*0.45,
-      'F₉ = mg  ' + (signed ? '−' : '') + bFg().toFixed(0), COL.grav(), 'left');
+      'F_g = mg  ' + (signed ? '−' : '') + bFg().toFixed(0), COL.grav(), 'left');
 }
 
 /* The four pills, with the current MOVE lit. */
@@ -1035,24 +1060,24 @@ function ladderHTML(org){
   var rows = [
     ['(9) Vector',
      '\u03A3<b>F</b><sub>x</sub> = m<b>a</b><sub>x</sub>',
-     '\u03A3<b>F</b><sub>x</sub> = <b>T</b> + <b>f</b>',
+     '\u03A3<b>F</b><sub>x</sub> = <b>F</b><sub>T</sub> + <b>F</b><sub>f</sub><sub>k</sub>',
      '\u03A3<b>F</b><sub>y</sub> = m<b>a</b><sub>y</sub>',
-     '\u03A3<b>F</b><sub>y</sub> = <b>N</b> + <b>F</b><sub>g</sub>'],
+     '\u03A3<b>F</b><sub>y</sub> = <b>F</b><sub>N</sub> + <b>F</b><sub>g</sub>'],
     ['(10) scalar',
      '\u03A3F<sub>x</sub> = ma<sub>x</sub>',
-     '\u03A3F<sub>x</sub> = +T \u2212 f',
+     '\u03A3F<sub>x</sub> = +F<sub>T</sub> \u2212 F<sub>f</sub><sub>k</sub>',
      '\u03A3F<sub>y</sub> = ma<sub>y</sub>, and a<sub>y</sub> = 0',
-     '\u03A3F<sub>y</sub> = +N \u2212 F<sub>g</sub>'],
+     '\u03A3F<sub>y</sub> = +F<sub>N</sub> \u2212 F<sub>g</sub>'],
     ['(11) simplify',
      '\u03A3F<sub>x</sub> = ' + B.m.toFixed(1) + 'a<sub>x</sub>',
      '\u03A3F<sub>x</sub> = ' + B.T + ' \u2212 ' + B.f.toFixed(1) + ' = +' + bNet().toFixed(1),
      '\u03A3F<sub>y</sub> = ' + B.m.toFixed(1) + '(0) = 0',
-     '\u03A3F<sub>y</sub> = N \u2212 ' + bFg().toFixed(0)],
+     '\u03A3F<sub>y</sub> = F<sub>N</sub> \u2212 ' + bFg().toFixed(0)],
     ['(12) Combine',
      B.m.toFixed(1) + 'a<sub>x</sub> = +' + bNet().toFixed(1),
      '\u21D2 a<sub>x</sub> = ' + bA().toFixed(1) + ' m/s\u00B2',
-     'N \u2212 ' + bFg().toFixed(0) + ' = 0',
-     '\u21D2 N = ' + bN().toFixed(0) + ' N']
+     'F<sub>N</sub> \u2212 ' + bFg().toFixed(0) + ' = 0',
+     '\u21D2 F<sub>N</sub> = ' + bN().toFixed(0) + ' N']
   ];
   var h = '<p style="margin:0 0 .3rem;font-size:.84em;color:var(--dim)"><b>bold</b> = vector</p><table class="ladder"><thead><tr><th></th>' +
           '<th class="motion" colspan="1">x: MOTION</th><th class="fbd">x: DIAGRAM</th>' +
@@ -1072,8 +1097,8 @@ function renderWalk(st){
 
   head.className = 'tight';
   head.innerHTML =
-    '<h2><span class="boxnum">' + w.n + '</span>' + esc(w.title) + '</h2>' +
-    '<p class="lede">' + esc(w.todo) + '</p>' +
+    '<h2><span class="boxnum">' + w.n + '</span>' + subs(esc(w.title)) + '</h2>' +
+    '<p class="lede">' + subs(esc(w.todo)) + '</p>' +
     moveStrip(w.move);
 
   body.className = 'body split';
@@ -1093,7 +1118,7 @@ function renderWalk(st){
   document.getElementById('side').innerHTML = h;
 
   setSR('Box ' + w.n + ' of 12, inside MOVE ' + w.move + ', ' +
-        MOVE_NAMES[w.move-1] + '. ' + w.todo);
+        MOVE_NAMES[w.move-1] + '. ' + w.todo.replace(/_/g, ''));
 }
 
 /* ---------------------------------------------------------------------
@@ -1105,7 +1130,7 @@ function renderVote(st){
 
   head.className = 'tight';
   head.innerHTML =
-    '<h2>The floor pushes up with N. Is it bigger than mg, smaller, or exactly mg?</h2>' +
+    '<h2>The floor pushes up with F<sub>N</sub>. Is it bigger than mg, smaller, or exactly mg?</h2>' +
     '<p class="lede">Commit before you compute. The rope is pulling partly upward — and the crate is not leaving the floor.</p>';
 
   body.className = 'body split';
@@ -1132,17 +1157,17 @@ function renderVote(st){
     h += '<div class="card ' + (right ? 'ok' : 'no') + '">' +
          '<h3>' + (right ? 'Less than mg.' : 'Not this one.') + '</h3>' +
          '<p>The rope takes <b>' + num(Fperp(th)) + ' N</b> of the crate’s weight off the floor, so the floor only has to supply the rest. ' +
-         'N is <b>' + num(N(th)) + ' N</b>, not ' + num(Fg(),0) + ' N.</p>' +
+         'F<sub>N</sub> is <b>' + num(N(th)) + ' N</b>, not ' + num(Fg(),0) + ' N.</p>' +
          '<p class="readout" style="margin-top:.6rem">' +
            '<span class="chip">mg <b>' + num(Fg(),0) + '</b> N</span>' +
-           '<span class="chip">F sinθ <b>' + num(Fperp(th)) + '</b> N</span>' +
-           '<span class="chip' + (right ? ' big' : ' bad') + '">N <b>' + num(N(th)) + '</b> N</span>' +
+           '<span class="chip">F<sub>A</sub> sinθ <b>' + num(Fperp(th)) + '</b> N</span>' +
+           '<span class="chip' + (right ? ' big' : ' bad') + '">F<sub>N</sub> <b>' + num(N(th)) + '</b> N</span>' +
          '</p></div>' +
          '<div class="card warn"><h3>Why it matters twice</h3>' +
-         '<p>Friction is μN, so getting N wrong gets friction wrong too — and friction is on the <em>other</em> axis. One error, both equations.</p></div>';
+         '<p>Friction is μ<sub>k</sub>F<sub>N</sub>, so getting F<sub>N</sub> wrong gets friction wrong too — and friction is on the <em>other</em> axis. One error, both equations.</p></div>';
   } else {
     h += '<div class="card warn"><h3>Before you vote</h3>' +
-         '<p>N = mg is true for a crate sitting on a floor with nothing else touching it. Look at the diagram and count what else is touching this one.</p></div>' +
+         '<p>F<sub>N</sub> = mg is true for a crate sitting on a floor with nothing else touching it. Look at the diagram and count what else is touching this one.</p></div>' +
          '<div class="card"><h3>Ask the class</h3>' +
          '<p>If you pulled straight up with ' + num(M.F,0) + ' N, what would the floor push with then?</p></div>';
   }
@@ -1180,19 +1205,19 @@ function renderColumns(st){
     '<tr class="' + (yDone ? 'solved' : '') + '"><th scope="row">y</th>' +
       '<td class="known">a<sub>y</sub> = 0' +
         '<span class="tagline">it stays on the floor, so ΣF<sub>y</sub> = m(0) = 0</span></td>' +
-      '<td class="' + (yDone ? 'known' : 'unknown') + '">N + F sinθ − mg' +
+      '<td class="' + (yDone ? 'known' : 'unknown') + '">F<sub>N</sub> + F<sub>A</sub> sinθ − mg' +
         '<span class="tagline">' + (yDone
-          ? 'N = mg − F sinθ = ' + num(Fg(),0) + ' − ' + num(Fperp(th)) + ' = <b>' + num(N(th)) + ' N</b>'
-          : 'N is unknown — this is what the y axis is for') + '</span></td></tr>' +
+          ? 'F<sub>N</sub> = mg − F<sub>A</sub> sinθ = ' + num(Fg(),0) + ' − ' + num(Fperp(th)) + ' = <b>' + num(N(th)) + ' N</b>'
+          : 'F<sub>N</sub> is unknown — this is what the y axis is for') + '</span></td></tr>' +
     '<tr class="' + (xDone ? 'solved' : '') + '"><th scope="row">x</th>' +
       '<td class="' + (xDone ? 'known' : 'unknown') + '">ΣF<sub>x</sub> = ma<sub>x</sub>' +
         '<span class="tagline">' + (xDone
           ? 'a<sub>x</sub> = <b>' + num(ax(th),2) + ' m/s²</b>'
           : 'a<sub>x</sub> is the thing you were asked for') + '</span></td>' +
-      '<td class="' + (yDone ? 'known' : 'unknown') + '">F cosθ − μN' +
+      '<td class="' + (yDone ? 'known' : 'unknown') + '">F<sub>A</sub> cosθ − μ<sub>k</sub>F<sub>N</sub>' +
         '<span class="tagline">' + (yDone
           ? num(Fpar(th)) + ' − ' + M.muk + '(' + num(N(th)) + ') = ' + num(Fpar(th) - Ff(th)) + ' N'
-          : 'needs N from the y axis first') + '</span></td></tr>';
+          : 'needs F<sub>N</sub> from the y axis first') + '</span></td></tr>';
 
   document.getElementById('org').innerHTML =
     '<table class="org"><caption>Green is known. Red is not. Each row is one equation.</caption>' +
@@ -1209,7 +1234,7 @@ function renderColumns(st){
          '<p>Which row has a side you can fill in with no arithmetic at all?</p></div>';
   } else if(!xDone){
     h += '<div class="card ok"><h3>y gave you a force</h3>' +
-         '<p>The motion side was 0, so the diagram side had to be 0 too. That is one equation with one unknown, and the unknown was <b>N = ' + num(N(th)) + ' N</b>.</p></div>' +
+         '<p>The motion side was 0, so the diagram side had to be 0 too. That is one equation with one unknown, and the unknown was <b>F<sub>N</sub> = ' + num(N(th)) + ' N</b>.</p></div>' +
          '<div class="card"><h3>Now x, and it runs backwards</h3>' +
          '<p>On x the diagram side is now fully known — ' + num(Fpar(th)) + ' N forward, ' + num(Ff(th)) + ' N of friction back. The unknown has moved to the <em>motion</em> side. Press <kbd>2</kbd>.</p></div>';
   } else {
@@ -1219,8 +1244,8 @@ function renderColumns(st){
          '<div class="card"><h3>This is the whole method</h3>' +
          '<p>Every force problem you will meet is this, with different words on the arrows. The elevator, the sled, the block on a ramp — all of them.</p>' +
          '<p class="readout" style="margin-top:.6rem">' +
-           '<span class="chip">N <b>' + num(N(th)) + '</b> N</span>' +
-           '<span class="chip">f <b>' + num(Ff(th)) + '</b> N</span>' +
+           '<span class="chip">F<sub>N</sub> <b>' + num(N(th)) + '</b> N</span>' +
+           '<span class="chip">F<sub>f</sub><sub>k</sub> <b>' + num(Ff(th)) + '</b> N</span>' +
            '<span class="chip big">a <b>' + num(ax(th),2) + '</b> m/s²</span>' +
          '</p></div>' +
          '<div class="card warn"><h3>Ask the class</h3>' +
@@ -1239,13 +1264,13 @@ function renderSweep(st){
   head.className = 'tight';
   head.innerHTML =
     '<h2>Pull more upward. Does the crate accelerate more, or less?</h2>' +
-    '<p class="lede">Press <kbd>Space</kbd> to sweep the angle, or drag it. Watch N and a at the same time.</p>';
+    '<p class="lede">Press <kbd>Space</kbd> to sweep the angle, or drag it. Watch F<sub>N</sub> and a at the same time.</p>';
 
   if(!document.getElementById('thSlider')){
     body.className = 'body demo';
     body.innerHTML =
       '<div class="plotwrap"><canvas id="figS"></canvas>' +
-        '<div class="plotcap">free-body diagram — N shrinks as the rope lifts</div></div>' +
+        '<div class="plotcap">free-body diagram — F<sub>N</sub> shrinks as the rope lifts</div></div>' +
       '<div class="plotwrap"><canvas id="curve"></canvas>' +
         '<div class="plotcap">acceleration against the angle of the rope</div></div>' +
       '<div class="duobar">' +
@@ -1277,9 +1302,9 @@ function drawSweep(){
   var th = M.theta, a = ax(th), st = thetaStall();
   document.getElementById('sweepChips').innerHTML =
     '<span class="chip">θ <b>' + num(th,0) + '°</b></span>' +
-    '<span class="chip">N <b>' + num(N(th)) + '</b> N</span>' +
-    '<span class="chip">f = μN <b>' + num(Ff(th)) + '</b> N</span>' +
-    '<span class="chip">F cosθ <b>' + num(Fpar(th)) + '</b> N</span>' +
+    '<span class="chip">F<sub>N</sub> <b>' + num(N(th)) + '</b> N</span>' +
+    '<span class="chip">F<sub>f</sub><sub>k</sub> = μ<sub>k</sub>F<sub>N</sub> <b>' + num(Ff(th)) + '</b> N</span>' +
+    '<span class="chip">F<sub>A</sub> cosθ <b>' + num(Fpar(th)) + '</b> N</span>' +
     '<span class="chip' + (a > 0.001 ? ' big' : ' bad') + '">a <b>' + num(a,2) + '</b> m/s²</span>' +
     (st != null ? '<span class="chip bad">stalls at <b>' + num(st,0) + '°</b></span>' : '');
   srScene();
@@ -1454,15 +1479,15 @@ function toggleData(){
   }
   var st = thetaStall();
   document.getElementById('dataSheet').innerHTML =
-    '<h3>The numbers — m = ' + M.m + ' kg, F = ' + num(M.F,0) + ' N, μ = ' + M.muk +
+    '<h3>The numbers — m = ' + M.m + ' kg, F<sub>A</sub> = ' + num(M.F,0) + ' N, μ<sub>k</sub> = ' + M.muk +
       ', g = ' + M.g + ' N/kg</h3>' +
     '<table><caption style="text-align:left;padding-bottom:.5rem;color:var(--dim)">' +
-      'N never equals mg except at θ = 0' +
+      'F<sub>N</sub> never equals mg except at θ = 0' +
       (st != null ? ', and a reaches zero at θ = ' + num(st,1) + '°' : '') + '.</caption>' +
-    '<thead><tr><th>θ (°)</th><th>F cosθ</th><th>F sinθ</th><th>N</th><th>f = μN</th><th>a</th></tr></thead>' +
+    '<thead><tr><th>θ (°)</th><th>F<sub>A</sub> cosθ</th><th>F<sub>A</sub> sinθ</th><th>F<sub>N</sub></th><th>F<sub>f</sub><sub>k</sub> = μ<sub>k</sub>F<sub>N</sub></th><th>a</th></tr></thead>' +
     '<tbody>' + rows + '</tbody></table>' +
     '<p style="color:var(--dim);font-size:.9em">Forces in N, a in m/s². The course works problems at ' +
-      'g = 10 N/kg; at 9.8 the weight is ' + num(M.m*9.8,0) + ' N and every N and f falls with it.</p>';
+      'g = 10 N/kg; at 9.8 the weight is ' + num(M.m*9.8,0) + ' N and every F<sub>N</sub> and F<sub>f</sub><sub>k</sub> falls with it.</p>';
   o.classList.add('on');
 }
 
