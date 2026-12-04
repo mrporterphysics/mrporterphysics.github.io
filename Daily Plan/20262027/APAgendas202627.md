@@ -29,10 +29,10 @@ math: mathjax
 #### 📋 Agenda
 
 1. ✅ Quiz 7
-2. Whiteboard both graphs
+2. Finish Lab Data Collection & Graphing
+2. Whiteboard both graphs (linearized)
 3. Board Meeting
-4. Linearize $a$ vs. $1/m$
-5. Lab summary
+5. Lab summary & Finish Notesbooks
 
 </div>
 
@@ -43,9 +43,6 @@ math: mathjax
 🥅 _Build a model for how net force and mass determine acceleration_
 
 ### 📆 Upcoming
-
-- HW: _**Signs and Components**_ — due today
-- Quiz 8 **Fri 12/11** — equilibrium, $F_g = mg$, Newton's 2nd Law
 
 </div>
 </div>
