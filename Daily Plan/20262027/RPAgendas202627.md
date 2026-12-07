@@ -21,7 +21,7 @@ math: mathjax
 
 # 2026.12.07 **AP Physics**
 
-##### **❓ of the 📅**: 
+##### **❓ of the 📅**: Would you rather be impossible to start moving, or impossible to stop? 🛒
 
 <div class ='columns'>
 
@@ -29,9 +29,9 @@ math: mathjax
 
 #### 📋 Agenda
 
-1. Finish N2L Lab -> Graphs and Whiteboard
-2. Board Meeting -> How is it all related
-3. N2L & Problem-solving
+1. [Finish N2L Lab -> Graphs and Whiteboard](/Presentations/Forces/talks/Dynamics2026.html#87)
+2. [Board Meeting -> How is it all related](/Presentations/Forces/talks/Dynamics2026.html#88)
+3. [N2L & Problem-solving](/Presentations/Forces/talks/Dynamics2026.html#95) — [Two Answers, One Equation](/AP%20Resource%20Pages/forceProblemPresent.html)
 
 </div>
 
