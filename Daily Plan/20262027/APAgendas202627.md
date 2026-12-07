@@ -28,8 +28,8 @@ math: mathjax
 
 #### 📋 Agenda
 
-1. [Finish N2L Lab -> Graphs and Whiteboard](/Presentations/Forces/talks/Dynamics2026.html#87)
-2. [Board Meeting -> How is it all related](/Presentations/Forces/talks/Dynamics2026.html#88)
+1. Finish N2L Lab -> Graphs and Whiteboard
+2. Board Meeting -> How is it all related
 3. [N2L & Problem-solving](/Presentations/Forces/talks/Dynamics2026.html#95) — [Two Answers, One Equation](/AP%20Resource%20Pages/forceProblemPresent.html)
 
 </div>
@@ -41,6 +41,9 @@ math: mathjax
 🥅 _Use N2L to model motion_
 
 ### 📆 Upcoming
+
+- HW: _**PC: Newton's Laws 1 & 2**_ — due Fri 12/11
+- Quiz Friday
 
 </div>
 </div>
