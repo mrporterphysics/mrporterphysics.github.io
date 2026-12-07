@@ -50,6 +50,14 @@ math: mathjax
 
 ---
 
+# On Your Whiteboard...
+
+- Sketch of your ***linearized*** graphs
+- Equations for best fits
+- Constant values (force and mass) for each experiment
+
+---
+
 # 2026.12.04 **AP Physics**
 
 ##### **❓ of the 📅**: Is luck real, or just probability nobody was keeping track of? 🎲
