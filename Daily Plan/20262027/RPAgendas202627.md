@@ -19,6 +19,35 @@ math: mathjax
 
 ---
 
+# 2026.12.07 **AP Physics**
+
+##### **❓ of the 📅**: 
+
+<div class ='columns'>
+
+ <div>
+
+#### 📋 Agenda
+
+1. Finish N2L Lab -> Graphs and Whiteboard
+2. Board Meeting -> How is it all related
+3. N2L & Problem-solving
+
+</div>
+
+<div>
+
+### 🎯 Goals
+
+🥅 __
+
+### 📆 Upcoming
+
+</div>
+</div>
+
+---
+
 # 2026.12.03 **AP Physics**
 
 ##### **❓ of the 📅**: If you could safely experience any natural disaster from within it, which would you choose? 🌪

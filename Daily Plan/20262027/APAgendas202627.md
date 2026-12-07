@@ -18,6 +18,35 @@ math: mathjax
 <!--- class: christmas--->
 
 
+# 2026.12.07 **AP Physics**
+
+##### **❓ of the 📅**: 
+
+<div class ='columns'>
+
+ <div>
+
+#### 📋 Agenda
+
+1. Finish N2L Lab -> Graphs and Whiteboard
+2. Board Meeting -> How is it all related
+3. N2L & Problem-solving
+
+</div>
+
+<div>
+
+### 🎯 Goals
+
+🥅 _Use N2L to model motion_
+
+### 📆 Upcoming
+
+</div>
+</div>
+
+---
+
 # 2026.12.04 **AP Physics**
 
 ##### **❓ of the 📅**: Is luck real, or just probability nobody was keeping track of? 🎲

@@ -14,6 +14,34 @@ math: mathjax
 
 ---
 
+# 2026.12.07 **Earth Science**
+
+##### **❓ of the 📅**: If every photo of your life got shuffled into one pile, how would you put them back in order? 🪨
+
+<div class ='columns'>
+
+ <div>
+
+#### 📋 Agenda
+
+1. [How Earth Began Notes](/Presentations/ES%20Presentations/Unit%202/U2_Absolute_Dating.html)
+2. [Reading an Outcrop (A-E)](/Presentations/ES%20Presentations/Unit%202/U2_Relative_Dating.html)
+
+</div>
+
+<div>
+
+### 🎯 Goals
+
+🥅 __
+
+### 📆 Upcoming
+
+</div>
+</div>
+
+---
+
 # 2026.12.04 **Earth Science**
 
 ##### **❓ of the 📅**: Is luck real, or just probability nobody was keeping track of? 🎲
