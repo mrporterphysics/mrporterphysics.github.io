@@ -18,6 +18,69 @@ math: mathjax
 <!--- class: christmas--->
 
 
+# 2026.12.10 **AP Physics**
+
+##### **❓ of the 📅**: Is fire alive? 🔥
+
+<div class ='columns'>
+
+ <div>
+
+#### 📋 Agenda
+
+1. N2L with forces **at an angle**
+2. AP Workbook **2.A–2.E**
+3. Static friction demo
+
+</div>
+
+<div>
+
+### 🎯 Goals
+
+🥅 _Use N2L when a force acts at an angle_
+
+### 📆 Upcoming
+
+- HW: _**PC: Newton's Laws 1 & 2**_ — due **Fri 12/11**
+- 🧪 **Fri 12/11** — Quiz
+
+</div>
+</div>
+
+---
+
+# 2026.12.09 **AP Physics**
+
+##### **❓ of the 📅**: Should we bring extinct species back through genetic engineering if we could? 🦣
+
+<div class ='columns'>
+
+ <div>
+
+#### 📋 Agenda
+
+1. [N2L & Problem-solving](/Presentations/Forces/talks/Dynamics2026.html#95) — [Two Answers, One Equation](/AP%20Resource%20Pages/forceProblemPresent.html)
+2. Start N2L with forces **at an angle**
+
+</div>
+
+<div>
+
+### 🎯 Goals
+
+🥅 _Use N2L to model motion_
+
+### 📆 Upcoming
+
+- HW: _**PC: Newton's Laws 1 & 2**_ — due **Fri 12/11**
+- 🧪 **Fri 12/11** — Quiz
+
+</div>
+</div>
+
+---
+
 # 2026.12.07 **AP Physics**
 
 ##### **❓ of the 📅**: If you doubled your effort on something, would you expect double the result? 📈

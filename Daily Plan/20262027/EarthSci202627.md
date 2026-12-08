@@ -14,6 +14,38 @@ math: mathjax
 
 ---
 
+# 2026.12.08 **Earth Science**
+
+##### **❓ of the 📅**: Would you rather control electricity or magnetism? 🧲
+
+<div class ='columns'>
+
+ <div>
+
+#### 📋 Agenda
+
+1. Notes
+2. Unconformities — the four steps
+3. Reading an Outcrop — Part E
+
+</div>
+
+<div>
+
+### 🎯 Goals
+
+🥅 I can name the five relative-dating principles, give the four events an unconformity records, and use one igneous date to bracket the beds around it.
+
+### 📆 Upcoming
+
+- 🥼 **Wed 12/9** — Reading an Outcrop, Parts F–J: correlation
+- 🧪 **Fri 12/11** — Quiz: Earth's History (HE-3)
+
+</div>
+</div>
+
+---
+
 # 2026.12.07 **Earth Science**
 
 ##### **❓ of the 📅**: If every photo of your life got shuffled into one pile, how would you put them back in order? 🪨

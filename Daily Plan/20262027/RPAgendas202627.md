@@ -19,6 +19,70 @@ math: mathjax
 
 ---
 
+# 2026.12.09 **AP Physics**
+
+##### **❓ of the 📅**: Should we bring extinct species back through genetic engineering if we could? 🦣
+
+<div class ='columns'>
+
+ <div>
+
+#### 📋 Agenda
+
+0. Wrap up N2L Lab
+1. Problem-Solving with N2L
+2. Pracrice Problems 
+
+</div>
+
+<div>
+
+### 🎯 Goals
+
+🥅 _Use N2L when a force acts at an angle_
+
+### 📆 Upcoming
+
+- HW: _**PC: Newton's Laws 1 & 2 & 3**_ — due **Fri 12/11**
+- 🧪 **Fri 12/11** — Quiz
+
+</div>
+</div>
+
+---
+
+# 2026.12.08 **AP Physics**
+
+##### **❓ of the 📅**: Would you rather control electricity or magnetism? 🧲
+
+<div class ='columns'>
+
+ <div>
+
+#### 📋 Agenda
+
+1. Finish N2L Lab -> last analysis questions
+2. [N2L & Problem-solving](/Presentations/Forces/talks/Dynamics2026.html#95) — [Two Answers, One Equation](/AP%20Resource%20Pages/forceProblemPresent.html)
+3. N2L with forces **at an angle** (if time)
+
+</div>
+
+<div>
+
+### 🎯 Goals
+
+🥅 _Use N2L to model motion_
+
+### 📆 Upcoming
+
+- HW: _**PC: Newton's Laws 1 & 2**_ — due **Fri 12/11**
+- 🧪 **Fri 12/11** — Quiz
+
+</div>
+</div>
+
+---
+
 # 2026.12.07 **AP Physics**
 
 ##### **❓ of the 📅**: Would you rather be impossible to start moving, or impossible to stop? 🛒
