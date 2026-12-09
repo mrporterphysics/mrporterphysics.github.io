@@ -14,6 +14,39 @@ math: mathjax
 
 ---
 
+# 2026.12.09 **Earth Science**
+
+##### **❓ of the 📅**: Is there a correct order to the layers of a sandwich? 🥪
+
+<div class ='columns'>
+
+ <div>
+
+#### 📋 Agenda
+
+1. Your outcrop — Reading an Outcrop, Part F
+2. Correlate the region — Parts G & H
+3. The regional composite — Parts I & J
+
+</div>
+
+<div>
+
+### 🎯 Goals
+
+🥅 I can match rock layers across outcrops that are miles apart, and say what makes one fossil more useful for correlating than another.
+
+### 📆 Upcoming
+
+- 📄 **Tonight** — Practice Packet, Set 4
+- 📝 **Thu 12/10** — Notes 4: index fossils, ESSRT pp. 6–7
+- 🧪 **Fri 12/11** — Quiz: Earth's History (HE-3)
+
+</div>
+</div>
+
+---
+
 # 2026.12.08 **Earth Science**
 
 ##### **❓ of the 📅**: Would you rather control electricity or magnetism? 🧲
