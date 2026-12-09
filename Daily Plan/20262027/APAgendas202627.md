@@ -28,10 +28,9 @@ math: mathjax
 
 #### 📋 Agenda
 
-1. Problem-Solving with N2L
-2. Practice Problems 
-3. Friction
-4. Forces at an nangle
+1. N2L with forces **at an angle**
+2. AP Workbook **2.A–2.E**
+3. Static friction demo
 
 </div>
 
@@ -43,7 +42,7 @@ math: mathjax
 
 ### 📆 Upcoming
 
-- HW: _Physics Clasroom_ due **Fri 12/11**
+- HW: _**PC: Newton's Laws 1 & 2**_ — due **Fri 12/11**
 - 🧪 **Fri 12/11** — Quiz
 
 </div>
