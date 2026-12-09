@@ -31,7 +31,7 @@ math: mathjax
 
 0. Wrap up N2L Lab
 1. Problem-Solving with N2L
-2. Pracrice Problems 
+2. Practice Problems 
 
 </div>
 
