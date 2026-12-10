@@ -14,6 +14,38 @@ math: mathjax
 
 ---
 
+# 2026.12.10 **Earth Science**
+
+##### **❓ of the 📅**: Is fire alive? 🔥
+
+<div class ='columns'>
+
+ <div>
+
+#### 📋 Agenda
+
+1. Finish Lab
+2. [Notes](/Presentations/ES%20Presentations/Unit%202/U2_Relative_Dating.html#14)
+3. Practice for Quiz
+
+</div>
+
+<div>
+
+### 🎯 Goals
+
+🥅 I can explain what makes a fossil an index fossil, and use ESSRT pp. 6–7 to say when a rock layer formed.
+
+### 📆 Upcoming
+
+- 📄 **Tonight** — Practice: Dating the Rock Record, Part C
+- 🧪 **Fri 12/11** — Quiz: Earth's History (HE-3)
+
+</div>
+</div>
+
+---
+
 # 2026.12.09 **Earth Science**
 
 ##### **❓ of the 📅**: Is there a correct order to the layers of a sandwich? 🥪
@@ -57,7 +89,7 @@ math: mathjax
 
 #### 📋 Agenda
 
-1. Notes
+1. [Notes](/Presentations/ES%20Presentations/Unit%202/U2_Relative_Dating.html#8)
 2. Unconformities — the four steps
 3. Reading an Outcrop — Part E
 
@@ -118,7 +150,7 @@ math: mathjax
 #### 📋 Agenda
 
 1. 🥼 Finish Candium Lab and Turn in
-2. How the earth was formed notes
+2. [How the earth was formed notes](/Presentations/ES%20Presentations/Unit%202/U2_Absolute_Dating.html#31)
 3. Intro Relative Dating (if time)
 
 </div>

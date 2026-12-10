@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 470" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#EDE6DA">
+  <!-- Two fossils in one bed: the bed formed where both ranges overlap.
+       Generic Fossil A / Fossil B on purpose; no real ESSRT ranges are implied. -->
+  <defs>
+    <marker id="arr2" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#A89880"/>
+    </marker>
+  </defs>
+
+  <!-- time axis -->
+  <line x1="40" y1="418" x2="40" y2="34" stroke="#A89880" stroke-width="2" marker-end="url(#arr2)"/>
+  <text x="52" y="30" font-size="15" fill="#A89880">younger</text>
+  <text x="52" y="438" font-size="15" fill="#A89880">older</text>
+
+  <!-- the overlap, carried across -->
+  <rect x="40" y="200" width="505" height="88" fill="#85A98C" fill-opacity="0.18" stroke="#85A98C" stroke-opacity="0.8" stroke-dasharray="6 4"/>
+
+  <!-- Fossil A: older range -->
+  <rect x="150" y="200" width="30" height="196" rx="6" fill="#7E9BB0"/>
+  <text x="165" y="460" text-anchor="middle" font-weight="bold" fill="#7E9BB0">Fossil A</text>
+  <!-- Fossil B: younger range -->
+  <rect x="250" y="70" width="30" height="218" rx="6" fill="#C98A4B"/>
+  <text x="265" y="460" text-anchor="middle" font-weight="bold" fill="#C98A4B">Fossil B</text>
+  <line x1="265" y1="296" x2="265" y2="438" stroke="#C98A4B" stroke-opacity="0.5" stroke-dasharray="3 4"/>
+
+  <!-- labels -->
+  <text x="310" y="232" fill="#EDE6DA">A bed holding <tspan font-weight="bold">both</tspan></text>
+  <text x="310" y="254" fill="#EDE6DA">formed <tspan font-weight="bold" fill="#85A98C">in the overlap</tspan> —</text>
+  <text x="310" y="276" fill="#EDE6DA">the only time both lived.</text>
+
+  <text x="310" y="120" font-size="15" fill="#A89880">B alone: anywhere up here</text>
+  <text x="200" y="360" font-size="15" fill="#A89880">A alone: anywhere down here</text>
+</svg>

@@ -42,7 +42,7 @@ math: mathjax
 
 ### 📆 Upcoming
 
-- HW: _**PC: Newton's Laws 1 & 2**_ — due **Fri 12/11**
+- HW: _**Physics Classroom**_ — due **Fri 12/11**
 - 🧪 **Fri 12/11** — Quiz
 
 </div>

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 470" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#EDE6DA">
+  <!-- A fossil's range is a time window. Long range = wide window, short range = narrow window.
+       Time runs bottom (older) to top (younger), the same way as ESSRT pp. 6-7. -->
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#A89880"/>
+    </marker>
+  </defs>
+
+  <!-- time axis -->
+  <line x1="40" y1="418" x2="40" y2="34" stroke="#A89880" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="52" y="30" font-size="15" fill="#A89880">younger</text>
+  <text x="52" y="438" font-size="15" fill="#A89880">older</text>
+
+  <!-- Zephyrina's window, carried across the whole chart -->
+  <rect x="40" y="292" width="505" height="30" fill="#E0A43A" fill-opacity="0.16" stroke="#E0A43A" stroke-opacity="0.7" stroke-dasharray="6 4"/>
+
+  <!-- Vermicula: long-lived -->
+  <rect x="120" y="52" width="30" height="356" rx="6" fill="#7E9BB0"/>
+  <text x="135" y="460" text-anchor="middle" font-style="italic" font-weight="bold" fill="#7E9BB0">Vermicula</text>
+  <!-- its window bracket -->
+  <path d="M166 52 h10 v356 h-10" fill="none" stroke="#7E9BB0" stroke-width="2"/>
+  <text x="188" y="120" fill="#EDE6DA">A bed with only</text>
+  <text x="188" y="142" fill="#EDE6DA"><tspan font-style="italic">Vermicula</tspan> could have</text>
+  <text x="188" y="164" fill="#EDE6DA">formed <tspan font-weight="bold" fill="#7E9BB0">anywhere</tspan> in here.</text>
+
+  <!-- Zephyrina: short-lived -->
+  <rect x="430" y="292" width="30" height="30" rx="6" fill="#E0A43A"/>
+  <text x="445" y="460" text-anchor="middle" font-style="italic" font-weight="bold" fill="#E0A43A">Zephyrina</text>
+  <line x1="445" y1="330" x2="445" y2="438" stroke="#E0A43A" stroke-opacity="0.5" stroke-dasharray="3 4"/>
+
+  <text x="300" y="260" text-anchor="middle" fill="#EDE6DA">A bed with <tspan font-style="italic">Zephyrina</tspan> formed</text>
+  <text x="300" y="282" text-anchor="middle" fill="#EDE6DA"><tspan font-weight="bold" fill="#E0A43A">in this slice</tspan>, and only here.</text>
+</svg>

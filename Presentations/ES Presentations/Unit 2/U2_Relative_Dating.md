@@ -219,9 +219,58 @@ This is the one that turns a tilt into an **event** you can place in the sequenc
 
 ---
 
-## Index fossils
+## A rock type can repeat. A species cannot.
 
 <span class="pkt">NOTES 4 — guided notes page 4</span>
+
+- Sandstone forms whenever a beach or a river comes back. In the lab, four sandstones turned out to be **two different ages**.
+- A species appears **once**, lives for a while, and goes extinct. It never comes back.
+- So a fossil is a **time window**: the bed formed while that species was alive.
+
+<div class="key-idea">
+
+**The shorter the range, the narrower the window.** *Vermicula*'s window covers almost the whole sequence. *Zephyrina*'s is a sliver.
+
+</div>
+
+![bg right:42% fit](u2-index-window.svg)
+
+---
+
+## Two fossils in one bed: read the overlap
+
+- Every bar on **ESSRT pages 6–7** is one of these windows.
+- A bed holding **two** fossils formed while **both** species were alive, so it sits where their bars **overlap**.
+- A third fossil can shrink the window again.
+
+<div class="question">
+
+On pages 6–7, put a finger on each fossil's bar. **The bed formed where both fingers can reach.** That is the whole method.
+
+</div>
+
+![bg right:42% fit](u2-index-overlap.svg)
+
+---
+
+<!-- _class: lefttable -->
+
+## Common in space, rare in time
+
+| | **Widespread** | **Found in one place** |
+|---|---|---|
+| **Short-lived** | **Index fossil.** A narrow window you can use 30 km away. *Zephyrina* | A narrow window that matches nothing else |
+| **Long-lived** | Everywhere, so it settles nothing. *Vermicula* | No use for dating at all |
+
+<div class="key-idea">
+
+**You need both.** Short-lived gives you **precision**. Widespread gives you **reach**. Only the top-left box gives you both.
+
+</div>
+
+---
+
+## Index fossils
 
 A good index fossil is:
 
@@ -263,6 +312,28 @@ Two fossils: one abundant across 200 million years, one rare across 2 million. *
 Correlation is what turns a handful of separate cliff faces into one regional history.
 
 </div>
+
+---
+
+<!-- _class: compact -->
+
+## Answer: the regional sequence from W, X, Y and Z
+
+![w:1100](u2-outcrop-correlation.svg)
+
+---
+
+<!-- _class: compact -->
+
+## How we got there: the rules, in the order we used them
+
+1. **Superposition inside each outcrop.** The bottom bed is the oldest *there*, not the oldest in the region. One outcrop cannot tell you where it sits.
+2. **Start from rocks that appear only once.** Limestone (W4, X2, Y3), coal (Y4, Z3), basalt (Y5, Z4). Without one foothold the matching is impossible.
+3. **Rock type cannot match the repeats.** Four sandstones, five shales: two defensible answers. Rock type records the **environment**, not the date.
+4. **Short-lived fossils settle it.** *Zephyrina*: W2 = Y1. *Oblonga* without *Cuneatus*: X3 = Z1. *Cuneatus*: X4 = Z2. *Vermicula* is in 15 of 17 beds and settles nothing.
+5. **Stack the overlaps.** W gives units 1–4, X gives 3–6, Z gives 5–8, Y gives 2–4 and 7–8. No outcrop shows more than five of the eight.
+6. **Find the gap from the neighbors.** Y jumps from unit 4 to unit 7. X and Z both keep 5 and 6, so that time passed at Y too and its rock was never laid down or was eroded away.
+7. **One date travels along the column.** The basalt at Y is 165 million years old, so unit 6 is **older than 165 million years**, even though unit 6 is not at Y at all.
 
 ---
 
