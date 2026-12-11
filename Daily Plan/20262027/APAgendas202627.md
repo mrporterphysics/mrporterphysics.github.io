@@ -18,6 +18,36 @@ math: mathjax
 <!--- class: christmas--->
 
 
+# 2026.12.11 **AP Physics**
+
+##### **❓ of the 📅**: 
+
+<div class ='columns'>
+
+ <div>
+
+#### 📋 Agenda
+
+1. Quiz
+2. AP Workbook 1.A - D
+
+</div>
+
+<div>
+
+### 🎯 Goals
+
+🥅 __
+
+### 📆 Upcoming
+
+- 
+
+</div>
+</div>
+
+---
+
 # 2026.12.10 **AP Physics**
 
 ##### **❓ of the 📅**: Is fire alive? 🔥

@@ -19,6 +19,36 @@ math: mathjax
 
 ---
 
+# 2026.12.11 **AP Physics**
+
+##### **❓ of the 📅**: 
+
+<div class ='columns'>
+
+ <div>
+
+#### 📋 Agenda
+
+1. Quiz
+2. AP Workbook 2.A - D
+
+</div>
+
+<div>
+
+### 🎯 Goals
+
+🥅 __
+
+### 📆 Upcoming
+
+- 
+
+</div>
+</div>
+
+---
+
 # 2026.12.09 **AP Physics**
 
 ##### **❓ of the 📅**: Should we bring extinct species back through genetic engineering if we could? 🦣
