@@ -14,6 +14,38 @@ math: mathjax
 
 ---
 
+# 2026.12.14 **Earth Science**
+
+##### **❓ of the 📅**: Would you rather be able to see microscopic things or distant galaxies with your naked eye? 🔭
+
+<div class ='columns'>
+
+ <div>
+
+#### 📋 Agenda
+
+1. Earth's History -- timeline
+2. [Deep Time slides (trimmed)](/Presentations/ES%20Presentations/Unit%202/U2_Relative_Dating.html#22)
+3. [Notes 5](/Presentations/ES%20Presentations/Unit%202/U2_Relative_Dating.html#28)
+4. HE-3 recap
+
+</div>
+
+<div>
+
+### 🎯 Goals
+
+🥅 _Place Earth's history on the geologic time scale_
+
+### 📆 Upcoming
+
+- 🧪 **Tue 12/15** — Quiz: Earth's History (HE-3)
+
+</div>
+</div>
+
+---
+
 # 2026.12.11 **Earth Science**
 
 ##### **❓ of the 📅**: Would you rather build a snowman or have a snowball fight? ⛄

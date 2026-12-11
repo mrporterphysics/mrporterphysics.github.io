@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 310" font-family="Inter,Helvetica,Arial,sans-serif">
+<line x1="60" y1="150" x2="900" y2="150" stroke="#A9B3D2" stroke-width="3"/>
+<rect x="303.1" y="140" width="37.4" height="20" fill="#F5C542" opacity="0.35"/>
+<line x1="208.1" y1="84" x2="208.1" y2="216" stroke="#F5C542" stroke-width="2" stroke-dasharray="7 5"/>
+<circle cx="208.1" cy="150" r="8" fill="#F5C542" stroke="#070A14" stroke-width="2"/>
+<text x="208.1" y="74" fill="#F5C542" font-size="19" font-weight="700" text-anchor="middle">End Ordovician</text>
+<text x="208.1" y="242" fill="#F5C542" font-size="21" font-weight="700" text-anchor="middle">85%</text>
+<text x="208.1" y="264" fill="#A9B3D2" font-size="15" text-anchor="middle">444 mya</text>
+<line x1="321.8" y1="58" x2="321.8" y2="216" stroke="#F5C542" stroke-width="2" stroke-dasharray="7 5"/>
+<circle cx="321.8" cy="150" r="8" fill="#F5C542" stroke="#070A14" stroke-width="2"/>
+<text x="321.8" y="48" fill="#F5C542" font-size="19" font-weight="700" text-anchor="middle">Late Devonian</text>
+<text x="321.8" y="242" fill="#F5C542" font-size="21" font-weight="700" text-anchor="middle">75%</text>
+<text x="321.8" y="264" fill="#A9B3D2" font-size="15" text-anchor="middle">383–359 mya</text>
+<line x1="507.3" y1="84" x2="507.3" y2="216" stroke="#FF7A7A" stroke-width="2" stroke-dasharray="7 5"/>
+<circle cx="507.3" cy="150" r="11" fill="#FF7A7A" stroke="#070A14" stroke-width="2"/>
+<text x="507.3" y="74" fill="#FF7A7A" font-size="19" font-weight="700" text-anchor="middle">End Permian</text>
+<text x="507.3" y="242" fill="#FF7A7A" font-size="21" font-weight="700" text-anchor="middle">90%</text>
+<text x="507.3" y="264" fill="#A9B3D2" font-size="15" text-anchor="middle">252 mya</text>
+<line x1="586.8" y1="58" x2="586.8" y2="216" stroke="#F5C542" stroke-width="2" stroke-dasharray="7 5"/>
+<circle cx="586.8" cy="150" r="8" fill="#F5C542" stroke="#070A14" stroke-width="2"/>
+<text x="586.8" y="48" fill="#F5C542" font-size="19" font-weight="700" text-anchor="middle">End Triassic</text>
+<text x="586.8" y="242" fill="#F5C542" font-size="21" font-weight="700" text-anchor="middle">76%</text>
+<text x="586.8" y="264" fill="#A9B3D2" font-size="15" text-anchor="middle">201 mya</text>
+<line x1="797.1" y1="84" x2="797.1" y2="216" stroke="#F5C542" stroke-width="2" stroke-dasharray="7 5"/>
+<circle cx="797.1" cy="150" r="8" fill="#F5C542" stroke="#070A14" stroke-width="2"/>
+<text x="797.1" y="74" fill="#F5C542" font-size="19" font-weight="700" text-anchor="middle">End Cretaceous</text>
+<text x="797.1" y="242" fill="#F5C542" font-size="21" font-weight="700" text-anchor="middle">75%</text>
+<text x="797.1" y="264" fill="#A9B3D2" font-size="15" text-anchor="middle">66 mya</text>
+<text x="507.3" y="20" fill="#FF7A7A" font-size="15" font-weight="700" text-anchor="middle">the chart: “largest”</text>
+<text x="60" y="190" fill="#A9B3D2" font-size="15">539 mya</text>
+<text x="900" y="190" fill="#A9B3D2" font-size="15" text-anchor="end">today</text>
+<text x="480" y="298" fill="#A9B3D2" font-size="16" text-anchor="middle">share of ALL SPECIES lost (scientists’ estimates, not on the chart)</text>
+</svg>

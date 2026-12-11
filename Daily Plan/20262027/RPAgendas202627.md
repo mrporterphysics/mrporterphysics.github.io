@@ -19,6 +19,36 @@ math: mathjax
 
 ---
 
+# 2026.12.14 **AP Physics**
+
+##### **❓ of the 📅**: Would you rather be able to see microscopic things or distant galaxies with your naked eye? 🔭
+
+<div class ='columns'>
+
+ <div>
+
+#### 📋 Agenda
+
+1. Workbook day: AP Workbook 2.A–2.E
+
+</div>
+
+<div>
+
+### 🎯 Goals
+
+🥅 _Use N2L to model forces in two dimensions_
+
+### 📆 Upcoming
+
+- HW: _**Friction ThinkSheet — due Friday**_
+- Quiz end of the week: inclines, friction, N3L, identifying forces
+
+</div>
+</div>
+
+---
+
 # 2026.12.11 **AP Physics**
 
 ##### **❓ of the 📅**: Would you rather build a snowman or have a snowball fight? ⛄

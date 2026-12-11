@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 330" font-family="Inter,Helvetica,Arial,sans-serif">
+<rect x="408.3" y="156" width="58.0" height="28" fill="#6FD3E8" opacity="0.30"/>
+<rect x="485.7" y="156" width="58.0" height="28" fill="#F5C542" opacity="0.30"/>
+<line x1="60" y1="170" x2="950" y2="170" stroke="#A9B3D2" stroke-width="3"/>
+<text x="437.3" y="206" fill="#6FD3E8" font-size="15" font-weight="700" text-anchor="middle">O₂ → ocean</text>
+<text x="514.7" y="206" fill="#F5C542" font-size="15" font-weight="700" text-anchor="middle">O₂ → air</text>
+<circle cx="60.0" cy="170" r="7" fill="#E9ECF7" stroke="#070A14" stroke-width="2"/>
+<line x1="60.0" y1="161" x2="60.0" y2="138" stroke="#E9ECF7" stroke-width="1.5"/>
+<text x="60.0" y="130" fill="#A9B3D2" font-size="15" text-anchor="middle">4.6</text>
+<text x="60.0" y="110" fill="#E9ECF7" font-size="18" font-weight="600" text-anchor="middle">Earth forms</text>
+<circle cx="234.1" cy="170" r="7" fill="#6FD3E8" stroke="#070A14" stroke-width="2"/>
+<line x1="234.1" y1="161" x2="234.1" y2="138" stroke="#6FD3E8" stroke-width="1.5"/>
+<text x="234.1" y="130" fill="#A9B3D2" font-size="15" text-anchor="middle">3.7</text>
+<text x="234.1" y="110" fill="#6FD3E8" font-size="18" font-weight="600" text-anchor="middle">carbon</text>
+<text x="234.1" y="90" fill="#6FD3E8" font-size="18" font-weight="600" text-anchor="middle">Oldest biological</text>
+<circle cx="272.8" cy="170" r="7" fill="#6FD3E8" stroke="#070A14" stroke-width="2"/>
+<line x1="272.8" y1="179" x2="272.8" y2="202" stroke="#6FD3E8" stroke-width="1.5"/>
+<text x="272.8" y="222" fill="#6FD3E8" font-size="18" font-weight="600" text-anchor="middle">Stromatolites</text>
+<text x="272.8" y="242" fill="#A9B3D2" font-size="15" text-anchor="middle">3.5</text>
+<circle cx="543.7" cy="170" r="7" fill="#B794F6" stroke="#070A14" stroke-width="2"/>
+<line x1="543.7" y1="161" x2="543.7" y2="138" stroke="#B794F6" stroke-width="1.5"/>
+<text x="543.7" y="130" fill="#A9B3D2" font-size="15" text-anchor="middle">2.1</text>
+<text x="543.7" y="110" fill="#B794F6" font-size="18" font-weight="600" text-anchor="middle">First eukaryotes</text>
+<circle cx="582.4" cy="170" r="7" fill="#B794F6" stroke="#070A14" stroke-width="2"/>
+<line x1="582.4" y1="179" x2="582.4" y2="246" stroke="#B794F6" stroke-width="1.5"/>
+<text x="582.4" y="266" fill="#B794F6" font-size="18" font-weight="600" text-anchor="middle">First protists</text>
+<text x="582.4" y="286" fill="#A9B3D2" font-size="15" text-anchor="middle">1.9</text>
+<circle cx="777.8" cy="170" r="7" fill="#7FD1A4" stroke="#070A14" stroke-width="2"/>
+<line x1="777.8" y1="161" x2="777.8" y2="94" stroke="#7FD1A4" stroke-width="1.5"/>
+<text x="777.8" y="86" fill="#A9B3D2" font-size="15" text-anchor="middle">0.89</text>
+<text x="777.8" y="66" fill="#7FD1A4" font-size="18" font-weight="600" text-anchor="middle">First sponges</text>
+<circle cx="827.1" cy="170" r="7" fill="#7FD1A4" stroke="#070A14" stroke-width="2"/>
+<line x1="827.1" y1="179" x2="827.1" y2="246" stroke="#7FD1A4" stroke-width="1.5"/>
+<text x="827.1" y="266" fill="#7FD1A4" font-size="18" font-weight="600" text-anchor="middle">Ediacaran fauna</text>
+<text x="827.1" y="286" fill="#A9B3D2" font-size="15" text-anchor="middle">0.635</text>
+<circle cx="845.7" cy="170" r="7" fill="#FF7A7A" stroke="#070A14" stroke-width="2"/>
+<line x1="845.7" y1="161" x2="845.7" y2="138" stroke="#FF7A7A" stroke-width="1.5"/>
+<text x="845.7" y="130" fill="#A9B3D2" font-size="15" text-anchor="middle">0.539</text>
+<text x="845.7" y="110" fill="#FF7A7A" font-size="18" font-weight="600" text-anchor="middle">Hard shells</text>
+<circle cx="950.0" cy="170" r="7" fill="#E9ECF7" stroke="#070A14" stroke-width="2"/>
+<line x1="950.0" y1="179" x2="950.0" y2="202" stroke="#E9ECF7" stroke-width="1.5"/>
+<text x="950.0" y="222" fill="#E9ECF7" font-size="18" font-weight="600" text-anchor="middle">Humans</text>
+<text x="950.0" y="242" fill="#A9B3D2" font-size="15" text-anchor="middle">today</text>
+<path d="M272.8,288 V296 H777.8 V288" fill="none" stroke="#F5C542" stroke-width="1.8"/>
+<text x="525.3" y="320" fill="#F5C542" font-size="18" font-weight="700" text-anchor="middle">Single cells only, 3.5 → 0.89: more than half of Earth’s history</text>
+<text x="950" y="22" fill="#A9B3D2" font-size="14" text-anchor="end">billions of years ago, to scale · ESSRT p. 6</text>
+</svg>
