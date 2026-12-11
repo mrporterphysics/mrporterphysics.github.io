@@ -31,7 +31,8 @@ author: Mr. Porter
     BLOCK 2  (after Part C)     the naming slides. These are the payoff:
                                 each principle appears beside the wording
                                 the class already put on the board.
-    BLOCK 3                     index fossils, correlation, geologic time
+    BLOCK 3                     index fossils, correlation, Deep Time to
+                                Scale (projected, 6 slides), geologic time
                                 and the New York record.
 
   The stop-sign slide between Block 1 and Block 2 is deliberate and
@@ -334,6 +335,127 @@ Correlation is what turns a handful of separate cliff faces into one regional hi
 5. **Stack the overlaps.** W gives units 1–4, X gives 3–6, Z gives 5–8, Y gives 2–4 and 7–8. No outcrop shows more than five of the eight.
 6. **Find the gap from the neighbors.** Y jumps from unit 4 to unit 7. X and Z both keep 5 and 6, so that time passed at Y too and its rock was never laid down or was eroded away.
 7. **One date travels along the column.** The basalt at Y is 165 million years old, so unit 6 is **older than 165 million years**, even though unit 6 is not at Y at all.
+
+---
+
+<!--
+  DEEP TIME TO SCALE, projected (added 2026-12-11). The slide version of
+  the ess-u2-deep-time-to-scale worksheet: same 17 cards, same letters, same
+  ESSRT p. 6 ages, same 1 cm = 10 million years on a 4.6 m tape. About 12
+  minutes instead of the tape's 25. Run it in order: the PREDICTION has to
+  be on paper before the tape slide goes up, or there is nothing for the
+  tape to correct. Watch for evenly spaced marks -- that is misconception 5,
+  and it is the whole reason this is here.
+  Figures: u2-deep-time-{blank,tape,zoom}.svg, drawn by
+  Teaching/Copernicus/scripts/deep_time_svgs.py.
+-->
+
+<!-- _class: compact -->
+
+## Deep Time to Scale: predict first
+
+**Do not open the ESSRT yet.** Copy this line into your notes and mark where you think each event goes.
+
+![w:1080](u2-deep-time-blank.svg)
+
+<div class="columns">
+<div class="col">
+
+- **F** Oldest undisputed life: stromatolites
+- **H** The Oxygen Revolution begins
+- **N** The Paleozoic Era begins: first hard shells
+
+</div>
+<div class="col">
+
+- **P** The non-avian dinosaurs go extinct
+- **Q** The Pleistocene ice ages begin
+
+</div>
+</div>
+
+<div class="question">
+
+Commit to a mark for all five. **You will check it against the real scale in five minutes.**
+
+</div>
+
+---
+
+<!-- _class: compact -->
+
+## Now look them up <span class="badge">ESSRT p. 6</span>
+
+Picture a **4.6-meter tape** on the floor. The **0 cm** end is **today**. The **460 cm** mark is the moment Earth formed.
+
+<div class="key-idea">
+
+**1 centimeter = 10 million years**, so 1 meter = 1 billion years.
+**cm from today = age in millions of years ÷ 10.** For an age in billions, multiply by 100 instead.
+
+</div>
+
+| Card | Event | Age (ESSRT p. 6) | cm from today |
+|:-:|---|:-:|:-:|
+| **F** | Oldest undisputed life: stromatolites | | |
+| **H** | The Oxygen Revolution begins | | |
+| **N** | The Paleozoic Era begins | | |
+| **P** | The non-avian dinosaurs go extinct | | |
+| **Q** | The Pleistocene ice ages begin | | |
+
+---
+
+<!-- _class: compact -->
+
+## All 17 cards, to scale
+
+![w:1160](u2-deep-time-tape.svg)
+
+Your five are in gold: **F 350 cm · H 240 cm · N 53.9 cm · P 6.6 cm · Q 0.26 cm**
+
+<div class="warning">
+
+**Compare it with your line.** If your five were spread evenly, the tape just corrected you. **N, P and Q** all sit in the last eighth of the tape.
+
+</div>
+
+---
+
+<!-- _class: compact -->
+
+## Zoom in on the end of the tape
+
+![w:1080](u2-deep-time-zoom.svg)
+
+---
+
+<!-- _class: compact -->
+
+## What the tape says
+
+<div class="question">
+
+1. Card **N** marks the start of everything with shells, bones, trees and footprints. What **fraction of the tape** lies between card N and today?
+2. Card **Q** is less than 3 millimeters from the end, and every human who ever lived fits inside that sliver. What does that tell you about the geologic time scale on **ESSRT pages 6–7**?
+3. Oxygen began collecting in the ocean (**G**, 280 cm) long before the first many-celled life (**M**, 63.5 cm). **How far apart** are those two cards, and **how many years** is that?
+
+</div>
+
+---
+
+<!-- _class: compact -->
+
+## What the tape says: answers
+
+1. 53.9 ÷ 460 ≈ **12%** of the tape. So the Precambrian is about **88%** of Earth's history.
+2. The chart is **not drawn to scale.** It gives the recent eras most of the page, but they are a tiny fraction of the time.
+3. 280 − 63.5 ≈ **216 cm**, which is about **2.2 billion years** between oxygen in the ocean and the first many-celled life.
+
+<div class="key-idea">
+
+Hold on to the tape. The next slide puts names on the four eras, and its first bar is the same picture.
+
+</div>
 
 ---
 

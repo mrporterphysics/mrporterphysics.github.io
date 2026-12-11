@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 190" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#EDE6DA">
+<line x1="110" y1="95" x2="1090" y2="95" stroke="#EDE6DA" stroke-width="4"/>
+<line x1="110" y1="77" x2="110" y2="113" stroke="#EDE6DA" stroke-width="4"/>
+<line x1="1090" y1="77" x2="1090" y2="113" stroke="#EDE6DA" stroke-width="4"/>
+<text x="110" y="63" text-anchor="middle" font-weight="bold" fill="#E0A43A">Earth forms</text>
+<text x="110" y="143" text-anchor="middle" font-size="15" fill="#A89880">4.6 billion years ago</text>
+<text x="1090" y="63" text-anchor="middle" font-weight="bold" fill="#E0A43A">Today</text>
+<text x="1090" y="143" text-anchor="middle" font-size="15" fill="#A89880">0</text>
+<text x="600.0" y="143" text-anchor="middle" font-size="15" font-style="italic" fill="#A89880">mark your five events on this line</text>
+</svg>

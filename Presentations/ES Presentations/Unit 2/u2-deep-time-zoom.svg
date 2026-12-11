@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#EDE6DA">
+<rect x="60" y="40" width="1080" height="22" rx="3" fill="#E0A43A" fill-opacity="0.92"/>
+<line x1="1140.0" y1="40" x2="1140.0" y2="52.1" stroke="#2A231C" stroke-width="2"/>
+<text x="1140.0" y="84" text-anchor="middle" font-size="15" fill="#A89880">today</text>
+<line x1="1022.6" y1="40" x2="1022.6" y2="46.2" stroke="#2A231C" stroke-width="1"/>
+<line x1="905.2" y1="40" x2="905.2" y2="52.1" stroke="#2A231C" stroke-width="2"/>
+<text x="905.2" y="84" text-anchor="middle" font-size="15" fill="#A89880">1 m</text>
+<line x1="787.8" y1="40" x2="787.8" y2="46.2" stroke="#2A231C" stroke-width="1"/>
+<line x1="670.4" y1="40" x2="670.4" y2="52.1" stroke="#2A231C" stroke-width="2"/>
+<text x="670.4" y="84" text-anchor="middle" font-size="15" fill="#A89880">2 m</text>
+<line x1="553.0" y1="40" x2="553.0" y2="46.2" stroke="#2A231C" stroke-width="1"/>
+<line x1="435.7" y1="40" x2="435.7" y2="52.1" stroke="#2A231C" stroke-width="2"/>
+<text x="435.7" y="84" text-anchor="middle" font-size="15" fill="#A89880">3 m</text>
+<line x1="318.3" y1="40" x2="318.3" y2="46.2" stroke="#2A231C" stroke-width="1"/>
+<line x1="200.9" y1="40" x2="200.9" y2="52.1" stroke="#2A231C" stroke-width="2"/>
+<text x="200.9" y="84" text-anchor="middle" font-size="15" fill="#A89880">4 m</text>
+<line x1="83.5" y1="40" x2="83.5" y2="46.2" stroke="#2A231C" stroke-width="1"/>
+<rect x="975.7" y="36" width="166.3" height="30" fill="none" stroke="#EDE6DA" stroke-width="2.5"/>
+<text x="965.7" y="30" text-anchor="end" font-size="18" fill="#EDE6DA">the last 70 cm</text>
+<polygon points="975.7,66 1142,66 1140,245 60,245" fill="#EDE6DA" fill-opacity="0.06" stroke="#EDE6DA" stroke-opacity="0.25"/>
+<rect x="60.0" y="245" width="248.4" height="46" fill="#8C4A3A"/>
+<text x="184.2" y="275" text-anchor="middle" font-size="21" font-weight="bold" fill="#F6E9E4">Precambrian</text>
+<rect x="308.4" y="245" width="442.8" height="46" fill="#C9A678"/>
+<text x="529.8" y="275" text-anchor="middle" font-size="21" font-weight="bold" fill="#15120F">Paleozoic</text>
+<rect x="751.2" y="245" width="287.0" height="46" fill="#BFC4B8"/>
+<text x="894.7" y="275" text-anchor="middle" font-size="21" font-weight="bold" fill="#15120F">Mesozoic</text>
+<rect x="1038.2" y="245" width="101.8" height="46" fill="#85A98C"/>
+<text x="1089.1" y="315" text-anchor="middle" font-size="17" fill="#85A98C">Cenozoic</text>
+<line x1="1140.0" y1="291" x2="1140.0" y2="299" stroke="#A89880" stroke-width="1.5"/>
+<line x1="985.7" y1="291" x2="985.7" y2="299" stroke="#A89880" stroke-width="1.5"/>
+<text x="985.7" y="337" text-anchor="middle" font-size="17" fill="#A89880">10 cm</text>
+<line x1="831.4" y1="291" x2="831.4" y2="299" stroke="#A89880" stroke-width="1.5"/>
+<text x="831.4" y="337" text-anchor="middle" font-size="17" fill="#A89880">20 cm</text>
+<line x1="677.1" y1="291" x2="677.1" y2="299" stroke="#A89880" stroke-width="1.5"/>
+<text x="677.1" y="337" text-anchor="middle" font-size="17" fill="#A89880">30 cm</text>
+<line x1="522.9" y1="291" x2="522.9" y2="299" stroke="#A89880" stroke-width="1.5"/>
+<text x="522.9" y="337" text-anchor="middle" font-size="17" fill="#A89880">40 cm</text>
+<line x1="368.6" y1="291" x2="368.6" y2="299" stroke="#A89880" stroke-width="1.5"/>
+<text x="368.6" y="337" text-anchor="middle" font-size="17" fill="#A89880">50 cm</text>
+<line x1="214.3" y1="291" x2="214.3" y2="299" stroke="#A89880" stroke-width="1.5"/>
+<text x="214.3" y="337" text-anchor="middle" font-size="17" fill="#A89880">60 cm</text>
+<line x1="60.0" y1="291" x2="60.0" y2="299" stroke="#A89880" stroke-width="1.5"/>
+<text x="60.0" y="337" text-anchor="middle" font-size="17" fill="#A89880">70 cm</text>
+<line x1="160.3" y1="241" x2="160.3" y2="295" stroke="#CC6B3D" stroke-width="3"/>
+<line x1="160.3" y1="241" x2="160.3" y2="171" stroke="#CC6B3D" stroke-width="1.5"/>
+<text x="154.3" y="167" text-anchor="start" font-size="20" fill="#EDE6DA"><tspan font-weight="bold" fill="#CC6B3D">M</tspan> Ediacaran fauna · 63.5 cm</text>
+<line x1="308.4" y1="241" x2="308.4" y2="295" stroke="#CC6B3D" stroke-width="3"/>
+<line x1="308.4" y1="241" x2="308.4" y2="233" stroke="#CC6B3D" stroke-width="1.5"/>
+<text x="302.4" y="229" text-anchor="start" font-size="20" fill="#EDE6DA"><tspan font-weight="bold" fill="#CC6B3D">N</tspan> Paleozoic begins · 53.9 cm</text>
+<line x1="751.2" y1="241" x2="751.2" y2="295" stroke="#CC6B3D" stroke-width="3"/>
+<line x1="751.2" y1="241" x2="751.2" y2="202" stroke="#CC6B3D" stroke-width="1.5"/>
+<text x="751.2" y="198" text-anchor="middle" font-size="20" fill="#EDE6DA"><tspan font-weight="bold" fill="#CC6B3D">O</tspan> Largest extinction · 25.2 cm</text>
+<line x1="1038.2" y1="241" x2="1038.2" y2="295" stroke="#CC6B3D" stroke-width="3"/>
+<line x1="1038.2" y1="241" x2="1038.2" y2="233" stroke="#CC6B3D" stroke-width="1.5"/>
+<text x="1044.2" y="229" text-anchor="end" font-size="20" fill="#EDE6DA"><tspan font-weight="bold" fill="#CC6B3D">P</tspan> Dinosaurs extinct · 6.6 cm</text>
+<line x1="1136.0" y1="241" x2="1136.0" y2="295" stroke="#CC6B3D" stroke-width="3"/>
+<line x1="1136.0" y1="241" x2="1136.0" y2="171" stroke="#CC6B3D" stroke-width="1.5"/>
+<text x="1142.0" y="167" text-anchor="end" font-size="20" fill="#EDE6DA"><tspan font-weight="bold" fill="#CC6B3D">Q</tspan> Ice ages begin · 0.26 cm</text>
+<rect x="1123.6" y="241" width="18.4" height="54" fill="none" stroke="#EDE6DA" stroke-width="2.5"/>
+<polygon points="1123.6,295 1142,295 1140,490 360,490" fill="#EDE6DA" fill-opacity="0.06" stroke="#EDE6DA" stroke-opacity="0.25"/>
+<rect x="360" y="490" width="780" height="46" fill="#85A98C" fill-opacity="0.55"/>
+<line x1="1140.0" y1="536" x2="1140.0" y2="544" stroke="#A89880" stroke-width="1.5"/>
+<line x1="1062.0" y1="536" x2="1062.0" y2="544" stroke="#A89880" stroke-width="1.5"/>
+<text x="1062.0" y="564" text-anchor="middle" font-size="17" fill="#A89880">1 mm</text>
+<line x1="984.0" y1="536" x2="984.0" y2="544" stroke="#A89880" stroke-width="1.5"/>
+<text x="984.0" y="564" text-anchor="middle" font-size="17" fill="#A89880">2 mm</text>
+<line x1="906.0" y1="536" x2="906.0" y2="544" stroke="#A89880" stroke-width="1.5"/>
+<text x="906.0" y="564" text-anchor="middle" font-size="17" fill="#A89880">3 mm</text>
+<line x1="828.0" y1="536" x2="828.0" y2="544" stroke="#A89880" stroke-width="1.5"/>
+<text x="828.0" y="564" text-anchor="middle" font-size="17" fill="#A89880">4 mm</text>
+<line x1="750.0" y1="536" x2="750.0" y2="544" stroke="#A89880" stroke-width="1.5"/>
+<text x="750.0" y="564" text-anchor="middle" font-size="17" fill="#A89880">5 mm</text>
+<line x1="672.0" y1="536" x2="672.0" y2="544" stroke="#A89880" stroke-width="1.5"/>
+<text x="672.0" y="564" text-anchor="middle" font-size="17" fill="#A89880">6 mm</text>
+<line x1="594.0" y1="536" x2="594.0" y2="544" stroke="#A89880" stroke-width="1.5"/>
+<text x="594.0" y="564" text-anchor="middle" font-size="17" fill="#A89880">7 mm</text>
+<line x1="516.0" y1="536" x2="516.0" y2="544" stroke="#A89880" stroke-width="1.5"/>
+<text x="516.0" y="564" text-anchor="middle" font-size="17" fill="#A89880">8 mm</text>
+<line x1="438.0" y1="536" x2="438.0" y2="544" stroke="#A89880" stroke-width="1.5"/>
+<text x="438.0" y="564" text-anchor="middle" font-size="17" fill="#A89880">9 mm</text>
+<line x1="360.0" y1="536" x2="360.0" y2="544" stroke="#A89880" stroke-width="1.5"/>
+<text x="360.0" y="564" text-anchor="middle" font-size="17" fill="#A89880">10 mm</text>
+<text x="344" y="512" text-anchor="end" font-size="21" font-weight="bold" fill="#EDE6DA">the last 1 cm</text>
+<text x="344" y="534" text-anchor="end" font-size="18" fill="#A89880">= 10 million years</text>
+<line x1="937.2" y1="486" x2="937.2" y2="540" stroke="#CC6B3D" stroke-width="3"/>
+<text x="937.2" y="478" text-anchor="middle" font-size="20" fill="#EDE6DA"><tspan font-weight="bold" fill="#CC6B3D">Q</tspan> Ice ages begin · 2.6 mm</text>
+<line x1="1116.6" y1="486" x2="1116.6" y2="540" stroke="#E0A43A" stroke-width="3"/>
+<text x="1122.6" y="598" text-anchor="end" font-size="20" font-weight="bold" fill="#E0A43A">our species · about 0.3 mm</text>
+<line x1="1116.6" y1="540" x2="1116.6" y2="580" stroke="#E0A43A" stroke-width="1.5"/>
+<text x="1146" y="564" text-anchor="start" font-size="17" font-weight="bold" fill="#EDE6DA">today</text>
+</svg>
