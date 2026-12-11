@@ -16,7 +16,7 @@ math: mathjax
 
 # 2026.12.11 **Earth Science**
 
-##### **❓ of the 📅**: 
+##### **❓ of the 📅**: Would you rather build a snowman or have a snowball fight? ⛄
 
 <div class ='columns'>
 
