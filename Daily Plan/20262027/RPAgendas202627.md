@@ -41,8 +41,10 @@ math: mathjax
 
 ### 📆 Upcoming
 
-- HW: _**Friction ThinkSheet — due Friday**_
-- Quiz end of the week: inclines, friction, N3L, identifying forces
+- Physics Classroom:
+  - Equilibrium Analysis (HP).
+  - Fnet=m•a at an Angle (HP).
+
 
 </div>
 </div>
