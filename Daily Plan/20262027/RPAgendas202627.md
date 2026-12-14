@@ -42,8 +42,8 @@ math: mathjax
 ### 📆 Upcoming
 
 - Physics Classroom:
-  - Equilibrium Analysis (HP).
-  - Fnet=m•a at an Angle (HP).
+  - Equilibrium Analysis 1 
+  - Fnet=m•a at an Angle 1 & 2
 
 
 </div>
