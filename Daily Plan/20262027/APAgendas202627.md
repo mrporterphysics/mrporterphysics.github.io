@@ -18,6 +18,39 @@ math: mathjax
 <!--- class: christmas--->
 
 
+# 2026.12.15 **AP Physics**
+
+##### **❓ of the 📅**: Would you rather be able to communicate with plants or rocks? 🪨
+
+<div class ='columns'>
+
+ <div>
+
+#### 📋 Agenda
+
+1. Workbook 2.A - F
+2. Check Answers
+3. [Ramps](/Presentations/Forces/talks/Dynamics2026.html#121)
+
+</div>
+
+<div>
+
+### 🎯 Goals
+
+🥅 _Practice with Forces in AP Workbook_
+
+### 📆 Upcoming
+
+- PC:
+	- Equilibrium Analysis 1
+	- Fnet=m•a at an Angle 1 & 2
+
+</div>
+</div>
+
+---
+
 # 2026.12.11 **AP Physics**
 
 ##### **❓ of the 📅**: Would you rather build a snowman or have a snowball fight? ⛄

@@ -19,6 +19,38 @@ math: mathjax
 
 ---
 
+# 2026.12.15 **AP Physics**
+
+##### **❓ of the 📅**: Would you rather be able to communicate with plants or rocks? 🪨
+
+<div class ='columns'>
+
+ <div>
+
+#### 📋 Agenda
+
+1. Intro - Pivot - Forces on a ramp
+2. Pivot - Forces on a Ramp
+
+</div>
+
+<div>
+
+### 🎯 Goals
+
+🥅 _Model forces on an inclined plane_
+
+### 📆 Upcoming
+
+- Physics Classroom
+	- Equilibrium Analysis 1
+	- Fnet=m•a at an Angle 1 & 2
+
+</div>
+</div>
+
+---
+
 # 2026.12.14 **AP Physics**
 
 ##### **❓ of the 📅**: Would you rather be able to see microscopic things or distant galaxies with your naked eye? 🔭

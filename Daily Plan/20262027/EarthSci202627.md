@@ -14,6 +14,36 @@ math: mathjax
 
 ---
 
+# 2026.12.15 **Earth Science**
+
+##### **❓ of the 📅**: Would you rather be able to communicate with plants or rocks? 🪨
+
+<div class ='columns'>
+
+ <div>
+
+#### 📋 Agenda
+
+1. Quiz
+2. Finish Timeline
+
+</div>
+
+<div>
+
+### 🎯 Goals
+
+🥅 _Model Earth's History with a scaled timeline_
+
+### 📆 Upcoming
+
+- 
+
+</div>
+</div>
+
+---
+
 # 2026.12.14 **Earth Science**
 
 ##### **❓ of the 📅**: Would you rather be able to see microscopic things or distant galaxies with your naked eye? 🔭
