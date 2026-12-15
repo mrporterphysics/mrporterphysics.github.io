@@ -37,6 +37,22 @@ author: Mr. Porter
 
   The stop-sign slide between Block 1 and Block 2 is deliberate and
   should not be deleted.
+
+  REVISED 2026-12-15. Notes 4 and Notes 5 now have a slide behind every
+  blank on the guided-notes handout. Before this, Notes 5 ran on two
+  slides and left the era table, "fossil record" / "mass extinctions",
+  the 1.3 By oldest NY rocks, the word orogeny and the Pangaea try-it
+  with nothing on screen. Added: a whole-tape debrief, eon -> epoch with
+  "where are you right now", what draws the boundaries, the era-share
+  table (worked Paleozoic row first), a four-column lookup on pp. 6-7,
+  the orogenies placed in their periods, the gaps in the NY Rock Record
+  column, the Notes 5 try-it answers, a Notes 5 exit ticket, and a
+  bridge into U2_Coevolution (Notes 6, then the coevolution card sort,
+  which lives in that deck and is not duplicated here). The Notes 3-4
+  exit ticket moved up to close the correlation section.
+  Every age is read off the 2026 Rev. ESSRT pp. 6-7. On that edition the
+  Precambrian is labeled an EON (holding the Hadean, Archean and
+  Proterozoic eons), so the slides call it "the Precambrian", never an era.
 -->
 
 <!-- _class: title-slide -->
@@ -302,6 +318,34 @@ Two fossils: one abundant across 200 million years, one rare across 2 million. *
 
 ---
 
+<!-- _class: compact -->
+
+## Reading the time columns on pages 6–7 <span class="badge">2026 edition</span>
+
+- **New in this edition:** epoch ages are printed as **boundary lines**, not ranges. A number sits on the line between two epochs.
+- To get how long something lasted, **subtract** the two boundaries.
+
+<div class="steps">
+
+**Worked example — how long did the Eocene Epoch last?**
+The Eocene sits between the **56** and **34** million-year lines. 56 − 34 = **22 million years**.
+
+</div>
+
+<div class="vocab">
+
+**Names matter.** The Eocene, Miocene and Pleistocene are **epochs**. The Miocene sits inside the **Neogene** Period. *Calling the Miocene a period is the common slip.*
+
+</div>
+
+<div class="warning">
+
+Hunting for a printed range like "56–34"? That is the **old 2024 layout**. This chart only gives you the lines.
+
+</div>
+
+---
+
 ## Correlation
 
 - Matching layers **between** outcrops that are miles apart.
@@ -335,6 +379,14 @@ Correlation is what turns a handful of separate cliff faces into one regional hi
 5. **Stack the overlaps.** W gives units 1–4, X gives 3–6, Z gives 5–8, Y gives 2–4 and 7–8. No outcrop shows more than five of the eight.
 6. **Find the gap from the neighbors.** Y jumps from unit 4 to unit 7. X and Z both keep 5 and 6, so that time passed at Y too and its rock was never laid down or was eroded away.
 7. **One date travels along the column.** The basalt at Y is 165 million years old, so unit 6 is **older than 165 million years**, even though unit 6 is not at Y at all.
+
+---
+
+## Exit ticket — relative dating
+
+1. A fault cuts through three layers. **Where does it go in the sequence, and which principle tells you?**
+2. Give the **four steps** an unconformity records.
+3. Name **one** reason a fossil that lived for 200 million years makes a poor index fossil.
 
 ---
 
@@ -453,7 +505,7 @@ Your five are in gold: **F 350 cm · H 240 cm · N 53.9 cm · P 6.6 cm · Q 0.26
 
 <div class="key-idea">
 
-Hold on to the tape. The next slide puts names on the four eras, and its first bar is the same picture.
+Hold on to the tape. Everything in Notes 5 is a way of reading it.
 
 </div>
 
@@ -461,11 +513,111 @@ Hold on to the tape. The next slide puts names on the four eras, and its first b
 
 <!-- _class: compact -->
 
-## The geologic time scale <span class="badge">ESSRT pp. 6–7</span>
+## Reading the whole tape
+
+Laid out to scale, your 17 cards show what a list of dates cannot.
+
+| Look at | On the tape | What it means |
+|:-:|:-:|---|
+| **A → D** | 460 → 400 cm | The oldest *rock* (**D**) is already 60 cm in. No rock survives from Earth's first **600 million years**, only single zircon grains (**C**). |
+| **F → N** | 350 → 53.9 cm | Life is on the tape at 350 cm, then leaves no shells, bones or footprints for **296 cm**, almost **two-thirds** of the tape. |
+| **J** | 130 cm | New York's oldest rock. The first **330 cm** of the tape has no New York rock at all. |
+| **O, P** | 25.2 and 6.6 cm | Two mass extinctions. They are the last two **era boundaries**. |
+
+<div class="question">
+
+Which gap on your tape surprised your group most? **Was it longer or shorter than you expected?**
+
+</div>
+
+---
+
+<!-- _class: compact -->
+
+## Eon → era → period → epoch <span class="badge">ESSRT pp. 6–7</span>
 
 <span class="pkt">NOTES 5 — guided notes page 5</span>
 
-**Eon → Era → Period → Epoch**, largest to smallest.
+Geologic time is divided from largest to smallest: **eon → era → period → epoch**.
+
+<div class="steps">
+
+**Where are you right now?** Read across the top row of page 6:
+
+| Eon | Era | Period | Epoch |
+|:-:|:-:|:-:|:-:|
+| Phanerozoic | Cenozoic | Quaternary | Holocene (.012 – present) |
+
+</div>
+
+<div class="vocab">
+
+On the 2026 chart the **Precambrian** is labeled an **eon**: the long one, holding the Hadean, Archean and Proterozoic eons. Everything since **539** million years ago is the **Phanerozoic** Eon.
+
+</div>
+
+<div class="question">
+
+*Phanerozoic* means "visible life." Look at card **N** on your tape. **Why is that a good name?**
+
+</div>
+
+---
+
+## What draws the lines?
+
+- The boundaries are set by big changes in the **fossil** record: whole groups of organisms disappear, and new ones appear.
+- The two most recent era boundaries, **252** and **66** million years ago, are both **mass extinctions**. Each has an arrow in the Life on Earth column.
+
+<div class="panel">
+
+**252** · *"Largest mass extinction of many land and marine plants and animals"* — Paleozoic ends, Mesozoic begins
+**66** · *"Mass extinction of all non-avian dinosaurs, many land plants, ammonoids, and other marine organisms"* — Mesozoic ends, Cenozoic begins
+
+</div>
+
+<div class="key-idea">
+
+These are cards **O** and **P** on your tape. The extinctions get their own notes in Notes 8.
+
+</div>
+
+---
+
+<!-- _class: compact -->
+
+## How much of Earth's history is each era?
+
+<div class="steps">
+
+**% of Earth's history = length of the era (million years) ÷ 4,600 million years × 100**
+
+</div>
+
+**Worked row — the Paleozoic** <span class="badge">ESSRT p. 6</span>
+
+1. Began **539** million years ago, ended **252** million years ago.
+2. Length: 539 − 252 = **287 million years**.
+3. Share: 287 ÷ 4,600 × 100 = **6.2%**.
+
+<div class="question">
+
+Now fill the other three rows on your notes page: the **Precambrian**, the **Mesozoic** and the **Cenozoic**. Read the boundaries off the chart, not off the tape.
+
+</div>
+
+---
+
+<!-- _class: compact -->
+
+## The four spans, side by side <span class="badge">ESSRT pp. 6–7</span>
+
+| | Began (mya) | Ended (mya) | Length (My) | % of Earth's history |
+|---|:-:|:-:|:-:|:-:|
+| **Precambrian** | 4,600 | **539** | **4,061** | **88%** |
+| **Paleozoic** | **539** | **252** | **287** | **6.2%** |
+| **Mesozoic** | **252** | **66** | **186** | **4.0%** |
+| **Cenozoic** | **66** | today | **66** | **1.4%** |
 
 <div class="timebar">
   <div class="era precambrian" style="width:88%">Precambrian — 4.6 to 0.539 billion years</div>
@@ -476,39 +628,168 @@ Hold on to the tape. The next slide puts names on the four eras, and its first b
 
 <div class="warning">
 
-**The chart is not drawn to scale and your sense of it is wrong.** The Precambrian is about **88%** of Earth's history. Everything with shells, bones, trees or footprints is in the last sliver.
+**The chart is not drawn to scale.** Everything with shells, bones, trees or footprints is in the last **12%** of the tape. The bar above is the tape, shrunk.
 
 </div>
 
 <div class="small">
 
-In the 2026 edition the epoch ages are printed as **boundary lines**, not ranges — so a duration is a subtraction. The Miocene is 23 − 5.3 = **17.7 million years**.
+The Precambrian is an eon on the 2026 chart, not an era. It sits in this table because it is the rest of the tape. The four rows add to 100%.
 
 </div>
 
 ---
 
-## New York's own record <span class="badge">ESSRT p. 7</span>
+<!-- _class: compact -->
 
-Four orogenies on page 7, oldest to youngest:
+## Find any age on pages 6–7
 
-| Orogeny | Caused by |
-|---|---|
-| **Taconian** | Western Iapetus closes; Proto-North America meets a volcanic island arc |
-| **Salinic** | New subduction east of Proto-North America |
-| **Acadian** | Proto-North America meets Avalon; the rest of Iapetus closes |
-| **Alleghenian** | Proto-North America meets Africa — **Pangaea** |
+Read straight across in one line: **eon → era → period → epoch**, then the Life on Earth column for that row.
+
+<div class="steps">
+
+**Worked example — a rock is 400 million years old.**
+
+| Eon | Era | Period | Epoch |
+|:-:|:-:|:-:|:-:|
+| Phanerozoic | Paleozoic | Devonian (419–359) | Early Devonian (419–393) |
+
+Same row, Life on Earth: *abundant fishes and brachiopods; earliest ammonoids.*
+
+</div>
+
+<div class="question">
+
+**Try it.** Give the era, period and epoch of each New York line on page 6:
+
+1. *Earth's earliest forests — Gilboa and Cairo, NY*
+2. *Dinosaur tracks in NY (Rockland County)*
+
+</div>
+
+---
+
+## New York's own record: the Precambrian part <span class="badge">ESSRT p. 6</span>
+
+- The **oldest rocks in New York** are about **1.3** billion years old.
+- The **Grenville** orogeny, **1.2–0.98** billion years ago, metamorphosed the bedrock now exposed in the **Adirondacks** and the Hudson Highlands.
+- It is Precambrian, so it is on **page 6**, not page 7.
 
 <div class="vocab">
 
-A fifth, the **Grenville**, is on **page 6** — it is Precambrian (1.2–0.98 billion years) and made the bedrock of the Adirondacks and Hudson Highlands.
+**Orogeny** — a mountain-building event. Plates collide, and the rock caught between them is folded, faulted and metamorphosed.
+
+</div>
+
+<div class="key-idea">
+
+On your tape: **J** at 130 cm and **K** at 120 cm. All of New York's rock fits in the last 130 cm of a 460 cm tape.
 
 </div>
 
 ---
 
-## Exit ticket
+<!-- _class: compact lefttable -->
 
-1. A fault cuts through three layers. **Where does it go in the sequence, and which principle tells you?**
-2. Give the **four steps** an unconformity records.
-3. Name **one** reason a fossil that lived for 200 million years makes a poor index fossil.
+## New York's own record: page 7 <span class="badge">ESSRT p. 7</span>
+
+Page 7 lists four orogenies, oldest to youngest. Read each one straight across to page 6 for its period.
+
+| # | Orogeny | Period | Caused by |
+|:-:|---|---|---|
+| 1 | **Taconian** | Ordovician | Western Iapetus Ocean closes; Proto-North America meets a volcanic island arc |
+| 2 | **Salinic** | Silurian | New subduction east of Proto-North America |
+| 3 | **Acadian** | Devonian | Proto-North America collides with Avalon; the rest of Iapetus closes |
+| 4 | **Alleghenian** | Carboniferous | Proto-North America collides with Africa, forming **Pangaea** |
+
+<div class="steps">
+
+**Then it comes apart.** *"Pangaea begins to break up"* sits on the **201** million-year line, the end of the Triassic, in the **Mesozoic** Era. The Atlantic Ocean opens after it.
+
+</div>
+
+---
+
+<!-- _class: compact -->
+
+## New York's rock record has gaps <span class="badge">ESSRT p. 7</span>
+
+The **NY Rock Record** column marks the ages New York actually has rock from. Black is bedrock; gray is sediment.
+
+- **The long black bar:** Cambrian through Devonian. Most of the state's bedrock.
+- **Short pieces after that:** a sliver in the Carboniferous, the **Palisades** at the Triassic–Jurassic line, Cretaceous sediment, and Ice Age sediment at the top.
+- **Blank means no New York rock of that age.** The Permian, for one, is missing from the whole state.
+
+<div class="question">
+
+At outcrop **Y**, units 5 and 6 were missing, and outcrops X and Z showed that the time still passed. **Give the two ways New York could have ended up with no Permian rock.**
+
+</div>
+
+<div class="small">
+
+Answer: it was **never deposited** (New York was dry land), or it was deposited and **eroded away**. These are the same two readings of any unconformity.
+
+</div>
+
+---
+
+<!-- _class: compact -->
+
+## Notes 5: check your answers
+
+<div class="columns">
+<div class="col">
+
+### Try-its on your notes page
+
+1. 539 ÷ 10 = **53.9 cm** from the end, about **12%** of the tape.
+2. The **Alleghenian** orogeny formed Pangaea. It began to break up in the **Mesozoic** Era, at the 201 line.
+
+</div>
+<div class="col">
+
+### Lookups on pages 6–7
+
+1. Gilboa and Cairo forests: **Paleozoic · Devonian · Middle Devonian** (393–383)
+2. Rockland County dinosaur tracks: **Mesozoic · Triassic · Late Triassic** (237–201)
+
+</div>
+</div>
+
+<div class="warning">
+
+**Grenville is not on page 7.** It is Precambrian, so the 2026 edition puts it on page 6.
+
+</div>
+
+---
+
+## Exit ticket — deep time and New York
+
+1. Pages 6–7 give the last 539 million years about as much room as the 4 billion years before them. **What percent** of Earth's history is the Precambrian, and **why** would the chart be drawn that way?
+2. Name the orogeny that formed Pangaea and the **period** it is in.
+3. Give **one** reason New York has no rock from the Permian.
+
+---
+
+<!-- _class: compact -->
+
+## Next: from *when* to *what caused what*
+
+The tape put events in order. The **coevolution card sort** asks what caused what: life above the line, the rest of Earth below it, and arrows between them.
+
+<div class="steps">
+
+**Three tape cards come back as card-sort cards:**
+**G** banded iron → card **F15** · **I** first eukaryotes → card **F21** · **M** first many-celled life → card **F16**
+
+</div>
+
+<div class="warning">
+
+**Notes 6 comes first.** The card sort needs the two oxygen events on page 6, the banded iron and the Oxygen Revolution, kept apart.
+
+</div>
+
+**Open the next deck:** [Notes 6 — the air is a waste product](U2_Coevolution.html#3) · [The coevolution card sort](U2_Coevolution.html#9)
