@@ -1004,30 +1004,47 @@ This is the skill C check if you collect it. Score it all-or-nothing, the rating
 
 # Lab
 
-## Rock types stations
+## Rock types
 
 ---
 
-## Which family, and how do you know?
+<!-- _class: compact -->
+
+## Name it, then say how it formed
+
+<div class="columns cols-2-1">
+<div class="col">
 
 <div class="steps">
 
-At each station: describe what you see, name the family (igneous, sedimentary, metamorphic), and give **one piece of evidence** from the rock itself. Then use p. 15 to name the process that made it, and — for a metamorphic rock — the rock it used to be.
+**A. Sedimentary set** — pieces of other rocks? Name it by the size of the pieces. Crystals, shells or plants? Use a test. Then the p. 15 process.
+
+**B. Metamorphic set** — foliated or not? Name it, its parent rock on p. 15, and regional or contact.
+
+**C. Mixed, unlabeled** — family, one piece of evidence from the rock, one p. 15 path.
 
 </div>
 
 <div class="key-idea">
 
-**Look for:** layers · fossils · rounded grains glued together · bands or lined-up flat crystals · interlocking crystals · gas holes · glass
+The keys on page 2 are a lab tool. The Regents gives you **p. 15**, so every rock goes back to it.
 
 </div>
 
-![w:760](u3-clastic-sizes.svg)
+</div>
+<div class="col">
+
+![w:420](u3-clastic-sizes.svg)
+
+</div>
+</div>
 
 <!--
-80-minute day: ~45 min stations, ~30 min Notes 6, ~5 min exit.
-The evidence column is what earns credit. "It looks sedimentary" is not evidence; "I can see rounded grains glued together" is.
-Keep one metamorphic station paired with its parent (shale next to slate, limestone next to marble, sandstone next to quartzite) so students see the change directly.
+80-minute day: ~18 min sedimentary set, ~18 min metamorphic set, ~12 min mixed, then ~25 min Notes 6 and a short exit.
+Use the classroom rock sets by type (the Bacon sets). The keys on the handout replace the old reference-table schemes, which the 2026 edition dropped; say so out loud, so students know the exam will give them p. 15, not a key.
+The exam asks this as process-to-rock matching on a model (June 2026 Q40) and as rocks in a cross section (Aug 2025, the Pyrites Complex): Part C's question is written that way on purpose.
+Walk both sets with the keys before class. Last time the sedimentary lab went badly because it had not been walked first.
+Press for evidence from the rock itself: "it looks sedimentary" earns nothing; "rounded grains glued together" does.
 -->
 
 ---
