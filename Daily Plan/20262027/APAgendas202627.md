@@ -18,6 +18,40 @@ math: mathjax
 <!--- class: christmas--->
 
 
+# 2026.12.16 **AP Physics**
+
+##### **❓ of the 📅**: If a tree falls in a forest and nobody hears it, does it make a sound? 🌲
+
+<div class ='columns'>
+
+ <div>
+
+#### 📋 Agenda
+
+1. Intro to Inclines
+2. Ramps Pivot
+3. [Notes on Inclined Planes](/Presentations/Forces/talks/Dynamics2026.html#127)
+4. AP Workbook 2.H
+4. PC - Concept Check Inclined Planes
+
+
+</div>
+
+<div>
+
+### 🎯 Goals
+
+🥅 _Model forces quantitatively for objects on inclines_
+
+### 📆 Upcoming
+
+- PC: Equilibrium, N2L 1 & 2. 
+
+</div>
+</div>
+
+---
+
 # 2026.12.15 **AP Physics**
 
 ##### **❓ of the 📅**: Would you rather be able to communicate with plants or rocks? 🪨

@@ -14,6 +14,38 @@ math: mathjax
 
 ---
 
+# 2026.12.16 **Earth Science**
+
+##### **❓ of the 📅**: If a tree falls in a forest and nobody hears it, does it make a sound? 🌲
+
+<div class ='columns'>
+
+ <div>
+
+#### 📋 Agenda
+
+1. ⚠️ ***Note*** ⚠️ _Hand in Candium and Reading and outcrop labs!_
+2. [Earth's History Notes](/Presentations/ES%20Presentations/Unit%202/U2_Relative_Dating.html#28)
+3. Geologic history practice (in practice packet)
+4. [Coevolution](/Presentations/ES%20Presentations/Unit%202/U2_Coevolution.html#3)
+
+</div>
+
+<div>
+
+### 🎯 Goals
+
+🥅 _Model earth's history_
+
+### 📆 Upcoming
+
+- 
+
+</div>
+</div>
+
+---
+
 # 2026.12.15 **Earth Science**
 
 ##### **❓ of the 📅**: Would you rather be able to communicate with plants or rocks? 🪨
