@@ -2163,6 +2163,12 @@ inclines · **friction at an angle**
 
 # **Half Atwood** Demo <!--fit-->
 
+
+<!--
+Teacher notes. About 25 min for the demo (these 13 slides), then about 10 min for the two methods and Worked Example 1. Students work the Accelerating Systems packet pages 1-5 alongside.
+Before class: zero the cart's force sensor with the string slack, set Graphical Analysis to show force vs. time and velocity vs. time together, and have someone ready to catch the cart.
+-->
+
 ---
 
 <!-- _class: compact -->
@@ -2172,6 +2178,13 @@ inclines · **friction at an angle**
 ![center w:900](../figures/half-atwood-setup.svg)
 
 First we **measure $m_1$ and $m_2$**. Then one run measures *both* the acceleration and the tension.
+
+
+<!--
+Teacher notes. Weigh the cart (with sensor) and the hanging mass in front of the class. Everyone writes m1 and m2 in the table on page 1 and uses those numbers all period.
+A hanging mass near one-fifth of the cart's mass gives a tension drop of about 17%, easy to see on the graph.
+Point at both sensors: the force sensor reads F_T directly, and the slope of the wheel sensor's v vs. t graph is a.
+-->
 
 ---
 
@@ -2187,6 +2200,15 @@ The cart is **held still**.
 
 </div>
 
+
+<!--
+Teacher notes. Packet Question 1, about 5 min.
+Cart held: F_N up, F_g down, F_T toward the pulley, F_A (your hand) back. Hanging mass: F_T up and F_g down, equal length.
+Third-law partners: string on cart pairs with cart on string; string on hanging mass pairs with hanging mass on string.
+Listen for "F_T and F_g on the hanging mass are a third-law pair." They are not: same object, two different interactions. The partner of F_g is the hanging mass pulling up on Earth. They are equal only because nothing accelerates (first law, not third).
+Read the sensor (about m2 g) and write the value on the board. Part 3 compares against it.
+-->
+
 ---
 
 # Acceleration: what are the three possible outcomes?
@@ -2194,6 +2216,12 @@ The cart is **held still**.
 1) $a > g$ — the hanging mass falls *faster* than a dropped object
 2) $a = g$ — it falls *like* a dropped object
 3) $a < g$ — it falls *slower* than a dropped object
+
+
+<!--
+Teacher notes. Packet Question 2. Have students generate the list before you show it.
+There are only three because we are comparing two quantities, a and g. No vote here: this is not a guess.
+-->
 
 ---
 
@@ -2209,6 +2237,14 @@ Earth pulls the hanging mass down with $m_2 g$. Anything beyond that has to come
 
 </div>
 
+
+<!--
+Teacher notes. Packet Question 3. Take the rows one at a time and have them fill in all three, not just the one they believe.
+a > g: the string would have to push the hanging mass down. Strings only pull.
+a = g: F_T = 0 and gravity acts alone. But then nothing pulls the cart, and a cart with mass cannot speed up.
+a < g: the string pulls up on the hanging mass, and that same string pulls the cart forward.
+-->
+
 ---
 
 # Make the prediction
@@ -2222,6 +2258,13 @@ So which row has to happen?
 </div>
 
 Then treat the cart and the hanging mass as **one system** and derive $a$.
+
+
+<!--
+Teacher notes. Packet Question 4. The commitment is argued, not guessed: the cart has mass, so it needs a net force; the only horizontal force on it is the string; so F_T > 0, which is row 3.
+Derive with the system: m2 g = (m1 + m2) a. Press on why the fraction m2/(m1 + m2) guarantees a < g for any masses.
+Calculate a_pred with the class masses, then run it: release, fit a line to the moving part of v vs. t, and read the slope (Question 5).
+-->
 
 ---
 
@@ -2274,6 +2317,11 @@ The fraction is always less than 1 when the cart has mass, so $a < g$, whatever 
 </div>
 </div>
 
+
+<!--
+Teacher notes. Show after the run. If the measured a is a little below the prediction, park it: "we come back to that." It becomes the Back to the Demo slide and the bridge into friction. Do not explain friction yet.
+-->
+
 ---
 
 # Tension: what are the three possible outcomes?
@@ -2283,6 +2331,11 @@ While the cart accelerates, the force sensor reads
 1) **more** than the held value — $F_T > m_2 g$
 2) the **same** as the held value — $F_T = m_2 g$
 3) **less** than the held value — $F_T < m_2 g$
+
+
+<!--
+Teacher notes. Packet Question 6. Point at the held value on the board: the comparison is F_T while moving against that number.
+-->
 
 ---
 
@@ -2298,6 +2351,14 @@ Two forces act on it: $F_T$ up and $m_2 g$ down. Which way is the *net* force, a
 
 </div>
 
+
+<!--
+Teacher notes. Packet Question 7. All three rows again.
+F_T > m2 g: net force up. From rest it would rise toward the pulley and drag the cart backward.
+F_T = m2 g: net force zero. From rest nothing moves.
+F_T < m2 g: net force down. It speeds up downward.
+-->
+
 ---
 
 # You already have the evidence
@@ -2311,6 +2372,13 @@ So which row has to happen?
 </div>
 
 Then find $F_T$ **two ways**: from the cart alone, and from the hanging mass alone.
+
+
+<!--
+Teacher notes. Packet Question 8. This is the move that keeps it from being a discrepant event: the evidence for the tension prediction is the result of the acceleration prediction. They watched it speed up downward, so the net force is down, so row 3.
+Then: free-body diagrams while accelerating (F_T now shorter than F_g), F_T two ways (cart: F_T = m1 a; hanging mass: F_T = m2(g - a); same expression), F_T,pred with class masses, and the force-time sketch.
+No need to rerun: show the force graph from the same run (Question 9).
+-->
 
 ---
 
@@ -2354,6 +2422,12 @@ $F_T = m_2 g$ only while nothing accelerates. Once the hanging mass speeds up do
 </div>
 </div>
 
+
+<!--
+Teacher notes. Point at the step at the release: that is the instant a net force on the hanging mass appears. A small wobble after release is the string; read the flat part.
+Question 9b: the reading changes all at once, not gradually.
+-->
+
 ---
 
 # Third-law pairs, while accelerating
@@ -2371,6 +2445,14 @@ Are $F_T$ on the cart and $F_T$ on the hanging mass a third-law pair **with each
 A third-law pair is **one interaction**: A on B, and B on A.
 
 </div>
+
+
+<!--
+Teacher notes. Packet Question 8c-d. The table is the same as when the cart was held, and that is the point.
+No pair stopped being equal: the string pulls on the cart exactly as hard as the cart pulls on the string, accelerating or not. What changed is F_T compared with F_g, and those were never a pair.
+F_T on the cart and F_T on the hanging mass are not a pair: both are exerted by the string, on two different objects. They are equal only because the string is ideal (massless).
+Listen for "the tension dropped, so Newton's third law doesn't hold while it accelerates."
+-->
 
 ---
 
@@ -2406,6 +2488,11 @@ That is **Method 1: each object.**
 Same physics, two routes, one answer. If your two methods ever disagree, one of them has a mistake in it.
 
 </div>
+
+
+<!--
+Teacher notes. 1-2 min, the packet's "From the Demo to Two Methods" page. Have them put a finger on their own Question 4 and Question 8: they have already done both methods. This packet just names them and practices them.
+-->
 
 ---
 
@@ -2450,6 +2537,12 @@ Tied together by a string, two objects share **one** acceleration $a$.
 
 </div>
 
+
+<!--
+Teacher notes. About 3 min. The test for internal vs. external is who exerts the force. Ask: why does F_T never show up in a system equation? (The string pulls one object forward and the other back by the same amount.)
+Also set the ground rule from the packet: positive follows the string, so every object's acceleration is the same +a.
+-->
+
 ---
 
 <!-- _class: compact -->
@@ -2479,6 +2572,11 @@ The system is released from rest. **Find the acceleration and the tension in the
 **Positive follows the string:** right for the cart, **down** for the hanging mass. Then both speed up in their own $+$ direction with the same $a$.
 
 </div>
+
+
+<!--
+Teacher notes. Same apparatus as the demo, new numbers; it is Worked Example 1 in the packet. Before revealing anything, ask: will a be less than g, and will F_T be less than m2 g = 5.0 N? (Yes to both: that is what the demo just showed.)
+-->
 
 ---
 
@@ -2530,6 +2628,12 @@ $$F_T = (2.0\text{ kg})(2.0\text{ m/s}^2) = 4.0\text{ N}$$
 </div>
 </div>
 
+
+<!--
+Teacher notes. The common slip is the sign on the hanging mass: with + down, its weight is + and F_T is -. Walk the substitution one line at a time, with units on every number.
+a = 2.0 m/s^2, F_T = 4.0 N.
+-->
+
 ---
 
 <!-- _class: compact -->
@@ -2572,6 +2676,12 @@ $$F_T = (2.0\text{ kg})(2.0\text{ m/s}^2) = 4.0\text{ N}$$
 </div>
 </div>
 
+
+<!--
+Teacher notes. "Unbend the string" so the whole system lies on one line. F_N1 and F_g1 are across the motion and cancel; F_T is internal. Only F_g2 drives the system.
+Method 2 gets a in one line but cannot give F_T: for that you must go back to one object (the cart is simplest, since F_T is its only horizontal force).
+-->
+
 ---
 
 # Same answer, both ways
@@ -2604,6 +2714,12 @@ The hanging mass weighs $5.0\text{ N}$, but the string pulls up on it with only 
 </div>
 </div>
 
+
+<!--
+Teacher notes. Answer: the hanging mass speeds up as it falls, so the net force on it must point down. If the string pulled up with 5.0 N, the forces on it would balance and it would not accelerate. Tension equals m2 g only when nothing accelerates.
+Next: Your Turn 1 in the packet (Method 1, then check a with Method 2).
+-->
+
 ---
 
 # Back to the demo: prediction vs. measurement
@@ -2619,6 +2735,14 @@ The hanging mass weighs $5.0\text{ N}$, but the string pulls up on it with only 
 The model: an ideal string, an ideal pulley, and no friction.
 
 </div>
+
+
+<!--
+Teacher notes. Packet Questions 10-11, after Part A of the packet. A typical run lands a little below the prediction (row 3): something the model left out resists the motion, such as wheel or pulley friction.
+Question 11b: F_r = m2 g - (m1 + m2) a_meas.
+Question 11c: compare F_T,meas with m1 a_meas. If the sensor reads more, the gap is friction on the cart. If they agree, the loss is at the pulley.
+This leads straight into Part B, Add Friction.
+-->
 
 ---
 
