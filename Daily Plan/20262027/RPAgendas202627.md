@@ -19,6 +19,37 @@ math: mathjax
 
 ---
 
+# 2026.12.17 **AP Physics**
+
+##### **❓ of the 📅**: Would you rather ride a bike, ride a horse, or drive a car? 🚲
+
+<div class ='columns'>
+
+ <div>
+
+#### 📋 Agenda
+1. Ramps Review - What did we find in the Pivot
+2. PC - Concept Check Inclined Planes
+3. Incline Planes Practice Questions - Solve with partner on a whiteboard
+
+</div>
+
+<div>
+
+### 🎯 Goals
+
+🥅 _Model forces on objects on inclined planes_
+
+### 📆 Upcoming
+
+- PC Homework due tomorrow
+- Quiz - Monday
+
+</div>
+</div>
+
+---
+
 # 2026.12.15 **AP Physics**
 
 ##### **❓ of the 📅**: Would you rather be able to communicate with plants or rocks? 🪨

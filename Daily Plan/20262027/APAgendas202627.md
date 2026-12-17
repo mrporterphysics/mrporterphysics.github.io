@@ -18,6 +18,39 @@ math: mathjax
 <!--- class: christmas--->
 
 
+# 2026.12.17 **AP Physics**
+
+##### **❓ of the 📅**: Would you rather ride a bike, ride a horse, or drive a car? 🚲
+
+<div class ='columns'>
+
+ <div>
+
+#### 📋 Agenda
+1. [Inclined Plane Notes](/Presentations/Forces/talks/Dynamics2026.html#127)
+2. Inclined Ramps practice questions 
+	1. Workbook 2.H
+	2. Physics Classroom Concept Check (not graded)
+	3. Practice Questions - partnered on whiteboard
+
+</div>
+
+<div>
+
+### 🎯 Goals
+
+🥅 _Model forces on an incline_
+
+### 📆 Upcoming
+
+- PC Homework
+- Quiz Tuesday
+
+</div>
+</div>
+
+---
+
 # 2026.12.16 **AP Physics**
 
 ##### **❓ of the 📅**: If a tree falls in a forest and nobody hears it, does it make a sound? 🌲

@@ -14,6 +14,36 @@ math: mathjax
 
 ---
 
+# 2026.12.17 **Earth Science**
+
+##### **❓ of the 📅**: Would you rather ride a bike, ride a horse, or drive a car? 🚲
+
+<div class ='columns'>
+
+ <div>
+
+#### 📋 Agenda
+1. Finish Earth's History Practice
+2. [Coevolution Notes](/Presentations/ES%20Presentations/Unit%202/U2_Coevolution.html#3)
+3. Coevolution Card Sort
+
+</div>
+
+<div>
+
+### 🎯 Goals
+
+🥅 _Model earth's history_
+
+### 📆 Upcoming
+
+- 
+
+</div>
+</div>
+
+---
+
 # 2026.12.16 **Earth Science**
 
 ##### **❓ of the 📅**: If a tree falls in a forest and nobody hears it, does it make a sound? 🌲
