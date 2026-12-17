@@ -2170,6 +2170,235 @@ inclines · **friction at an angle**
 
 ---
 
+# **Half Atwood** Demo <!--fit-->
+
+---
+
+<!-- _class: compact -->
+
+# The Setup
+
+![center w:900](../figures/half-atwood-setup.svg)
+
+First we **measure $m_1$ and $m_2$**. Then one run measures *both* the acceleration and the tension.
+
+---
+
+# Before the release
+
+<div class="question">
+
+The cart is **held still**.
+
+1. Draw free-body diagrams of the **cart** and the **hanging mass**.
+2. Name the **third-law partner** of each tension force.
+3. What will the force sensor read?
+
+</div>
+
+---
+
+# Acceleration: what are the three possible outcomes?
+
+1) $a > g$ — the hanging mass falls *faster* than a dropped object
+2) $a = g$ — it falls *like* a dropped object
+3) $a < g$ — it falls *slower* than a dropped object
+
+---
+
+# What would each result tell us about the **string**?
+
+1. $a > g$
+2. $a = g$
+3. $a < g$
+
+<div class="small">
+
+Earth pulls the hanging mass down with $m_2 g$. Anything beyond that has to come from the string.
+
+</div>
+
+---
+
+# Make the prediction
+
+<div class="question">
+
+The cart has mass, and it speeds up. **What force makes it speed up?**
+
+So which row has to happen?
+
+</div>
+
+Then treat the cart and the hanging mass as **one system** and derive $a$.
+
+---
+
+<!-- _class: compact -->
+
+# What the Demo Showed: acceleration
+
+<div class='columns'>
+<div class='col'>
+
+## $a < g$: the string pulls
+
+One external pull, $m_2 g$, moves the **whole system**:
+
+$$m_2 g = (m_1 + m_2)\,a \quad\Rightarrow\quad a = \frac{m_2 g}{m_1 + m_2}$$
+
+<div class="key-idea">
+
+The fraction is always less than 1 when the cart has mass, so $a < g$, whatever the masses.
+
+</div>
+
+</div>
+<div class='col'>
+
+<svg viewBox="0 0 520 300" width="100%" style="max-height:400px" xmlns="http://www.w3.org/2000/svg" font-family="Inter, 'Helvetica Neue', Arial, sans-serif">
+  <g style="stroke:var(--f-norm, #66800B)" stroke-width="4"><line x1="130" y1="150" x2="130" y2="68"/></g>
+  <polygon points="130,56 122,72 138,72" style="fill:var(--f-norm, #66800B)"/>
+  <g style="stroke:var(--f-grav, #5E409D)" stroke-width="4"><line x1="130" y1="150" x2="130" y2="232"/><line x1="390" y1="150" x2="390" y2="232"/></g>
+  <polygon points="130,244 122,228 138,228" style="fill:var(--f-grav, #5E409D)"/>
+  <polygon points="390,244 382,228 398,228" style="fill:var(--f-grav, #5E409D)"/>
+  <g style="stroke:var(--f-tens, #205EA6)" stroke-width="4"><line x1="130" y1="150" x2="196" y2="150"/><line x1="390" y1="150" x2="390" y2="88"/></g>
+  <polygon points="208,150 192,142 192,158" style="fill:var(--f-tens, #205EA6)"/>
+  <polygon points="390,76 382,92 398,92" style="fill:var(--f-tens, #205EA6)"/>
+  <circle cx="130" cy="150" r="8" style="fill:var(--fg, #100F0F)"/>
+  <circle cx="390" cy="150" r="8" style="fill:var(--fg, #100F0F)"/>
+  <g font-size="22" font-style="italic">
+    <text x="144" y="80" style="fill:var(--f-norm, #66800B)">F<tspan font-size="15" dy="5">N</tspan></text>
+    <text x="144" y="236" style="fill:var(--f-grav, #5E409D)">F<tspan font-size="15" dy="5">g</tspan></text>
+    <text x="198" y="136" style="fill:var(--f-tens, #205EA6)">F<tspan font-size="15" dy="5">T</tspan></text>
+    <text x="404" y="98" style="fill:var(--f-tens, #205EA6)">F<tspan font-size="15" dy="5">T</tspan></text>
+    <text x="404" y="236" style="fill:var(--f-grav, #5E409D)">F<tspan font-size="15" dy="5">g</tspan></text>
+  </g>
+  <g font-size="19" font-weight="600" text-anchor="middle" style="fill:var(--muted, #6F6E69)">
+    <text x="130" y="288">cart</text>
+    <text x="390" y="288">hanging mass</text>
+  </g>
+</svg>
+
+</div>
+</div>
+
+---
+
+# Tension: what are the three possible outcomes?
+
+While the cart accelerates, the force sensor reads
+
+1) **more** than the held value — $F_T > m_2 g$
+2) the **same** as the held value — $F_T = m_2 g$
+3) **less** than the held value — $F_T < m_2 g$
+
+---
+
+# What would each result mean for the **hanging mass**?
+
+1. $F_T > m_2 g$
+2. $F_T = m_2 g$
+3. $F_T < m_2 g$
+
+<div class="small">
+
+Two forces act on it: $F_T$ up and $m_2 g$ down. Which way is the *net* force, and how would it move from rest?
+
+</div>
+
+---
+
+# You already have the evidence
+
+<div class="question">
+
+What did the hanging mass **do** when the cart was released?
+
+So which row has to happen?
+
+</div>
+
+Then find $F_T$ **two ways**: from the cart alone, and from the hanging mass alone.
+
+---
+
+<!-- _class: compact -->
+
+# What the Demo Showed: tension
+
+<div class='columns cols-1-2'>
+<div class='col'>
+
+## The tension **drops** at release
+
+$$F_T = m_1 a = \frac{m_1 m_2 g}{m_1 + m_2} < m_2 g$$
+
+<div class="key-idea">
+
+$F_T = m_2 g$ only while nothing accelerates. Once the hanging mass speeds up downward, the net force on it points **down**.
+
+</div>
+
+</div>
+<div class='col'>
+
+<svg viewBox="0 0 640 340" width="100%" style="max-height:420px" xmlns="http://www.w3.org/2000/svg" font-family="Inter, 'Helvetica Neue', Arial, sans-serif">
+  <g style="stroke:var(--fg, #100F0F)" stroke-width="2.5"><line x1="80" y1="290" x2="615" y2="290"/><line x1="80" y1="290" x2="80" y2="30"/></g>
+  <line x1="80" y1="90" x2="600" y2="90" style="stroke:var(--muted, #6F6E69)" stroke-width="1.5" stroke-dasharray="6 6"/>
+  <line x1="260" y1="40" x2="260" y2="290" style="stroke:var(--muted, #6F6E69)" stroke-width="1.5" stroke-dasharray="6 6"/>
+  <polyline points="82,90 260,90 264,160 580,160" fill="none" style="stroke:var(--f-tens, #205EA6)" stroke-width="5"/>
+  <g style="stroke:var(--f-net, #A02F6F)" stroke-width="3"><line x1="470" y1="96" x2="470" y2="154"/><line x1="460" y1="96" x2="480" y2="96"/><line x1="460" y1="154" x2="480" y2="154"/></g>
+  <text x="488" y="122" font-size="18" style="fill:var(--f-net, #A02F6F)">net force on</text>
+  <text x="488" y="144" font-size="18" style="fill:var(--f-net, #A02F6F)">hanging mass</text>
+  <text x="70" y="96" text-anchor="end" font-size="20" font-style="italic" style="fill:var(--fg, #100F0F)">m<tspan font-size="14" dy="5">2</tspan><tspan dy="-5">g</tspan></text>
+  <text x="70" y="296" text-anchor="end" font-size="18" style="fill:var(--fg, #100F0F)">0</text>
+  <text x="170" y="78" text-anchor="middle" font-size="18" font-weight="600" style="fill:var(--f-tens, #205EA6)">held</text>
+  <text x="400" y="190" text-anchor="middle" font-size="18" font-weight="600" style="fill:var(--f-tens, #205EA6)">accelerating</text>
+  <text x="260" y="32" text-anchor="middle" font-size="17" style="fill:var(--muted, #6F6E69)">release</text>
+  <text x="345" y="322" text-anchor="middle" font-size="18" style="fill:var(--muted, #6F6E69)">time</text>
+  <text x="30" y="160" text-anchor="middle" font-size="18" transform="rotate(-90 30 160)" style="fill:var(--muted, #6F6E69)">force sensor reading</text>
+</svg>
+
+</div>
+</div>
+
+---
+
+# Third-law pairs, while accelerating
+
+<div class="question">
+
+The tension **dropped**. Did either third-law pair stop being equal?
+
+Are $F_T$ on the cart and $F_T$ on the hanging mass a third-law pair **with each other**?
+
+</div>
+
+<div class="small">
+
+A third-law pair is **one interaction**: A on B, and B on A.
+
+</div>
+
+---
+
+# Prediction vs. measurement
+
+## What would each result tell us about the **model**?
+
+1. $a_{\text{meas}} > a_{\text{pred}}$
+2. $a_{\text{meas}} \approx a_{\text{pred}}$
+3. $a_{\text{meas}} < a_{\text{pred}}$
+
+<div class="small">
+
+The model: an ideal string, an ideal pulley, and no friction.
+
+</div>
+
+---
+
 <!-- _class: compact -->
 
 ### Accelerating Systems
