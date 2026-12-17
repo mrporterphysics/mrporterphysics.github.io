@@ -2374,7 +2374,239 @@ A third-law pair is **one interaction**: A on B, and B on A.
 
 ---
 
-# Prediction vs. measurement
+# From the demo to **two methods**
+
+<div class='columns'>
+<div class='col'>
+
+<div class="steps">
+
+**Question 4** — you drew one boundary around the cart *and* the hanging mass, and used only the forces from outside it.
+
+That is **Method 2: the system.**
+
+</div>
+
+</div>
+<div class='col'>
+
+<div class="steps">
+
+**Question 8** — you wrote Newton's second law for each object on its own, and the two agreed.
+
+That is **Method 1: each object.**
+
+</div>
+
+</div>
+</div>
+
+<div class="key-idea">
+
+Same physics, two routes, one answer. If your two methods ever disagree, one of them has a mistake in it.
+
+</div>
+
+---
+
+<!-- _class: compact -->
+
+# Two ways in
+
+Tied together by a string, two objects share **one** acceleration $a$.
+
+<div class='columns'>
+<div class='col'>
+
+<div class="steps">
+
+**Method 1 — each object**, then substitute
+
+1. A free-body diagram for **each** object
+2. $\Sigma F = ma$ for each, along its motion
+3. Solve one for $F_T$ and **substitute** it into the other
+
+</div>
+
+</div>
+<div class='col'>
+
+<div class="steps">
+
+**Method 2 — the system**, then one object
+
+1. One boundary around **both** objects
+2. $\Sigma F_{\text{ext}} = m_{\text{sys}}\,a$, **external** forces only
+3. For $F_T$, go back to **one** object
+
+</div>
+
+</div>
+</div>
+
+<div class="key-idea">
+
+**Internal or external?** Ask who exerts it. The string is inside the system: it pulls one object forward and the other back with the same $F_T$, so $F_T$ never appears in a system equation.
+
+</div>
+
+---
+
+<!-- _class: compact -->
+
+# Worked Example 1: the demo, with numbers
+
+<div class='columns cols-2-1'>
+<div class='col'>
+
+![w:620](../figures/half-atwood-setup.svg)
+
+</div>
+<div class='col'>
+
+$m_1 = 2.0\text{ kg}$ (cart)
+$m_2 = 0.50\text{ kg}$ (hanging)
+frictionless table
+$g = 10\text{ N/kg}$
+
+</div>
+</div>
+
+The system is released from rest. **Find the acceleration and the tension in the string.**
+
+<div class="small">
+
+**Positive follows the string:** right for the cart, **down** for the hanging mass. Then both speed up in their own $+$ direction with the same $a$.
+
+</div>
+
+---
+
+<!-- _class: compact -->
+
+# Method 1: each object, then substitute
+
+<div class='columns cols-1-2'>
+<div class='col'>
+
+<svg viewBox="0 0 440 300" width="100%" style="max-height:380px" xmlns="http://www.w3.org/2000/svg" font-family="Inter, 'Helvetica Neue', Arial, sans-serif">
+  <g style="stroke:var(--f-norm, #66800B)" stroke-width="4"><line x1="110" y1="150" x2="110" y2="62"/></g>
+  <polygon points="110,50 102,66 118,66" style="fill:var(--f-norm, #66800B)"/>
+  <g style="stroke:var(--f-grav, #5E409D)" stroke-width="4"><line x1="110" y1="150" x2="110" y2="238"/><line x1="330" y1="150" x2="330" y2="238"/></g>
+  <polygon points="110,250 102,234 118,234" style="fill:var(--f-grav, #5E409D)"/>
+  <polygon points="330,250 322,234 338,234" style="fill:var(--f-grav, #5E409D)"/>
+  <g style="stroke:var(--f-tens, #205EA6)" stroke-width="4"><line x1="110" y1="150" x2="180" y2="150"/><line x1="330" y1="150" x2="330" y2="80"/></g>
+  <polygon points="192,150 176,142 176,158" style="fill:var(--f-tens, #205EA6)"/>
+  <polygon points="330,68 322,84 338,84" style="fill:var(--f-tens, #205EA6)"/>
+  <circle cx="110" cy="150" r="8" style="fill:var(--fg, #100F0F)"/>
+  <circle cx="330" cy="150" r="8" style="fill:var(--fg, #100F0F)"/>
+  <g font-size="22" font-style="italic">
+    <text x="124" y="72" style="fill:var(--f-norm, #66800B)">F<tspan font-size="15" dy="5">N1</tspan></text>
+    <text x="124" y="242" style="fill:var(--f-grav, #5E409D)">F<tspan font-size="15" dy="5">g1</tspan></text>
+    <text x="180" y="136" style="fill:var(--f-tens, #205EA6)">F<tspan font-size="15" dy="5">T</tspan></text>
+    <text x="344" y="92" style="fill:var(--f-tens, #205EA6)">F<tspan font-size="15" dy="5">T</tspan></text>
+    <text x="344" y="242" style="fill:var(--f-grav, #5E409D)">F<tspan font-size="15" dy="5">g2</tspan></text>
+  </g>
+  <g font-size="19" font-weight="600" text-anchor="middle" style="fill:var(--muted, #6F6E69)">
+    <text x="110" y="290">cart, + right</text>
+    <text x="330" y="290">hanging, + down</text>
+  </g>
+</svg>
+
+</div>
+<div class='col'>
+
+**Cart:** $F_{N1}$ and $F_{g1}$ cancel; only $F_T$ is left.
+$$F_T = m_1 a = (2.0\text{ kg})\,a$$
+
+**Hanging mass:** weight is $+$, tension is $-$.
+$$(0.50\text{ kg})(10\text{ N/kg}) - F_T = (0.50\text{ kg})\,a$$
+
+**Substitute** the cart's $F_T$:
+$$5.0\text{ N} - (2.0\text{ kg})\,a = (0.50\text{ kg})\,a \;\Rightarrow\; a = \frac{5.0\text{ N}}{2.5\text{ kg}} = 2.0\text{ m/s}^2$$
+
+$$F_T = (2.0\text{ kg})(2.0\text{ m/s}^2) = 4.0\text{ N}$$
+
+</div>
+</div>
+
+---
+
+<!-- _class: compact -->
+
+# Method 2: the system, then one object
+
+<div class='columns cols-1-2'>
+<div class='col'>
+
+<svg viewBox="0 0 440 260" width="100%" style="max-height:340px" xmlns="http://www.w3.org/2000/svg" font-family="Inter, 'Helvetica Neue', Arial, sans-serif">
+  <rect x="30" y="70" width="330" height="110" rx="10" fill="none" style="stroke:var(--muted, #6F6E69)" stroke-width="2.5" stroke-dasharray="8 6"/>
+  <text x="195" y="60" text-anchor="middle" font-size="18" font-weight="600" style="fill:var(--muted, #6F6E69)">system</text>
+  <rect x="55" y="100" width="110" height="52" rx="6" style="fill:var(--paper-2, #F2F0E5);stroke:var(--fg, #100F0F)" stroke-width="3"/>
+  <rect x="250" y="104" width="62" height="44" style="fill:var(--paper-2, #F2F0E5);stroke:var(--fg, #100F0F)" stroke-width="3"/>
+  <line x1="165" y1="126" x2="250" y2="126" style="stroke:var(--f-tens, #205EA6)" stroke-width="3"/>
+  <text x="110" y="134" text-anchor="middle" font-size="22" font-style="italic" style="fill:var(--fg, #100F0F)">m<tspan font-size="15" dy="5">1</tspan></text>
+  <text x="281" y="134" text-anchor="middle" font-size="22" font-style="italic" style="fill:var(--fg, #100F0F)">m<tspan font-size="15" dy="5">2</tspan></text>
+  <g style="stroke:var(--f-grav, #5E409D)" stroke-width="4"><line x1="312" y1="126" x2="400" y2="126"/></g>
+  <polygon points="412,126 396,118 396,134" style="fill:var(--f-grav, #5E409D)"/>
+  <text x="372" y="110" font-size="22" font-style="italic" style="fill:var(--f-grav, #5E409D)">F<tspan font-size="15" dy="5">g2</tspan></text>
+  <text x="30" y="232" font-size="19" style="fill:var(--fg, #100F0F)">+ along the string</text>
+  <g style="stroke:var(--fg, #100F0F)" stroke-width="2"><line x1="200" y1="225" x2="290" y2="225"/></g>
+  <polygon points="302,225 288,218 288,232" style="fill:var(--fg, #100F0F)"/>
+</svg>
+
+</div>
+<div class='col'>
+
+**Unbend the string.** Which *external* forces act along it?
+- $F_{g2}$ pulls the system forward
+- $F_{N1}$, $F_{g1}$: across the motion, and they cancel
+- $F_T$: internal, not in the equation
+
+$$(0.50\text{ kg})(10\text{ N/kg}) = (2.0\text{ kg} + 0.50\text{ kg})\,a$$
+$$a = \frac{5.0\text{ N}}{2.5\text{ kg}} = 2.0\text{ m/s}^2$$
+
+**Now one object**, the cart, which has only $F_T$:
+$$F_T = (2.0\text{ kg})(2.0\text{ m/s}^2) = 4.0\text{ N}$$
+
+</div>
+</div>
+
+---
+
+# Same answer, both ways
+
+<div class='columns'>
+<div class='col'>
+
+| | Method 1 | Method 2 |
+|---|:---:|:---:|
+| $a$ | $2.0\text{ m/s}^2$ | $2.0\text{ m/s}^2$ |
+| $F_T$ | $4.0\text{ N}$ | $4.0\text{ N}$ |
+
+<div class="small">
+
+$g = 9.8$: $a = 1.96\text{ m/s}^2$, $F_T = 3.92\text{ N}$
+
+</div>
+
+</div>
+<div class='col'>
+
+<div class="question">
+
+The hanging mass weighs $5.0\text{ N}$, but the string pulls up on it with only $4.0\text{ N}$.
+
+**Why can't the tension be $5.0\text{ N}$?**
+
+</div>
+
+</div>
+</div>
+
+---
+
+# Back to the demo: prediction vs. measurement
 
 ## What would each result tell us about the **model**?
 
