@@ -2158,15 +2158,6 @@ inclines · **friction at an angle**
 
 ## Everything past this point is taught after winter recess
 
----
-
-<div class="warning">
-
-**Do not teach these in December.** Multi-body systems moved to January (decided 2026-11-15) and they run immediately before the Find the Force stations practical. The Unit 2 test carries no multi-body item.
-
-</div>
-
-### See also the dedicated [Accelerating Systems](AcceleratingSystems.html) deck, which works the modified Atwood machine in full — individual objects, system thinking, and with friction.
 
 ---
 
