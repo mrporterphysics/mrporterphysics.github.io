@@ -14,6 +14,35 @@ math: mathjax
 
 ---
 
+# 2026.12.18 **Earth Science**
+
+##### **❓ of the 📅**: Is it more important to explore the depths of the ocean or the depths of space? 🌊
+
+<div class ='columns'>
+
+ <div>
+
+#### 📋 Agenda
+1. [Coevolution Notes](/Presentations/ES%20Presentations/Unit%202/U2_Coevolution.html#3)
+2. Card Sort
+
+</div>
+
+<div>
+
+### 🎯 Goals
+
+🥅 _Model Earth's changes in its different spheres_
+
+### 📆 Upcoming
+
+- 
+
+</div>
+</div>
+
+---
+
 # 2026.12.17 **Earth Science**
 
 ##### **❓ of the 📅**: Would you rather ride a bike, ride a horse, or drive a car? 🚲

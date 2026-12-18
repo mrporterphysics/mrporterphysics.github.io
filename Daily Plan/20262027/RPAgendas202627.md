@@ -19,6 +19,35 @@ math: mathjax
 
 ---
 
+# 2026.12.18 **AP Physics**
+
+##### **❓ of the 📅**: Is it more important to explore the depths of the ocean or the depths of space? 🌊
+
+<div class ='columns'>
+
+ <div>
+
+#### 📋 Agenda
+1. [Accelerating Systems - Demo & Predictions](/Presentations/Forces/talks/Dynamics2026.html#139)
+2. [Solving Accelerating Systems](/Presentations/Forces/talks/Dynamics2026.html#152)
+
+</div>
+
+<div>
+
+### 🎯 Goals
+
+🥅 _Model accelerating systems_
+
+### 📆 Upcoming
+
+- Quiz Monday
+
+</div>
+</div>
+
+---
+
 # 2026.12.17 **AP Physics**
 
 ##### **❓ of the 📅**: Would you rather ride a bike, ride a horse, or drive a car? 🚲
