@@ -14,6 +14,37 @@ math: mathjax
 
 ---
 
+# 2026.12.21 **Earth Science**
+
+##### **❓ of the 📅**: If you could experience life as any non-human organism for a day, what would you choose? 🦖
+
+<div class ='columns'>
+
+ <div>
+
+#### 📋 Agenda
+1. Finish Coevolution Card Sort
+2. Find the Five Mass Extinctions (Practice Packet, Set 6)
+3. [Mass Extinctions Notes](/Presentations/ES%20Presentations/Unit%202/U2_Coevolution.html#17)
+4. Practice Cluster: The Late Devonian
+
+</div>
+
+<div>
+
+### 🎯 Goals
+
+🥅 _Use the reference tables to explain mass extinctions and what came after them_
+
+### 📆 Upcoming
+
+- Practice clusters Tuesday & Wednesday
+
+</div>
+</div>
+
+---
+
 # 2026.12.18 **Earth Science**
 
 ##### **❓ of the 📅**: Is it more important to explore the depths of the ocean or the depths of space? 🌊

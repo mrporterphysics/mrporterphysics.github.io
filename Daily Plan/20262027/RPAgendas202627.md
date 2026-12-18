@@ -19,6 +19,36 @@ math: mathjax
 
 ---
 
+# 2026.12.21 **AP Physics**
+
+##### **❓ of the 📅**: If you could experience life as any non-human organism for a day, what would you choose? 🦖
+
+<div class ='columns'>
+
+ <div>
+
+#### 📋 Agenda
+1. Quiz
+2. Continue with accelerating systems (AP Workbook 2.J & 2.K)
+
+</div>
+
+<div>
+
+### 🎯 Goals
+
+🥅 _Show mastery of N2L_
+🥅 _Model accelerating systems_
+
+### 📆 Upcoming
+
+- 
+
+</div>
+</div>
+
+---
+
 # 2026.12.18 **AP Physics**
 
 ##### **❓ of the 📅**: Is it more important to explore the depths of the ocean or the depths of space? 🌊

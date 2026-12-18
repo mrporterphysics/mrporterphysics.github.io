@@ -18,6 +18,35 @@ math: mathjax
 <!--- class: christmas--->
 
 
+# 2026.12.21 **AP Physics**
+
+##### **❓ of the 📅**: If you could experience life as any non-human organism for a day, what would you choose? 🦖
+
+<div class ='columns'>
+
+ <div>
+
+#### 📋 Agenda
+1. [Accelerating Systems - Demo & Predictions](/Presentations/Forces/talks/Dynamics2026.html#139)
+2. [Solving Accelerating Systems](/Presentations/Forces/talks/Dynamics2026.html#152)
+
+</div>
+
+<div>
+
+### 🎯 Goals
+
+🥅 _Model accelerating systems_
+
+### 📆 Upcoming
+
+- Quiz Tuesday
+
+</div>
+</div>
+
+---
+
 # 2026.12.17 **AP Physics**
 
 ##### **❓ of the 📅**: Would you rather ride a bike, ride a horse, or drive a car? 🚲
