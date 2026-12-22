@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="500" height="500">
+  <title>Two ladybugs on a record</title>
+  <desc>A record turns with one ladybug near the middle and one near the edge, twice as far out. Animated.</desc>
+  <style>
+    svg{--fg:#F2F0E5;--muted:#B7B5AC;--line:#878580;--edge:#575653;--fill:#1C1B1A;--fill2:#343331;
+        --f-grav:#A699D0;--f-norm:#A0AF54;--f-tens:#66A0C8;--f-fric:#E8705F;--f-net:#E47DA8;
+        --k-vel:#5ABDAC;--k-acc:#DFB431;--orange:#EC8B49}
+    text{font-family:Inter,'Helvetica Neue',Helvetica,Arial,sans-serif;fill:var(--fg)}
+    .v{font-style:italic;font-weight:700} .m{fill:var(--muted)}
+  </style>
+  <g><animateTransform attributeName="transform" type="rotate" from="0 250 250" to="360 250 250" dur="6s" repeatCount="indefinite"/>
+    <circle cx="250" cy="250" r="225" fill="#1C1B1A" stroke="var(--line)" stroke-width="4"/>
+    <circle cx="250" cy="250" r="205" fill="none" stroke="var(--edge)" stroke-width="1.6"/>
+    <circle cx="250" cy="250" r="188" fill="none" stroke="var(--edge)" stroke-width="1.6"/>
+    <circle cx="250" cy="250" r="171" fill="none" stroke="var(--edge)" stroke-width="1.6"/>
+    <circle cx="250" cy="250" r="154" fill="none" stroke="var(--edge)" stroke-width="1.6"/>
+    <circle cx="250" cy="250" r="137" fill="none" stroke="var(--edge)" stroke-width="1.6"/>
+    <circle cx="250" cy="250" r="120" fill="none" stroke="var(--edge)" stroke-width="1.6"/>
+    <circle cx="250" cy="250" r="103" fill="none" stroke="var(--edge)" stroke-width="1.6"/>
+    <circle cx="250" cy="250" r="58" fill="var(--orange)"/><path d="M250 192 A58 58 0 0 1 308 250 H250 Z" fill="#BC5215"/><circle cx="250" cy="250" r="7" fill="#100F0F"/>
+    <g transform="rotate(-35 250 250)"><g transform="translate(340 250) rotate(90)"><ellipse cx="0" cy="0" rx="21" ry="17" fill="var(--f-fric)" stroke="#100F0F" stroke-width="2.5"/><path d="M-21 0 H21" stroke="#100F0F" stroke-width="2.5"/><path d="M14 -13 A17 17 0 0 1 14 13 Q24 9 25 0 Q24 -9 14 -13 Z" fill="#100F0F" stroke="var(--muted)" stroke-width="1.5"/><circle cx="-8" cy="-8" r="3.6" fill="#100F0F"/><circle cx="4" cy="-8" r="3.6" fill="#100F0F"/><circle cx="-8" cy="8" r="3.6" fill="#100F0F"/><circle cx="4" cy="8" r="3.6" fill="#100F0F"/></g><g transform="translate(430 250) rotate(90)"><ellipse cx="0" cy="0" rx="21" ry="17" fill="var(--f-fric)" stroke="#100F0F" stroke-width="2.5"/><path d="M-21 0 H21" stroke="#100F0F" stroke-width="2.5"/><path d="M14 -13 A17 17 0 0 1 14 13 Q24 9 25 0 Q24 -9 14 -13 Z" fill="#100F0F" stroke="var(--muted)" stroke-width="1.5"/><circle cx="-8" cy="-8" r="3.6" fill="#100F0F"/><circle cx="4" cy="-8" r="3.6" fill="#100F0F"/><circle cx="-8" cy="8" r="3.6" fill="#100F0F"/><circle cx="4" cy="8" r="3.6" fill="#100F0F"/></g></g>
+  </g>
+</svg>

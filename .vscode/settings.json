@@ -45,7 +45,8 @@
       "./PorterThemes/Schodack/cosmos.css",
       "./PorterThemes/Schodack/strata.css",
       "./PorterThemes/Schodack/trajectory.css",
-      "./PorterThemes/Schodack/forces.css"
+      "./PorterThemes/Schodack/forces.css",
+      "./PorterThemes/Schodack/circular.css"
    ],
    "markdown.editor.filePaste.copyIntoWorkspace": "mediaFiles",
    "markdown.copyFiles.destination": {

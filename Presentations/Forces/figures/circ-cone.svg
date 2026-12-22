@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 440" width="620" height="440">
+  <title>A block circling inside a cone</title>
+  <desc>A small block at point P slides in a horizontal circle around the inside of a frictionless cone. The wall of the cone makes angle theta with the horizontal.</desc>
+  <style>
+    svg{--fg:#F2F0E5;--muted:#B7B5AC;--line:#878580;--edge:#575653;--fill:#1C1B1A;--fill2:#343331;
+        --f-grav:#A699D0;--f-norm:#A0AF54;--f-tens:#66A0C8;--f-fric:#E8705F;--f-net:#E47DA8;
+        --k-vel:#5ABDAC;--k-acc:#DFB431;--orange:#EC8B49}
+    text{font-family:Inter,'Helvetica Neue',Helvetica,Arial,sans-serif;fill:var(--fg)}
+    .v{font-style:italic;font-weight:700} .m{fill:var(--muted)}
+  </style>
+  <path d="M45 155 L310 410 L575 155" fill="var(--fill)" stroke="var(--fg)" stroke-width="5" stroke-linejoin="round"/>
+  <ellipse cx="310" cy="155" rx="265" ry="46" fill="var(--paper,#100F0F)" stroke="var(--fg)" stroke-width="5"/>
+  <ellipse cx="310" cy="237.9" rx="150.3" ry="26" fill="none" stroke="var(--k-vel)" stroke-width="4" stroke-dasharray="4 11" stroke-linecap="round"/>
+  <g transform="translate(145.7 251.9) rotate(43.9)"><rect x="-22" y="-36" width="44" height="34" rx="5" fill="var(--orange)"/></g>
+  <text x="111.7" y="271.9" font-size="30" text-anchor="middle" style="fill:var(--fg)" class="v">P</text>
+  <line x1="310" y1="410" x2="120" y2="410" stroke="var(--line)" stroke-width="3" stroke-linecap="round" stroke-dasharray="4 10"/>
+  <path d="M232 410 A78 78 0 0 1 253.8 355.9" fill="none" stroke="var(--muted)" stroke-width="3.5"/>
+  <text x="202" y="382" font-size="32" text-anchor="middle" style="fill:var(--muted)" class="v">θ</text>
+  <text x="310" y="245.9" font-size="21" text-anchor="middle" style="fill:var(--k-vel)">constant speed</text>
+
+</svg>

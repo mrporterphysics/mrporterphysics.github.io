@@ -1,0 +1,678 @@
+/*
+@theme circular
+*/
+
+/*
+  CIRCULAR — polar graph paper + vector ink, on Flexoki Dark
+
+  Built for the AP Unit 2b circular motion deck. Dark sibling of `forces`:
+  same type, same class vocabulary, same callouts, same color for every
+  force, so a slide pasted from the dynamics deck works here unchanged.
+  What changes is the furniture:
+
+    forces                       circular
+    -------------------------    ------------------------------------
+    dot pad                      dot pad + polar rings
+    straight arrow under h1      arrow that runs a loop-the-loop
+    free-body diagram on title   ball on a string, going around
+    page number                  page number with a satellite; one
+                                 full orbit = the whole deck
+
+  The palette is Flexoki (Steph Ango) in its DARK mode.
+
+  USAGE
+  -----
+  ---
+  marp: true
+  theme: circular
+  paginate: true
+  math: mathjax
+  ---
+
+  Enable HTML so the callouts/columns work:
+    VS Code  -> "markdown.marp.html": "all"
+    Marp CLI -> marp --html --theme-set PorterThemes/Schodack deck.md
+
+  SLIDE CLASSES          <!-- _class: title-slide -->
+    title-slide          wordmark inside an orbit
+    phase-title          full-bleed section divider, orbit motif
+    compact              26px -> 22px body
+    tiny                 26px -> 19px body (very dense slides)
+    plain                hides the pad (for full-bleed images/iframes)
+    pad-off              same as plain, kept for readability in source
+    lefttable            left-align every table column
+    lt1 lt2 lt3 lt4      left-align only that column (combinable: "lt2 lt3")
+
+  BLOCK CLASSES          <div class="key-idea"> ... </div>
+    key-idea   green     the takeaway
+    warning    red       misconception / caution
+    vocab      purple    term + definition
+    steps      blue      procedure
+    question   yellow    discussion prompt
+    panel      neutral   plain bordered box
+    law        orange    a law or model, stated large
+    protocol   blue      the four-line derivation recipe
+    fbd        neutral   frame for a free-body diagram figure + its caption
+    small                0.7em muted text
+    marker               display type, for callout labels
+
+  PRACTICE HEAT          <span class="mild">Mild</span>
+    mild / medium / spicy    the differentiated-practice chips
+
+  FORCE INK              <span class="f-grav">F_g</span>
+    f-grav f-norm f-tens f-fric f-app f-spring f-net
+    Same hue per force as the forces theme, lifted for a dark slide.
+
+  MOTION INK             <span class="k-vel">velocity</span>
+    k-vel      cyan      velocity, always tangent
+    k-acc      yellow    acceleration, always toward the center
+
+  LAYOUT
+    .columns + .col                equal columns
+    .columns.cols-2-1 / .cols-1-2  lopsided columns
+    .cards + .card                 auto-fitting card grid
+    .center                        center a block's text
+
+  FIGURES
+    The deck's SVG files carry these same colors in a small <style> block
+    of their own, because a linked .svg cannot read the slide's variables.
+    If you retune a --f-* or --k-* color here, change it there too.
+*/
+
+@import 'default';
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;600&display=swap');
+
+/* ============================================================
+   PALETTE — Flexoki Dark
+   Retune the whole deck by overriding these in a deck's
+   `style:` block -- everything else follows.
+   ============================================================ */
+:root {
+  /* paper + ink */
+  --paper:    #100F0F;   /* slide background        */
+  --paper-2:  #1C1B1A;   /* raised surfaces         */
+  --dot:      #2B2A28;   /* 24px dot pad            */
+  --edge:     #403E3C;   /* box frames              */
+  --ink:      #F2F0E5;   /* body text               */
+  --ink-2:    #B7B5AC;   /* captions, footers       */
+  --ink-3:    #6F6E69;   /* hairlines, disabled     */
+
+  /* Flexoki accents, 300 series — legible as text on black */
+  --red:     #E8705F;
+  --orange:  #EC8B49;
+  --yellow:  #DFB431;
+  --green:   #A0AF54;
+  --cyan:    #5ABDAC;
+  --blue:    #66A0C8;
+  --purple:  #A699D0;
+  --magenta: #E47DA8;
+
+  /* Flexoki accents, 400 series — fills, strokes, highlights */
+  --red-l:     #D14D41;
+  --orange-l:  #DA702C;
+  --yellow-l:  #D0A215;
+  --green-l:   #879A39;
+  --cyan-l:    #3AA99F;
+  --blue-l:    #4385BE;
+  --purple-l:  #8B7EC8;
+  --magenta-l: #CE5D97;
+
+  /* semantic aliases — shared with forces, trajectory and cosmos so
+     inline SVG figures and callouts port between them without edits */
+  --fg:     var(--ink);
+  --muted:  var(--ink-2);
+  --star:   var(--blue);     /* links, steps          */
+  --nebula: var(--purple);   /* h3, vocab             */
+  --solar:  var(--yellow);   /* question, highlights  */
+  --plasma: var(--orange);   /* h1, h2, blockquote    */
+  --coral:  var(--red);      /* warning               */
+  --aurora: var(--green);    /* key idea              */
+  --hl:     var(--yellow-l); /* highlighter ink       */
+
+  /* FORCE INK — one color per force type, same hue as the forces theme */
+  --f-grav:   #A699D0;   /* purple  — gravitational, F_g      */
+  --f-norm:   #A0AF54;   /* green   — normal, F_N             */
+  --f-tens:   #66A0C8;   /* blue    — tension, F_T            */
+  --f-fric:   #E8705F;   /* red     — friction, F_f           */
+  --f-app:    #EC8B49;   /* orange  — applied / thrust, F_A   */
+  --f-spring: #5ABDAC;   /* cyan    — spring, F_s             */
+  --f-net:    #E47DA8;   /* magenta — the resultant, ΣF       */
+
+  /* MOTION INK — the two arrows this unit keeps apart */
+  --k-vel:    #5ABDAC;   /* cyan    — velocity, tangent       */
+  --k-acc:    #DFB431;   /* yellow  — acceleration, inward    */
+
+  --panel:   rgba(255,252,240,0.035);
+  --panel-2: rgba(255,252,240,0.07);
+  --row-odd:  #161514;
+  --row-even: #201F1D;
+  --th-bg:    #343331;
+
+  /* box corner — rounder than forces' drafted square */
+  --frame: 14px;
+}
+
+/* ============================================================
+   SLIDE SURFACE
+   The forces dot pad after dark, with polar graph paper laid over
+   it: rings every 120px, centered on the page number.
+   ============================================================ */
+section {
+  background-color: var(--paper);
+  background-image:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'><g fill='none' stroke='%236F6E69' transform='translate(1234 674)'><g stroke-width='1.6'><circle r='120' opacity='0.62'/><circle r='240' opacity='0.50'/><circle r='360' opacity='0.40'/><circle r='480' opacity='0.32'/><circle r='600' opacity='0.25'/><circle r='720' opacity='0.19'/><circle r='840' opacity='0.14'/><circle r='960' opacity='0.10'/><circle r='1080' opacity='0.07'/></g><g stroke-width='1.2' opacity='0.24' stroke-dasharray='2 9'><path d='M-60 0H-1240M-58 -15.5L-1198 -321M-52 -30L-1075 -620M-42.4 -42.4L-880 -880M-30 -52L-620 -1075M-15.5 -58L-321 -1198M0 -60V-760'/></g></g></svg>"),
+    radial-gradient(circle, var(--dot) 1.3px, transparent 1.3px);
+  background-size: 100% 100%, 24px 24px;
+  background-position: 0 0, 0 0;
+  background-repeat: no-repeat, repeat;
+  color: var(--fg);
+  /* flips the default theme's light-dark() variables to their dark set */
+  color-scheme: dark;
+  font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+  font-size: 26px;
+  padding: 44px 62px;
+}
+
+/* full-bleed slides (iframes, edge-to-edge images) want a clean sheet */
+section.plain,
+section.pad-off {
+  background-image: none;
+  background-color: var(--paper);
+}
+
+section.compact { font-size: 22px; }
+section.tiny    { font-size: 19px; }
+
+/* page number: the hub the rings are drawn around */
+section::after {
+  align-items: center;
+  background: var(--paper);
+  border: 2px solid var(--edge);
+  border-radius: 50%;
+  box-sizing: border-box;
+  color: var(--ink-2);
+  display: flex;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 15px;
+  font-weight: 600;
+  height: 48px;
+  justify-content: center;
+  line-height: 1;
+  bottom: 22px;
+  right: 22px;
+  padding: 0;
+  width: 48px;
+}
+
+/* ...and its satellite. One trip around the hub is the whole deck, so
+   its angle says how far through you are. A browser without typed
+   attr() just leaves it at the top. */
+section[data-marpit-pagination]::before {
+  background: radial-gradient(circle at 50% 5px, var(--k-vel) 4.6px, transparent 5.2px);
+  bottom: 14px;
+  content: '';
+  height: 64px;
+  position: absolute;
+  right: 14px;
+  transform: rotate(calc(360deg * attr(data-marpit-pagination type(<number>), 0) / attr(data-marpit-pagination-total type(<number>), 1)));
+  width: 64px;
+  z-index: 1;
+}
+
+header, footer {
+  color: var(--ink-2);
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.55em;
+  letter-spacing: 0.02em;
+}
+footer { right: 110px; }
+
+/* over a full-bleed picture a credit needs its own ground to stand on */
+section.plain footer {
+  background: rgba(16,15,15,0.86);
+  border-radius: 999px;
+  padding: 5px 14px;
+  right: auto;
+}
+
+/* ============================================================
+   TYPE
+   Space Grotesk for the display line — geometric, mechanical.
+   Inter for everything you read.
+   ============================================================ */
+h1 {
+  color: var(--orange);
+  font-family: 'Space Grotesk', 'Inter', sans-serif;
+  font-weight: 700;
+  font-size: 1.72em;
+  letter-spacing: -0.015em;
+  line-height: 1.12;
+  border-bottom: none;
+  margin: 0 0 16px;
+  padding-bottom: 35px;
+  position: relative;
+}
+
+/* the signature: forces underlines every h1 with a vector. Here the
+   vector does a loop-the-loop on its way out. */
+h1::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: min(100%, 470px);
+  height: 36px;
+  background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 470 36'><path d='M2 30.5 H338 C351 30.5 358.5 24 358.5 16.2 A14 14 0 1 0 330.5 16.2 C330.5 24 338 30.5 351 30.5 H448' fill='none' stroke='%23DA702C' stroke-width='4.4' stroke-linecap='round'/><path d='M445 25 L464 30.5 L445 36 Z' fill='%23DA702C'/></svg>") no-repeat left bottom;
+  background-size: contain;
+}
+
+h2 {
+  color: var(--plasma);
+  font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+  font-weight: 600;
+  font-size: 1.22em;
+  line-height: 1.3;
+  border-bottom: none;
+  margin: 0.3em 0 0.45em;
+}
+
+h3 {
+  color: var(--purple);
+  font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+  font-weight: 600;
+  font-size: 1.04em;
+  line-height: 1.35;
+  margin: 0.3em 0 0.4em;
+}
+
+h4, h5, h6 {
+  color: var(--ink-2);
+  font-family: 'Space Grotesk', 'Inter', sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  margin: 0.3em 0 0.3em;
+}
+
+p, li { line-height: 1.45; }
+
+/* highlighter bold */
+strong {
+  color: #FFFCF0;
+  font-weight: 700;
+  background: linear-gradient(
+    transparent 58%,
+    rgba(208, 162, 21, 0.42) 58%,
+    rgba(208, 162, 21, 0.42) 93%,
+    transparent 93%);
+  padding: 0 2px;
+}
+h1 strong, h2 strong, h3 strong { color: inherit; }
+
+em { color: var(--ink-2); font-style: italic; }
+u  { text-decoration-color: var(--yellow-l); text-decoration-thickness: 3px; }
+
+a {
+  color: var(--cyan);
+  text-decoration-color: var(--cyan-l);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+.small  { font-size: 0.7em; color: var(--ink-2); }
+.center { text-align: center; }
+
+.marker {
+  font-family: 'Space Grotesk', 'Inter', sans-serif;
+  font-weight: 600;
+}
+
+/* ============================================================
+   FORCE INK + MOTION INK
+   Inline spans that match the arrow colors in the figures.
+   ============================================================ */
+.f-grav   { color: var(--f-grav);   font-weight: 600; }
+.f-norm   { color: var(--f-norm);   font-weight: 600; }
+.f-tens   { color: var(--f-tens);   font-weight: 600; }
+.f-fric   { color: var(--f-fric);   font-weight: 600; }
+.f-app    { color: var(--f-app);    font-weight: 600; }
+.f-spring { color: var(--f-spring); font-weight: 600; }
+.f-net    { color: var(--f-net);    font-weight: 700; }
+.k-vel    { color: var(--k-vel);    font-weight: 700; }
+.k-acc    { color: var(--k-acc);    font-weight: 700; }
+
+/* ============================================================
+   PRACTICE HEAT
+   ============================================================ */
+.mild, .medium, .spicy {
+  border: 2px solid;
+  border-radius: 999px;
+  display: inline-block;
+  font-family: 'Space Grotesk', 'Inter', sans-serif;
+  font-size: 0.6em;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 2px 14px;
+  text-transform: uppercase;
+  vertical-align: middle;
+}
+.mild   { background: rgba(135,154, 57,0.18); border-color: var(--green-l);  color: var(--green);  }
+.medium { background: rgba(218,112, 44,0.18); border-color: var(--orange-l); color: var(--orange); }
+.spicy  { background: rgba(209, 77, 65,0.18); border-color: var(--red-l);    color: var(--red);    }
+
+/* ============================================================
+   LISTS
+   ============================================================ */
+ul, ol { padding-left: 1.15em; }
+ul li::marker { color: var(--orange-l); }
+ol li::marker { color: var(--blue); font-weight: 600; }
+ul ul li::marker { color: var(--ink-3); }
+li { margin: 0.18em 0; }
+
+/* ============================================================
+   MATH
+   ============================================================ */
+mjx-container, .MathJax { color: var(--ink) !important; }
+mjx-container[display='true'] { margin: 0.5em 0 !important; }
+
+/* ============================================================
+   CODE
+   ============================================================ */
+code {
+  background: var(--paper-2);
+  border: 1px solid var(--edge);
+  border-radius: 5px;
+  color: var(--magenta);
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.84em;
+  padding: 1px 6px;
+}
+
+pre {
+  background: var(--paper-2);
+  border: 2px solid var(--edge);
+  border-radius: var(--frame);
+  padding: 14px 18px;
+}
+pre code { background: none; border: none; color: var(--ink); }
+
+/* ============================================================
+   LAYOUT
+   ============================================================ */
+.columns { display: flex; gap: 38px; align-items: flex-start; }
+.col     { flex: 1; min-width: 0; }
+.columns.cols-2-1 > .col:first-child { flex: 2; }
+.columns.cols-1-2 > .col:last-child  { flex: 2; }
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 18px;
+  margin: 14px 0;
+}
+
+.card {
+  background: var(--paper-2);
+  border: 2.5px solid var(--edge);
+  border-radius: var(--frame);
+  padding: 13px 18px;
+}
+
+.panel {
+  background: var(--paper-2);
+  border: 2.5px solid var(--edge);
+  border-radius: var(--frame);
+  padding: 14px 20px;
+  margin: 12px 0;
+}
+
+/* ============================================================
+   CALLOUTS
+   One geometry, five inks. Color carries the meaning.
+   Backgrounds are opaque so the rings do not run through the text.
+   ============================================================ */
+.key-idea, .warning, .vocab, .steps, .question, .protocol {
+  border: 2.5px solid;
+  border-left-width: 9px;
+  border-radius: var(--frame);
+  margin: 14px 0;
+  padding: 13px 22px;
+}
+
+/* even padding: a box ends where its text ends */
+.key-idea > :first-child, .warning > :first-child, .vocab > :first-child, .steps > :first-child,
+.question > :first-child, .protocol > :first-child, .law > :first-child,
+.panel > :first-child, .card > :first-child { margin-top: 0; }
+.key-idea > :last-child, .warning > :last-child, .vocab > :last-child, .steps > :last-child,
+.question > :last-child, .protocol > :last-child, .law > :last-child,
+.panel > :last-child, .card > :last-child { margin-bottom: 0; }
+
+.key-idea { background: #1D1F14; border-color: var(--green-l);  }
+.warning  { background: #261614; border-color: var(--red-l);    }
+.vocab    { background: #1D1B26; border-color: var(--purple-l); }
+.steps    { background: #151D24; border-color: var(--blue-l);   }
+.question { background: #252010; border-color: var(--yellow-l); }
+.protocol { background: #151D24; border-color: var(--blue);     }
+
+/* each callout's lead-in reads as a label, not highlighted text */
+.key-idea > p:first-child > strong:first-child,
+.warning  > p:first-child > strong:first-child,
+.vocab    > p:first-child > strong:first-child,
+.steps    > p:first-child > strong:first-child,
+.question > p:first-child > strong:first-child,
+.protocol > p:first-child > strong:first-child,
+.law      > p:first-child > strong:first-child {
+  background: none;
+  font-family: 'Space Grotesk', 'Inter', sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  padding: 0;
+}
+
+.key-idea > p:first-child > strong:first-child { color: var(--green);  }
+.warning  > p:first-child > strong:first-child { color: var(--red);    }
+.vocab    > p:first-child > strong:first-child { color: var(--purple); }
+.steps    > p:first-child > strong:first-child { color: var(--blue);   }
+.question > p:first-child > strong:first-child { color: var(--yellow); }
+.protocol > p:first-child > strong:first-child { color: var(--blue);   }
+.law      > p:first-child > strong:first-child { color: var(--orange); }
+
+/* ============================================================
+   LAW BLOCK
+   A law or model stated large, with a bar down the side.
+   ============================================================ */
+.law {
+  background: #26190F;
+  border: 2.5px solid var(--orange-l);
+  border-left: 9px solid var(--orange);
+  border-radius: var(--frame);
+  font-size: 1.06em;
+  line-height: 1.38;
+  margin: 16px 0;
+  padding: 16px 24px;
+}
+.law em { color: var(--orange); font-style: normal; font-weight: 600; }
+
+/* ============================================================
+   FBD FRAME
+   ============================================================ */
+.fbd {
+  background: var(--paper);
+  border: 2.5px dashed var(--ink-3);
+  border-radius: var(--frame);
+  margin: 12px 0;
+  padding: 14px 18px 8px;
+}
+.fbd > p:last-child {
+  color: var(--ink-2);
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.62em;
+  margin-bottom: 4px;
+  text-align: center;
+}
+
+blockquote {
+  border: none;
+  border-left: 5px solid var(--orange-l);
+  color: var(--ink-2);
+  font-style: italic;
+  margin: 14px 0;
+  padding: 4px 0 4px 20px;
+}
+
+.badge {
+  background: var(--paper-2);
+  border: 2px solid var(--edge);
+  border-radius: 999px;
+  color: var(--ink-2);
+  display: inline-block;
+  font-family: 'Space Grotesk', 'Inter', sans-serif;
+  font-size: 0.64em;
+  letter-spacing: 0.07em;
+  padding: 2px 13px;
+  text-transform: uppercase;
+  vertical-align: middle;
+}
+
+/* ============================================================
+   TABLES
+   `section table` outranks the default theme's own striping.
+   ============================================================ */
+section table {
+  background-color: transparent;
+  border-collapse: collapse;
+  display: table;
+  font-size: 0.86em;
+  margin: 12px 0;
+  width: 100%;
+}
+section table th {
+  background-color: var(--th-bg);
+  border: none;
+  border-bottom: 2.5px solid var(--orange-l);
+  color: #FFFCF0;
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  padding: 9px 13px;
+  text-align: center;
+}
+section table td {
+  border: none;
+  border-bottom: 1px solid var(--edge);
+  color: var(--ink);
+  padding: 8px 13px;
+  text-align: center;
+  vertical-align: middle;
+}
+section table tbody tr:nth-child(odd)  td { background-color: var(--row-odd);  }
+section table tbody tr:nth-child(even) td { background-color: var(--row-even); }
+
+section.lefttable table td, section.lefttable table th { text-align: left; }
+section.lt1 table td:nth-child(1), section.lt1 table th:nth-child(1),
+section.lt2 table td:nth-child(2), section.lt2 table th:nth-child(2),
+section.lt3 table td:nth-child(3), section.lt3 table th:nth-child(3),
+section.lt4 table td:nth-child(4), section.lt4 table th:nth-child(4) { text-align: left; }
+
+/* ============================================================
+   IMAGES, IFRAMES, FIGURES
+   ============================================================ */
+img[alt~="center"] { display: block; margin: 0 auto; }
+
+/* default theme gives <img> a paper background; figures here are clear */
+section img { background-color: transparent; }
+
+img, iframe { border-radius: 8px; }
+
+section iframe {
+  background: #000;
+  border: 2px solid var(--edge);
+  display: block;
+  margin: 8px auto 0;
+}
+
+/* inline SVG figures sit on the pad, not in a box */
+svg { display: block; margin: 0 auto; max-width: 100%; }
+
+/* ...but MathJax renders to inline <svg>, so hand those back */
+mjx-container > svg {
+  display: inline-block !important;
+  margin: 0 !important;
+  max-width: none !important;
+}
+
+/* ============================================================
+   TITLE SLIDE
+   The wordmark inside an orbit. A ball on a string goes around it
+   with its velocity along the tangent and the pull toward the
+   center: the unit's whole argument, as furniture.
+   (Holds still if the viewer's system asks for reduced motion.)
+   ============================================================ */
+section.title-slide {
+  background-color: var(--paper);
+  background-image:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'><style>.o{transform-origin:640px 360px;transform:rotate(38deg);animation:s 24s linear infinite}@keyframes s{to{transform:rotate(398deg)}}@media (prefers-reduced-motion:reduce){.o{animation:none}}</style><g fill='none' stroke='%23575653'><circle cx='640' cy='360' r='306' stroke-width='3' stroke-dasharray='4 12' stroke-linecap='round'/><circle cx='640' cy='360' r='420' stroke-width='1.6' opacity='0.45'/><circle cx='640' cy='360' r='534' stroke-width='1.6' opacity='0.32'/><circle cx='640' cy='360' r='648' stroke-width='1.6' opacity='0.22'/></g><g class='o'><path d='M640 54 A306 306 0 0 0 375 207' fill='none' stroke='%235ABDAC' stroke-width='4' stroke-linecap='round' opacity='0.22'/><path d='M640 54 A306 306 0 0 0 487 95' fill='none' stroke='%235ABDAC' stroke-width='6' stroke-linecap='round' opacity='0.35'/><line x1='640' y1='54' x2='782' y2='54' stroke='%235ABDAC' stroke-width='9' stroke-linecap='round'/><path d='M774 37 L812 54 L774 71 Z' fill='%235ABDAC'/><line x1='640' y1='54' x2='640' y2='128' stroke='%2366A0C8' stroke-width='9' stroke-linecap='round'/><path d='M623 122 L640 160 L657 122 Z' fill='%2366A0C8'/><circle cx='640' cy='54' r='18' fill='%23F2F0E5'/></g></svg>"),
+    radial-gradient(circle, var(--dot) 1.3px, transparent 1.3px);
+  background-size: 100% 100%, 24px 24px;
+  background-position: 0 0, 0 0;
+  background-repeat: no-repeat, repeat;
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+}
+section.title-slide h1 {
+  color: #FFFCF0;
+  font-size: 2.75em;
+  line-height: 1.02;
+  margin-bottom: 14px;
+  padding-bottom: 44px;
+}
+section.title-slide h1::after {
+  background-position: center bottom;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 380px;
+  height: 36px;
+}
+section.title-slide h2 { color: var(--orange); font-size: 1.16em; margin: 4px 0; max-width: 400px; }
+section.title-slide h3 { color: var(--ink-2);  font-size: 0.86em; font-weight: 500; margin: 8px 0 0; max-width: 340px; }
+
+/* ============================================================
+   PHASE DIVIDER
+   One ball, three moments: velocity along the tangent every time,
+   acceleration toward the center every time.
+   ============================================================ */
+section.phase-title {
+  background-color: var(--paper-2);
+  background-image:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-300 -300 600 600'><defs><g id='b'><line x1='0' y1='-190' x2='108' y2='-190' stroke='%235ABDAC' stroke-width='11' stroke-linecap='round'/><path d='M100 -209 L142 -190 L100 -171 Z' fill='%235ABDAC'/><line x1='0' y1='-190' x2='0' y2='-112' stroke='%23DFB431' stroke-width='11' stroke-linecap='round'/><path d='M-19 -118 L0 -76 L19 -118 Z' fill='%23DFB431'/><circle cx='0' cy='-190' r='20' fill='%23F2F0E5'/></g></defs><g opacity='0.62'><circle r='190' fill='none' stroke='%23878580' stroke-width='5' stroke-dasharray='6 15' stroke-linecap='round'/><circle r='8' fill='%23878580'/><use href='%23b'/><use href='%23b' transform='rotate(120)'/><use href='%23b' transform='rotate(240)'/></g></svg>"),
+    radial-gradient(circle, #343331 1.3px, transparent 1.3px);
+  background-size: auto 40%, 24px 24px;
+  background-position: 97% 97%, 0 0;
+  background-repeat: no-repeat, repeat;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+}
+/* the motif owns this corner, so the hub steps aside */
+section.phase-title::before,
+section.phase-title::after { display: none; }
+section.phase-title h1 {
+  color: #FFFCF0;
+  font-size: 2.5em;
+  padding-bottom: 46px;
+}
+section.phase-title h1::after {
+  background-position: center bottom;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 470px;
+  height: 36px;
+}
+section.phase-title h2 {
+  color: var(--ink-2);
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.8em;
+  font-weight: 400;
+}

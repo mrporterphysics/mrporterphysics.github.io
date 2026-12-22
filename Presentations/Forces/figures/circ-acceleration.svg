@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 500" width="600" height="500">
+  <title>Velocity is tangent, acceleration points to the center</title>
+  <desc>A ball goes around a circle at constant speed. The velocity arrow is always along the tangent and the acceleration arrow always points to the center. Animated.</desc>
+  <style>
+    svg{--fg:#F2F0E5;--muted:#B7B5AC;--line:#878580;--edge:#575653;--fill:#1C1B1A;--fill2:#343331;
+        --f-grav:#A699D0;--f-norm:#A0AF54;--f-tens:#66A0C8;--f-fric:#E8705F;--f-net:#E47DA8;
+        --k-vel:#5ABDAC;--k-acc:#DFB431;--orange:#EC8B49}
+    text{font-family:Inter,'Helvetica Neue',Helvetica,Arial,sans-serif;fill:var(--fg)}
+    .v{font-style:italic;font-weight:700} .m{fill:var(--muted)}
+  </style>
+  <circle cx="300" cy="250" r="165" fill="none" stroke="var(--line)" stroke-width="3" stroke-dasharray="4 11" stroke-linecap="round" opacity="1"/>
+  <circle cx="300" cy="250" r="6" fill="var(--line)"/>
+  <g transform="rotate(90 300 250)" opacity="0.32">
+  <g><line x1="300" y1="85" x2="402" y2="85" stroke="var(--k-vel)" stroke-width="8" stroke-linecap="round"/><polygon points="425,85 399,98 399,72" fill="var(--k-vel)"/></g>
+  <g><line x1="300" y1="85" x2="300" y2="154" stroke="var(--k-acc)" stroke-width="8" stroke-linecap="round"/><polygon points="300,177 287,151 313,151" fill="var(--k-acc)"/></g>
+  <circle cx="300" cy="85" r="16" fill="var(--fg)"/>
+  </g>
+  <g transform="rotate(180 300 250)" opacity="0.32">
+  <g><line x1="300" y1="85" x2="402" y2="85" stroke="var(--k-vel)" stroke-width="8" stroke-linecap="round"/><polygon points="425,85 399,98 399,72" fill="var(--k-vel)"/></g>
+  <g><line x1="300" y1="85" x2="300" y2="154" stroke="var(--k-acc)" stroke-width="8" stroke-linecap="round"/><polygon points="300,177 287,151 313,151" fill="var(--k-acc)"/></g>
+  <circle cx="300" cy="85" r="16" fill="var(--fg)"/>
+  </g>
+  <g transform="rotate(270 300 250)" opacity="0.32">
+  <g><line x1="300" y1="85" x2="402" y2="85" stroke="var(--k-vel)" stroke-width="8" stroke-linecap="round"/><polygon points="425,85 399,98 399,72" fill="var(--k-vel)"/></g>
+  <g><line x1="300" y1="85" x2="300" y2="154" stroke="var(--k-acc)" stroke-width="8" stroke-linecap="round"/><polygon points="300,177 287,151 313,151" fill="var(--k-acc)"/></g>
+  <circle cx="300" cy="85" r="16" fill="var(--fg)"/>
+  </g>
+  <g><animateTransform attributeName="transform" type="rotate" from="0 300 250" to="360 300 250" dur="9s" repeatCount="indefinite"/>
+  <g><line x1="300" y1="85" x2="402" y2="85" stroke="var(--k-vel)" stroke-width="8" stroke-linecap="round"/><polygon points="425,85 399,98 399,72" fill="var(--k-vel)"/></g>
+  <g><line x1="300" y1="85" x2="300" y2="154" stroke="var(--k-acc)" stroke-width="8" stroke-linecap="round"/><polygon points="300,177 287,151 313,151" fill="var(--k-acc)"/></g>
+  <circle cx="300" cy="85" r="16" fill="var(--fg)"/>
+  </g>
+
+</svg>

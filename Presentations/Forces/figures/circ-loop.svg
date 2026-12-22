@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 510" width="540" height="510">
+  <title>A ball on a cord in a vertical circle</title>
+  <desc>A ball goes around a vertical circle on a cord of length r. The points are labeled Z at the top, M at the right, Q at the bottom and P at the left. The ball is at Z.</desc>
+  <style>
+    svg{--fg:#F2F0E5;--muted:#B7B5AC;--line:#878580;--edge:#575653;--fill:#1C1B1A;--fill2:#343331;
+        --f-grav:#A699D0;--f-norm:#A0AF54;--f-tens:#66A0C8;--f-fric:#E8705F;--f-net:#E47DA8;
+        --k-vel:#5ABDAC;--k-acc:#DFB431;--orange:#EC8B49}
+    text{font-family:Inter,'Helvetica Neue',Helvetica,Arial,sans-serif;fill:var(--fg)}
+    .v{font-style:italic;font-weight:700} .m{fill:var(--muted)}
+  </style>
+  <circle cx="270" cy="260" r="185" fill="none" stroke="var(--line)" stroke-width="3" stroke-dasharray="4 11" stroke-linecap="round" opacity="1"/>
+  <line x1="270" y1="260" x2="270" y2="75" stroke="var(--f-tens)" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="270" cy="260" r="7" fill="var(--muted)"/>
+  <g><line x1="292" y1="75" x2="379" y2="75" stroke="var(--k-vel)" stroke-width="7" stroke-linecap="round"/><polygon points="400,75 376,87 376,63" fill="var(--k-vel)"/></g>
+  <text x="422" y="85" font-size="34" text-anchor="start" style="fill:var(--k-vel)" class="v">v</text>
+  <circle cx="270" cy="75" r="18" fill="var(--fg)"/>
+  <text x="270" y="41" font-size="28" text-anchor="middle" style="fill:var(--fg)" class="v">Z</text>
+  <circle cx="455" cy="260" r="8" fill="var(--line)"/>
+  <text x="489" y="270" font-size="28" text-anchor="middle" style="fill:var(--muted)" class="v">M</text>
+  <circle cx="270" cy="445" r="8" fill="var(--line)"/>
+  <text x="270" y="493" font-size="28" text-anchor="middle" style="fill:var(--muted)" class="v">Q</text>
+  <circle cx="85" cy="260" r="8" fill="var(--line)"/>
+  <text x="51" y="270" font-size="28" text-anchor="middle" style="fill:var(--muted)" class="v">P</text>
+  <text x="286" y="175.5" font-size="30" text-anchor="start" style="fill:var(--f-tens)" class="v">r</text>
+
+</svg>

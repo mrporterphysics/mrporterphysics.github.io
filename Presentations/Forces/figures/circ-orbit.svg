@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 510" width="580" height="510">
+  <title>Gravity holds a planet in orbit</title>
+  <desc>A planet of mass m circles a star of mass M at radius R. Its velocity is along the tangent and the gravitational force points to the star. Animated.</desc>
+  <style>
+    svg{--fg:#F2F0E5;--muted:#B7B5AC;--line:#878580;--edge:#575653;--fill:#1C1B1A;--fill2:#343331;
+        --f-grav:#A699D0;--f-norm:#A0AF54;--f-tens:#66A0C8;--f-fric:#E8705F;--f-net:#E47DA8;
+        --k-vel:#5ABDAC;--k-acc:#DFB431;--orange:#EC8B49}
+    text{font-family:Inter,'Helvetica Neue',Helvetica,Arial,sans-serif;fill:var(--fg)}
+    .v{font-style:italic;font-weight:700} .m{fill:var(--muted)}
+  </style>
+  <circle cx="290" cy="250" r="190" fill="none" stroke="var(--line)" stroke-width="3" stroke-dasharray="4 11" stroke-linecap="round" opacity="1"/>
+  <circle cx="290" cy="250" r="78" fill="var(--k-acc)" opacity="0.13"/><circle cx="290" cy="250" r="46" fill="var(--k-acc)"/>
+  <text x="290" y="260" font-size="30" text-anchor="middle" style="fill:var(--fill)" class="v">M</text>
+  <g><animateTransform attributeName="transform" type="rotate" from="0 290 250" to="360 290 250" dur="12s" repeatCount="indefinite"/>
+  <g><line x1="290" y1="60" x2="387" y2="60" stroke="var(--k-vel)" stroke-width="8" stroke-linecap="round"/><polygon points="410,60 384,73 384,47" fill="var(--k-vel)"/></g>
+  <g><line x1="290" y1="60" x2="290" y2="137" stroke="var(--f-grav)" stroke-width="8" stroke-linecap="round"/><polygon points="290,160 277,134 303,134" fill="var(--f-grav)"/></g>
+  <circle cx="290" cy="60" r="20" fill="var(--f-tens)" stroke="var(--fg)" stroke-width="3"/>
+  </g>
+  <text font-size="30" class="v" text-anchor="middle" y="10">m<animateMotion path="M290 22 A228 228 0 1 1 290 478 A228 228 0 1 1 290 22" dur="12s" repeatCount="indefinite" calcMode="linear"/></text>
+  <line x1="290" y1="250" x2="111.5" y2="315" stroke="var(--muted)" stroke-width="3" stroke-linecap="round" stroke-dasharray="4 9"/>
+  <text x="178" y="324" font-size="32" text-anchor="middle" style="fill:var(--muted)" class="v">R</text>
+
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 410" width="700" height="410">
+  <title>A car at the top of a hill</title>
+  <desc>A car drives over a hill shaped like an arc of a circle of radius R. The center of the circle is directly below the car.</desc>
+  <style>
+    svg{--fg:#F2F0E5;--muted:#B7B5AC;--line:#878580;--edge:#575653;--fill:#1C1B1A;--fill2:#343331;
+        --f-grav:#A699D0;--f-norm:#A0AF54;--f-tens:#66A0C8;--f-fric:#E8705F;--f-net:#E47DA8;
+        --k-vel:#5ABDAC;--k-acc:#DFB431;--orange:#EC8B49}
+    text{font-family:Inter,'Helvetica Neue',Helvetica,Arial,sans-serif;fill:var(--fg)}
+    .v{font-style:italic;font-weight:700} .m{fill:var(--muted)}
+  </style>
+  <path d="M10 223.8 H137.2 A270 270 0 0 1 562.8 223.8 H690" fill="none" stroke="var(--fg)" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M137.2 223.8 A270 270 0 0 0 81 366.5 M562.8 223.8 A270 270 0 0 1 619 366.5" fill="none" stroke="var(--line)" stroke-width="3" stroke-dasharray="4 11" stroke-linecap="round"/>
+  <g><line x1="350" y1="390" x2="479.8" y2="182.2" stroke="var(--muted)" stroke-width="4" stroke-linecap="round"/><polygon points="488.8,167.8 486.7,190.1 469.8,179.5" fill="var(--muted)"/></g>
+  <circle cx="350" cy="390" r="7" fill="var(--muted)"/>
+  <text x="442" y="298" font-size="34" text-anchor="middle" style="fill:var(--muted)" class="v">R</text>
+  <text x="336" y="394" font-size="22" text-anchor="end" style="fill:var(--muted)">center</text>
+  <g transform="translate(350 117) scale(1.05)"><path d="M-62 -14 V-34 Q-60 -42 -50 -43 L-34 -45 L-20 -66 Q-17 -70 -11 -70 H18 Q25 -70 29 -65 L43 -45 L56 -42 Q63 -40 63 -32 V-14 Z" fill="var(--orange)"/><path d="M-25 -46 L-14 -62 H1 V-46 Z M7 -46 V-62 H19 L31 -46 Z" fill="var(--fill)"/><circle cx="-34" cy="-13" r="13" fill="var(--fill)" stroke="var(--fg)" stroke-width="5"/><circle cx="35" cy="-13" r="13" fill="var(--fill)" stroke="var(--fg)" stroke-width="5"/></g>
+  <g><line x1="432" y1="84" x2="519" y2="84" stroke="var(--k-vel)" stroke-width="7" stroke-linecap="round"/><polygon points="540,84 516,96 516,72" fill="var(--k-vel)"/></g>
+  <text x="562" y="94" font-size="34" text-anchor="start" style="fill:var(--k-vel)" class="v">v</text>
+
+</svg>

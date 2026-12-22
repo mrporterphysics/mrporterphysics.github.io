@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 384" width="760" height="384">
+  <title>Earth and Mars to scale</title>
+  <desc>Mars has one tenth of the mass of Earth and half the radius.</desc>
+  <style>
+    svg{--fg:#F2F0E5;--muted:#B7B5AC;--line:#878580;--edge:#575653;--fill:#1C1B1A;--fill2:#343331;
+        --f-grav:#A699D0;--f-norm:#A0AF54;--f-tens:#66A0C8;--f-fric:#E8705F;--f-net:#E47DA8;
+        --k-vel:#5ABDAC;--k-acc:#DFB431;--orange:#EC8B49}
+    text{font-family:Inter,'Helvetica Neue',Helvetica,Arial,sans-serif;fill:var(--fg)}
+    .v{font-style:italic;font-weight:700} .m{fill:var(--muted)}
+  </style>
+  <circle cx="210" cy="180" r="150" fill="#205EA6" stroke="var(--fg)" stroke-width="3"/><path d="M120 110 Q160 70 210 92 Q232 128 190 150 Q170 190 140 176 Q112 150 120 110 Z M232 190 Q286 170 312 206 Q300 262 256 270 Q236 240 232 190 Z" fill="var(--f-norm)" opacity="0.75"/>
+  <circle cx="590" cy="180" r="75" fill="var(--orange)" stroke="var(--fg)" stroke-width="3"/><path d="M545 165 Q575 150 600 168 Q628 180 640 170 M560 205 Q590 196 620 212" fill="none" stroke="#BC5215" stroke-width="7" stroke-linecap="round"/>
+  <g><line x1="210" y1="180" x2="343" y2="180" stroke="var(--fg)" stroke-width="4" stroke-linecap="round"/><polygon points="358,180 340,189 340,171" fill="var(--fg)"/></g>
+  <circle cx="210" cy="180" r="6" fill="var(--fg)"/>
+  <text x="284" y="168" font-size="32" text-anchor="middle" style="fill:var(--fg)" class="v">R</text>
+  <g><line x1="590" y1="180" x2="648" y2="180" stroke="var(--fg)" stroke-width="4" stroke-linecap="round"/><polygon points="663,180 645,189 645,171" fill="var(--fg)"/></g>
+  <circle cx="590" cy="180" r="6" fill="var(--fg)"/>
+  <text x="626" y="164" font-size="25" text-anchor="middle" style="fill:var(--fg)"><tspan class="v">R</tspan>/2</text>
+  <text x="210" y="368" font-size="26" text-anchor="middle" style="fill:var(--fg)">Earth: mass <tspan class="v">M</tspan></text>
+  <text x="590" y="368" font-size="26" text-anchor="middle" style="fill:var(--fg)">Mars: mass <tspan class="v">M</tspan>/10</text>
+
+</svg>

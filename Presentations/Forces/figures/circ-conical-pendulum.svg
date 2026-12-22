@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" height="400">
+  <title>Conical pendulum setup</title>
+  <desc>A ball on a string of length L swings in a horizontal circle. The string makes angle theta with the vertical.</desc>
+  <style>
+    svg{--fg:#F2F0E5;--muted:#B7B5AC;--line:#878580;--edge:#575653;--fill:#1C1B1A;--fill2:#343331;
+        --f-grav:#A699D0;--f-norm:#A0AF54;--f-tens:#66A0C8;--f-fric:#E8705F;--f-net:#E47DA8;
+        --k-vel:#5ABDAC;--k-acc:#DFB431;--orange:#EC8B49}
+    text{font-family:Inter,'Helvetica Neue',Helvetica,Arial,sans-serif;fill:var(--fg)}
+    .v{font-style:italic;font-weight:700} .m{fill:var(--muted)}
+  </style>
+  <path d="M190 24 H410" stroke="var(--fg)" stroke-width="7" stroke-linecap="round"/><path d="M200 24 l-14 -16 M235 24 l-14 -16 M270 24 l-14 -16 M305 24 l-14 -16 M340 24 l-14 -16 M375 24 l-14 -16 M410 24 l-14 -16" stroke="var(--line)" stroke-width="3"/>
+  <line x1="300" y1="26" x2="300" y2="380" stroke="var(--line)" stroke-width="3" stroke-linecap="round" stroke-dasharray="4 11"/>
+  <line x1="300" y1="26" x2="482" y2="341" stroke="var(--f-tens)" stroke-width="5" stroke-linecap="round"/>
+  <ellipse cx="300" cy="341" rx="182" ry="34" fill="none" stroke="var(--k-vel)" stroke-width="4" stroke-dasharray="4 11" stroke-linecap="round"/><circle cx="482" cy="341" r="24" fill="var(--orange)"/>
+  <path d="M300 126 A100 100 0 0 0 350 112.6" fill="none" stroke="var(--muted)" stroke-width="3.5"/>
+  <text x="330" y="158" font-size="32" text-anchor="middle" style="fill:var(--muted)" class="v">θ</text>
+  <text x="424" y="184" font-size="34" text-anchor="middle" style="fill:var(--f-tens)" class="v">L</text>
+
+</svg>

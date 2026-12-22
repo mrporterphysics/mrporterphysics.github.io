@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 310" width="1120" height="310">
+  <title>Three free-body diagrams</title>
+  <desc>At the top of a hill, normal force up and gravity down. At the top of a loop, gravity and tension both down. On a flat curve, normal force up, gravity down and friction toward the center.</desc>
+  <style>
+    svg{--fg:#F2F0E5;--muted:#B7B5AC;--line:#878580;--edge:#575653;--fill:#1C1B1A;--fill2:#343331;
+        --f-grav:#A699D0;--f-norm:#A0AF54;--f-tens:#66A0C8;--f-fric:#E8705F;--f-net:#E47DA8;
+        --k-vel:#5ABDAC;--k-acc:#DFB431;--orange:#EC8B49}
+    text{font-family:Inter,'Helvetica Neue',Helvetica,Arial,sans-serif;fill:var(--fg)}
+    .v{font-style:italic;font-weight:700} .m{fill:var(--muted)}
+  </style>
+  <text x="190" y="32" font-size="26" text-anchor="middle" style="fill:var(--orange)" font-weight="700">hill, at the top</text>
+  <g><line x1="190" y1="165" x2="190" y2="104" stroke="var(--f-norm)" stroke-width="7" stroke-linecap="round"/><polygon points="190,83 202,107 178,107" fill="var(--f-norm)"/></g>
+  <g><line x1="190" y1="165" x2="190" y2="272" stroke="var(--f-grav)" stroke-width="7" stroke-linecap="round"/><polygon points="190,293 178,269 202,269" fill="var(--f-grav)"/></g>
+  <circle cx="190" cy="165" r="11" fill="var(--fg)"/>
+  <text x="206" y="103" font-size="28" text-anchor="start" class="v" style="fill:var(--f-norm)">F<tspan font-size="19" dy="7">N</tspan></text>
+  <text x="206" y="277" font-size="28" text-anchor="start" class="v" style="fill:var(--f-grav)">F<tspan font-size="19" dy="7">g</tspan></text>
+  <g><line x1="116" y1="125" x2="116" y2="214" stroke="var(--k-acc)" stroke-width="5" stroke-linecap="round" stroke-dasharray="3 11"/><polygon points="116,231 105,211 127,211" fill="var(--k-acc)"/></g>
+  <text x="116" y="263" font-size="20" text-anchor="middle" style="fill:var(--k-acc)">center</text>
+  <text x="560" y="32" font-size="26" text-anchor="middle" style="fill:var(--orange)" font-weight="700">loop, at the top</text>
+  <g><line x1="551" y1="165" x2="551" y2="272" stroke="var(--f-grav)" stroke-width="7" stroke-linecap="round"/><polygon points="551,293 539,269 563,269" fill="var(--f-grav)"/></g>
+  <g><line x1="569" y1="165" x2="569" y2="220" stroke="var(--f-tens)" stroke-width="7" stroke-linecap="round"/><polygon points="569,241 557,217 581,217" fill="var(--f-tens)"/></g>
+  <circle cx="560" cy="165" r="13" fill="var(--fg)"/>
+  <text x="536" y="277" font-size="28" text-anchor="end" class="v" style="fill:var(--f-grav)">F<tspan font-size="19" dy="7">g</tspan></text>
+  <text x="586" y="231" font-size="28" text-anchor="start" class="v" style="fill:var(--f-tens)">F<tspan font-size="19" dy="7">T</tspan></text>
+  <g><line x1="456" y1="125" x2="456" y2="214" stroke="var(--k-acc)" stroke-width="5" stroke-linecap="round" stroke-dasharray="3 11"/><polygon points="456,231 445,211 467,211" fill="var(--k-acc)"/></g>
+  <text x="456" y="263" font-size="20" text-anchor="middle" style="fill:var(--k-acc)">center</text>
+  <text x="940" y="32" font-size="26" text-anchor="middle" style="fill:var(--orange)" font-weight="700">flat curve, from the front</text>
+  <g><line x1="940" y1="165" x2="940" y2="74" stroke="var(--f-norm)" stroke-width="7" stroke-linecap="round"/><polygon points="940,53 952,77 928,77" fill="var(--f-norm)"/></g>
+  <g><line x1="940" y1="165" x2="940" y2="256" stroke="var(--f-grav)" stroke-width="7" stroke-linecap="round"/><polygon points="940,277 928,253 952,253" fill="var(--f-grav)"/></g>
+  <g><line x1="940" y1="165" x2="839" y2="165" stroke="var(--f-fric)" stroke-width="7" stroke-linecap="round"/><polygon points="818,165 842,153 842,177" fill="var(--f-fric)"/></g>
+  <circle cx="940" cy="165" r="11" fill="var(--fg)"/>
+  <text x="956" y="77" font-size="28" text-anchor="start" class="v" style="fill:var(--f-norm)">F<tspan font-size="19" dy="7">N</tspan></text>
+  <text x="956" y="267" font-size="28" text-anchor="start" class="v" style="fill:var(--f-grav)">F<tspan font-size="19" dy="7">g</tspan></text>
+  <text x="828" y="143" font-size="28" text-anchor="start" class="v" style="fill:var(--f-fric)">F<tspan font-size="19" dy="7">f</tspan></text>
+  <g><line x1="910" y1="231" x2="821" y2="231" stroke="var(--k-acc)" stroke-width="5" stroke-linecap="round" stroke-dasharray="3 11"/><polygon points="804,231 824,220 824,242" fill="var(--k-acc)"/></g>
+  <text x="854" y="263" font-size="20" text-anchor="middle" style="fill:var(--k-acc)">center</text>
+  <line x1="375" y1="20" x2="375" y2="300" stroke="var(--edge)" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="745" y1="20" x2="745" y2="300" stroke="var(--edge)" stroke-width="2.5" stroke-linecap="round"/>
+
+</svg>

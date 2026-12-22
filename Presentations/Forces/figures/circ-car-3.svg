@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 500" width="640" height="500">
+  <title>Car 3: constant speed, clockwise</title>
+  <desc>The car faces left and the acceleration stays perpendicular to the velocity, on the right. The car goes around a circle clockwise at a constant speed. Animated.</desc>
+  <style>
+    svg{--fg:#F2F0E5;--muted:#B7B5AC;--line:#878580;--edge:#575653;--fill:#1C1B1A;--fill2:#343331;
+        --f-grav:#A699D0;--f-norm:#A0AF54;--f-tens:#66A0C8;--f-fric:#E8705F;--f-net:#E47DA8;
+        --k-vel:#5ABDAC;--k-acc:#DFB431;--orange:#EC8B49}
+    text{font-family:Inter,'Helvetica Neue',Helvetica,Arial,sans-serif;fill:var(--fg)}
+    .v{font-style:italic;font-weight:700} .m{fill:var(--muted)}
+  </style>
+  <path d="M320 378.4 L304.7 377.6 L289.6 375.2 L274.8 371.2 L260.5 365.7 L246.8 358.7 L234 350.4 L222.1 340.8 L211.2 329.9 L201.6 318 L193.3 305.2 L186.3 291.5 L180.8 277.2 L176.8 262.4 L174.4 247.3 L173.6 232 L174.4 216.7 L176.8 201.6 L180.8 186.8 L186.3 172.5 L193.3 158.8 L201.6 146 L211.2 134.1 L222.1 123.2 L234 113.6 L246.8 105.3 L260.5 98.3 L274.8 92.8 L289.6 88.8 L304.7 86.4 L320 85.6 L335.3 86.4 L350.4 88.8 L365.2 92.8 L379.5 98.3 L393.2 105.3 L406 113.6 L417.9 123.2 L428.8 134.1 L438.4 146 L446.7 158.8 L453.7 172.5 L459.2 186.8 L463.2 201.6 L465.6 216.7 L466.4 232 L465.6 247.3 L463.2 262.4 L459.2 277.2 L453.7 291.5 L446.7 305.2 L438.4 318 L428.8 329.9 L417.9 340.8 L406 350.4 L393.2 358.7 L379.5 365.7 L365.2 371.2 L350.4 375.2 L335.3 377.6 L320 378.4" fill="none" stroke="var(--edge)" stroke-width="3" stroke-dasharray="3 10" stroke-linecap="round"/>
+  <circle cx="320" cy="378.4" r="7.5" fill="var(--fg)" opacity="0.75"></circle>
+  <circle cx="246.8" cy="358.7" r="7.5" fill="var(--fg)" opacity="0.75"></circle>
+  <circle cx="193.3" cy="305.2" r="7.5" fill="var(--fg)" opacity="0.75"></circle>
+  <circle cx="173.6" cy="232" r="7.5" fill="var(--fg)" opacity="0.75"></circle>
+  <circle cx="193.3" cy="158.8" r="7.5" fill="var(--fg)" opacity="0.75"></circle>
+  <circle cx="246.8" cy="105.3" r="7.5" fill="var(--fg)" opacity="0.75"></circle>
+  <circle cx="320" cy="85.6" r="7.5" fill="var(--fg)" opacity="0.75"></circle>
+  <circle cx="393.2" cy="105.3" r="7.5" fill="var(--fg)" opacity="0.75"></circle>
+  <circle cx="446.7" cy="158.8" r="7.5" fill="var(--fg)" opacity="0.75"></circle>
+  <circle cx="466.4" cy="232" r="7.5" fill="var(--fg)" opacity="0.75"></circle>
+  <circle cx="446.7" cy="305.2" r="7.5" fill="var(--fg)" opacity="0.75"></circle>
+  <circle cx="393.2" cy="358.7" r="7.5" fill="var(--fg)" opacity="0.75"></circle>
+  <g><animateTransform attributeName="transform" type="translate" dur="8s" repeatCount="indefinite" calcMode="linear" values="320 378.4;308.5 377.9;297.1 376.6;285.8 374.3;274.8 371.2;264 367.2;253.6 362.4;243.5 356.8;234 350.4;225 343.3;216.5 335.5;208.7 327;201.6 318;195.2 308.5;189.6 298.4;184.8 288;180.8 277.2;177.7 266.2;175.4 254.9;174.1 243.5;173.6 232;174.1 220.5;175.4 209.1;177.7 197.8;180.8 186.8;184.8 176;189.6 165.6;195.2 155.5;201.6 146;208.7 137;216.5 128.5;225 120.7;234 113.6;243.5 107.2;253.6 101.6;264 96.8;274.8 92.8;285.8 89.7;297.1 87.4;308.5 86.1;320 85.6;331.5 86.1;342.9 87.4;354.2 89.7;365.2 92.8;376 96.8;386.4 101.6;396.5 107.2;406 113.6;415 120.7;423.5 128.5;431.3 137;438.4 146;444.8 155.5;450.4 165.6;455.2 176;459.2 186.8;462.3 197.8;464.6 209.1;465.9 220.5;466.4 232;465.9 243.5;464.6 254.9;462.3 266.2;459.2 277.2;455.2 288;450.4 298.4;444.8 308.5;438.4 318;431.3 327;423.5 335.5;415 343.3;406 350.4;396.5 356.8;386.4 362.4;376 367.2;365.2 371.2;354.2 374.3;342.9 376.6;331.5 377.9;320 378.4"/><g><animateTransform attributeName="transform" type="rotate" dur="8s" repeatCount="indefinite" calcMode="linear" values="-180;-175.5;-171;-166.5;-162;-157.5;-153;-148.5;-144;-139.5;-135;-130.5;-126;-121.5;-117;-112.5;-108;-103.5;-99;-94.5;-90;-85.5;-81;-76.5;-72;-67.5;-63;-58.5;-54;-49.5;-45;-40.5;-36;-31.5;-27;-22.5;-18;-13.5;-9;-4.5;0;4.5;9;13.5;18;22.5;27;31.5;36;40.5;45;49.5;54;58.5;63;67.5;72;76.5;81;85.5;90;94.5;99;103.5;108;112.5;117;121.5;126;130.5;135;139.5;144;148.5;153;157.5;162;166.5;171;175.5;180"/><path d="M44 0 H134" stroke="var(--k-vel)" stroke-width="8" stroke-linecap="round"/><polygon points="156,0 132,-12 132,12" fill="var(--k-vel)"/><g><line x1="0" y1="26" x2="0" y2="109" stroke="var(--k-acc)" stroke-width="8" stroke-linecap="round"/><polygon points="0,130 -12,106 12,106" fill="var(--k-acc)"/></g><g transform="scale(1.0)" opacity="1"><rect x="-40" y="-21" width="80" height="42" rx="11" fill="var(--orange)"/><path d="M12 -15 H20 Q25 -15 25 -10 V10 Q25 15 20 15 H12 Z M-28 -14 H-20 V14 H-28 Z" fill="var(--fill)"/></g></g></g>
+  <text x="22" y="480" font-size="22" style="fill:var(--muted)">dots: equal times</text>
+  <text x="618" y="480" font-size="24" text-anchor="end"><tspan class="v" style="fill:var(--k-vel)">v</tspan><tspan style="fill:var(--muted)">   </tspan><tspan class="v" style="fill:var(--k-acc)" dx="16">a</tspan></text>
+
+</svg>

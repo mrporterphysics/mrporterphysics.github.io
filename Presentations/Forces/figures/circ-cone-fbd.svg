@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 430" width="560" height="430">
+  <title>Free-body diagram for the block in the cone</title>
+  <desc>Gravity points straight down. The normal force is perpendicular to the wall. Its vertical part balances gravity and its horizontal part points to the center of the circle.</desc>
+  <style>
+    svg{--fg:#F2F0E5;--muted:#B7B5AC;--line:#878580;--edge:#575653;--fill:#1C1B1A;--fill2:#343331;
+        --f-grav:#A699D0;--f-norm:#A0AF54;--f-tens:#66A0C8;--f-fric:#E8705F;--f-net:#E47DA8;
+        --k-vel:#5ABDAC;--k-acc:#DFB431;--orange:#EC8B49}
+    text{font-family:Inter,'Helvetica Neue',Helvetica,Arial,sans-serif;fill:var(--fg)}
+    .v{font-style:italic;font-weight:700} .m{fill:var(--muted)}
+  </style>
+  <line x1="123.5" y1="141.8" x2="296.5" y2="308.2" stroke="var(--line)" stroke-width="3" stroke-linecap="round" stroke-dasharray="4 11"/>
+  <g><line x1="210" y1="225" x2="210" y2="102" stroke="var(--f-norm)" stroke-width="5" stroke-linecap="round" stroke-dasharray="9 9"/><polygon points="210,85 220,105 200,105" fill="var(--f-norm)"/></g>
+  <g><line x1="210" y1="225" x2="327.7" y2="225" stroke="var(--f-norm)" stroke-width="5" stroke-linecap="round" stroke-dasharray="9 9"/><polygon points="344.7,225 324.7,235 324.7,215" fill="var(--f-norm)"/></g>
+  <line x1="344.7" y1="219" x2="344.7" y2="99" stroke="var(--edge)" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="3 8"/>
+  <line x1="216" y1="85" x2="330.7" y2="85" stroke="var(--edge)" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="3 8"/>
+  <path d="M210 163 A62 62 0 0 1 253 180.3" fill="none" stroke="var(--muted)" stroke-width="3"/>
+  <text x="244" y="149" font-size="27" text-anchor="middle" style="fill:var(--muted)" class="v">θ</text>
+  <text x="190" y="113" font-size="28" text-anchor="end" class="v" style="fill:var(--f-norm)">F<tspan font-size="19" dy="7">N</tspan><tspan dy="-7" font-style="normal"> cos θ</tspan></text>
+  <text x="324.7" y="267" font-size="28" text-anchor="middle" class="v" style="fill:var(--f-norm)">F<tspan font-size="19" dy="7">N</tspan><tspan dy="-7" font-style="normal"> sin θ</tspan></text>
+  <g><line x1="210" y1="225" x2="210" y2="344" stroke="var(--f-grav)" stroke-width="7" stroke-linecap="round"/><polygon points="210,365 198,341 222,341" fill="var(--f-grav)"/></g>
+  <g><line x1="210" y1="225" x2="330.2" y2="100.1" stroke="var(--f-norm)" stroke-width="7" stroke-linecap="round"/><polygon points="344.7,85 336.7,110.6 319.4,94" fill="var(--f-norm)"/></g>
+  <circle cx="210" cy="225" r="11" fill="var(--fg)"/>
+  <text x="228" y="359" font-size="28" text-anchor="start" class="v" style="fill:var(--f-grav)">F<tspan font-size="19" dy="7">g</tspan></text>
+  <text x="354.7" y="91" font-size="28" text-anchor="start" class="v" style="fill:var(--f-norm)">F<tspan font-size="19" dy="7">N</tspan></text>
+  <g><line x1="300" y1="330" x2="413" y2="330" stroke="var(--k-acc)" stroke-width="5" stroke-linecap="round" stroke-dasharray="3 11"/><polygon points="430,330 410,341 410,319" fill="var(--k-acc)"/></g>
+  <text x="365" y="362" font-size="21" text-anchor="middle" style="fill:var(--k-acc)">to the center</text>
+
+</svg>

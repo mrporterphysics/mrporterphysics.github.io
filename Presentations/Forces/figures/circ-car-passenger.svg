@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 490" width="1000" height="490">
+  <title>Nothing throws the passenger outward</title>
+  <desc>Top view of a car turning left, twice. With no door the passenger keeps going straight while the car turns away. With a door, the door pushes the passenger toward the center of the turn. Animated.</desc>
+  <style>
+    svg{--fg:#F2F0E5;--muted:#B7B5AC;--line:#878580;--edge:#575653;--fill:#1C1B1A;--fill2:#343331;
+        --f-grav:#A699D0;--f-norm:#A0AF54;--f-tens:#66A0C8;--f-fric:#E8705F;--f-net:#E47DA8;
+        --k-vel:#5ABDAC;--k-acc:#DFB431;--orange:#EC8B49}
+    text{font-family:Inter,'Helvetica Neue',Helvetica,Arial,sans-serif;fill:var(--fg)}
+    .v{font-style:italic;font-weight:700} .m{fill:var(--muted)}
+  </style>
+  <path d="M350 470 V280 A170 170 0 0 0 180 110 H50" fill="none" stroke="var(--edge)" stroke-width="74" opacity="0.45"/><path d="M350 470 V280 A170 170 0 0 0 180 110 H50" fill="none" stroke="var(--line)" stroke-width="2.5" stroke-dasharray="10 12"/>
+  <circle cx="180" cy="280" r="6" fill="var(--line)"/>
+  <g transform="translate(350 280) rotate(-90)" opacity="0.34"><g transform="scale(0.92)" opacity="1"><rect x="-40" y="-21" width="80" height="42" rx="11" fill="var(--orange)"/><path d="M12 -15 H20 Q25 -15 25 -10 V10 Q25 15 20 15 H12 Z M-28 -14 H-20 V14 H-28 Z" fill="var(--fill)"/></g></g>
+  <circle cx="359" cy="280" r="9" fill="var(--fg)" opacity="0.6"/>
+  <g transform="translate(309.3 169.6) rotate(-130.5)" opacity="0.34"><g transform="scale(0.92)" opacity="1"><rect x="-40" y="-21" width="80" height="42" rx="11" fill="var(--orange)"/><path d="M12 -15 H20 Q25 -15 25 -10 V10 Q25 15 20 15 H12 Z M-28 -14 H-20 V14 H-28 Z" fill="var(--fill)"/></g></g>
+  <circle cx="359" cy="159.8" r="9" fill="var(--fg)" opacity="0.6"/>
+  <g transform="translate(206.6 112.1) rotate(-171)" opacity="0.34"><g transform="scale(0.92)" opacity="1"><rect x="-40" y="-21" width="80" height="42" rx="11" fill="var(--orange)"/><path d="M12 -15 H20 Q25 -15 25 -10 V10 Q25 15 20 15 H12 Z M-28 -14 H-20 V14 H-28 Z" fill="var(--fill)"/></g></g>
+  <circle cx="359" cy="39.7" r="9" fill="var(--fg)" opacity="0.6"/>
+  <line x1="359" y1="470" x2="359" y2="14" stroke="var(--fg)" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="2 9"/>
+  <g><g transform="scale(0.92)" opacity="1"><rect x="-40" y="-21" width="80" height="42" rx="11" fill="var(--orange)"/><path d="M12 -15 H20 Q25 -15 25 -10 V10 Q25 15 20 15 H12 Z M-28 -14 H-20 V14 H-28 Z" fill="var(--fill)"/></g><animateMotion path="M350 470 V280 A170 170 0 0 0 180 110 H50" rotate="auto" dur="7s" repeatCount="indefinite" calcMode="linear"/></g>
+  <circle r="9" fill="var(--fg)"><animateMotion path="M359 470 V14" dur="7s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.7768;1"/></circle>
+  <path d="M890 470 V280 A170 170 0 0 0 720 110 H590" fill="none" stroke="var(--edge)" stroke-width="74" opacity="0.45"/><path d="M890 470 V280 A170 170 0 0 0 720 110 H590" fill="none" stroke="var(--line)" stroke-width="2.5" stroke-dasharray="10 12"/>
+  <circle cx="720" cy="280" r="6" fill="var(--line)"/>
+  <g transform="translate(890 280) rotate(-90)" opacity="0.34"><g transform="scale(0.92)" opacity="1"><rect x="-40" y="-21" width="80" height="42" rx="11" fill="var(--orange)"/><path d="M12 -15 H20 Q25 -15 25 -10 V10 Q25 15 20 15 H12 Z M-28 -14 H-20 V14 H-28 Z" fill="var(--fill)"/></g></g>
+  <g transform="translate(890 280) rotate(-90)" opacity="0.6"><g><line x1="0" y1="9" x2="0" y2="-47" stroke="var(--f-norm)" stroke-width="7" stroke-linecap="round"/><polygon points="0,-66 11,-44 -11,-44" fill="var(--f-norm)"/></g><circle cx="0" cy="9" r="9" fill="var(--fg)"/></g>
+  <g transform="translate(849.3 169.6) rotate(-130.5)" opacity="0.34"><g transform="scale(0.92)" opacity="1"><rect x="-40" y="-21" width="80" height="42" rx="11" fill="var(--orange)"/><path d="M12 -15 H20 Q25 -15 25 -10 V10 Q25 15 20 15 H12 Z M-28 -14 H-20 V14 H-28 Z" fill="var(--fill)"/></g></g>
+  <g transform="translate(849.3 169.6) rotate(-130.5)" opacity="0.6"><g><line x1="0" y1="9" x2="0" y2="-47" stroke="var(--f-norm)" stroke-width="7" stroke-linecap="round"/><polygon points="0,-66 11,-44 -11,-44" fill="var(--f-norm)"/></g><circle cx="0" cy="9" r="9" fill="var(--fg)"/></g>
+  <g transform="translate(746.6 112.1) rotate(-171)" opacity="0.34"><g transform="scale(0.92)" opacity="1"><rect x="-40" y="-21" width="80" height="42" rx="11" fill="var(--orange)"/><path d="M12 -15 H20 Q25 -15 25 -10 V10 Q25 15 20 15 H12 Z M-28 -14 H-20 V14 H-28 Z" fill="var(--fill)"/></g></g>
+  <g transform="translate(746.6 112.1) rotate(-171)" opacity="0.6"><g><line x1="0" y1="9" x2="0" y2="-47" stroke="var(--f-norm)" stroke-width="7" stroke-linecap="round"/><polygon points="0,-66 11,-44 -11,-44" fill="var(--f-norm)"/></g><circle cx="0" cy="9" r="9" fill="var(--fg)"/></g>
+  <g><g transform="scale(0.92)" opacity="1"><rect x="-40" y="-21" width="80" height="42" rx="11" fill="var(--orange)"/><path d="M12 -15 H20 Q25 -15 25 -10 V10 Q25 15 20 15 H12 Z M-28 -14 H-20 V14 H-28 Z" fill="var(--fill)"/></g><g opacity="0"><animate attributeName="opacity" calcMode="discrete" values="0;1;0" keyTimes="0;0.3237;0.7785" dur="7s" repeatCount="indefinite"/><g><line x1="0" y1="9" x2="0" y2="-47" stroke="var(--f-norm)" stroke-width="7" stroke-linecap="round"/><polygon points="0,-66 11,-44 -11,-44" fill="var(--f-norm)"/></g></g><path d="M-22 21 H22" stroke="var(--f-norm)" stroke-width="6" stroke-linecap="round"/><circle cx="0" cy="9" r="9" fill="var(--fg)"/><animateMotion path="M890 470 V280 A170 170 0 0 0 720 110 H590" rotate="auto" dur="7s" repeatCount="indefinite" calcMode="linear"/></g>
+  <text x="190" y="330" font-size="25" text-anchor="middle" style="fill:var(--k-vel)" font-weight="700">No door:</text>
+  <text x="190" y="362" font-size="22" text-anchor="middle" style="fill:var(--fg)">you go straight,</text>
+  <text x="190" y="390" font-size="22" text-anchor="middle" style="fill:var(--fg)">the car turns</text>
+  <text x="730" y="330" font-size="25" text-anchor="middle" style="fill:var(--f-norm)" font-weight="700">With a door:</text>
+  <text x="730" y="362" font-size="22" text-anchor="middle" style="fill:var(--fg)">the door pushes you</text>
+  <text x="730" y="390" font-size="22" text-anchor="middle" style="fill:var(--fg)">toward the center</text>
+
+</svg>

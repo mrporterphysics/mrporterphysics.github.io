@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 590 500" width="590" height="500">
+  <title>Which path does the ball take?</title>
+  <desc>Top view of a ball rolling clockwise around the inside of a round wall. The lower right quarter of the wall is missing. At the opening, path A keeps curving, path B goes straight along the tangent, path C goes straight outward.</desc>
+  <style>
+    svg{--fg:#F2F0E5;--muted:#B7B5AC;--line:#878580;--edge:#575653;--fill:#1C1B1A;--fill2:#343331;
+        --f-grav:#A699D0;--f-norm:#A0AF54;--f-tens:#66A0C8;--f-fric:#E8705F;--f-net:#E47DA8;
+        --k-vel:#5ABDAC;--k-acc:#DFB431;--orange:#EC8B49}
+    text{font-family:Inter,'Helvetica Neue',Helvetica,Arial,sans-serif;fill:var(--fg)}
+    .v{font-style:italic;font-weight:700} .m{fill:var(--muted)}
+  </style>
+  <path d="M230 395 A175 175 0 1 1 405 220" fill="none" stroke="var(--line)" stroke-width="16" stroke-linecap="butt"/>
+  <path d="M230 395 V220 H405" fill="none" stroke="var(--edge)" stroke-width="3" stroke-dasharray="5 10" stroke-linecap="round"/>
+  <path d="M381.1 243.9 A153 153 0 0 1 287.3 361.9" fill="none" stroke="var(--k-acc)" stroke-width="5" stroke-dasharray="3 12" stroke-linecap="round"/>
+  <g><line x1="292.2" y1="359.8" x2="279.8" y2="363.4" stroke="var(--k-acc)" stroke-width="5" stroke-linecap="round"/><polygon points="261.6,368.7 279.7,352 285.8,373.1" fill="var(--k-acc)"/></g>
+  <g><line x1="383" y1="242" x2="383" y2="471" stroke="var(--k-vel)" stroke-width="5" stroke-linecap="round" stroke-dasharray="3 12"/><polygon points="383,490 372,468 394,468" fill="var(--k-vel)"/></g>
+  <g><line x1="407" y1="220" x2="551" y2="220" stroke="var(--f-fric)" stroke-width="5" stroke-linecap="round" stroke-dasharray="3 12"/><polygon points="570,220 548,231 548,209" fill="var(--f-fric)"/></g>
+  <circle cx="301.8" cy="84.9" r="13" fill="var(--fg)" opacity="0.22"/>
+  <circle cx="340.1" cy="113.7" r="13" fill="var(--fg)" opacity="0.35"/>
+  <circle cx="369.8" cy="157.8" r="13" fill="var(--fg)" opacity="0.55"/>
+  <circle cx="383" cy="220" r="15" fill="var(--fg)"/>
+  <text x="296" y="316" font-size="38" text-anchor="middle" style="fill:var(--k-acc)" class="v">A</text>
+  <text x="413" y="440" font-size="38" text-anchor="middle" style="fill:var(--k-vel)" class="v">B</text>
+  <text x="545" y="198" font-size="38" text-anchor="middle" style="fill:var(--f-fric)" class="v">C</text>
+  <text x="220" y="190" font-size="22" text-anchor="middle" style="fill:var(--muted)">top view</text>
+
+</svg>

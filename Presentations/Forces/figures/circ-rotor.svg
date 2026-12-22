@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 490" width="620" height="490">
+  <title>The Rotor ride</title>
+  <desc>A rider stands against the inside wall of a spinning cylinder of radius R after the floor has dropped away.</desc>
+  <style>
+    svg{--fg:#F2F0E5;--muted:#B7B5AC;--line:#878580;--edge:#575653;--fill:#1C1B1A;--fill2:#343331;
+        --f-grav:#A699D0;--f-norm:#A0AF54;--f-tens:#66A0C8;--f-fric:#E8705F;--f-net:#E47DA8;
+        --k-vel:#5ABDAC;--k-acc:#DFB431;--orange:#EC8B49}
+    text{font-family:Inter,'Helvetica Neue',Helvetica,Arial,sans-serif;fill:var(--fg)}
+    .v{font-style:italic;font-weight:700} .m{fill:var(--muted)}
+  </style>
+  <path d="M90 90 V400 M530 90 V400" stroke="var(--fg)" stroke-width="7" stroke-linecap="round"/><ellipse cx="310" cy="90" rx="220" ry="40" fill="none" stroke="var(--fg)" stroke-width="5"/>
+  <path d="M90 440 A220 34 0 0 0 530 440" fill="none" stroke="var(--line)" stroke-width="4" stroke-dasharray="5 11" stroke-linecap="round"/><path d="M90 440 A220 34 0 0 1 530 440" fill="none" stroke="var(--line)" stroke-width="4" stroke-dasharray="5 11" stroke-linecap="round"/>
+  <line x1="310" y1="60" x2="310" y2="430" stroke="var(--line)" stroke-width="3" stroke-linecap="round" stroke-dasharray="4 11"/>
+  <text x="310" y="448" font-size="21" text-anchor="middle" style="fill:var(--muted)">the floor has dropped</text>
+  <g fill="var(--orange)"><circle cx="506" cy="196" r="17"/><rect x="494" y="216" width="28" height="66" rx="11"/><rect x="495" y="272" width="12" height="60" rx="6"/><rect x="510" y="272" width="12" height="60" rx="6"/></g>
+  <g><line x1="310" y1="250" x2="469" y2="250" stroke="var(--muted)" stroke-width="4" stroke-linecap="round"/><polygon points="486,250 466,260 466,240" fill="var(--muted)"/></g>
+  <text x="396" y="238" font-size="32" text-anchor="middle" style="fill:var(--muted)" class="v">R</text>
+  <path d="M232 66 A78 15 0 0 0 388 66" fill="none" stroke="var(--k-vel)" stroke-width="5"/><polygon points="396,52 398,78 376,66" fill="var(--k-vel)"/>
+
+</svg>

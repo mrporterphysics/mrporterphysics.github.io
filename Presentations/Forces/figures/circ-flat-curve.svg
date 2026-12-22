@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 420" width="1000" height="420">
+  <title>A car on a flat curve</title>
+  <desc>Left, from above: a car goes around a flat curve of radius R. Right, from the front: the same car, with the center of the curve off to the left.</desc>
+  <style>
+    svg{--fg:#F2F0E5;--muted:#B7B5AC;--line:#878580;--edge:#575653;--fill:#1C1B1A;--fill2:#343331;
+        --f-grav:#A699D0;--f-norm:#A0AF54;--f-tens:#66A0C8;--f-fric:#E8705F;--f-net:#E47DA8;
+        --k-vel:#5ABDAC;--k-acc:#DFB431;--orange:#EC8B49}
+    text{font-family:Inter,'Helvetica Neue',Helvetica,Arial,sans-serif;fill:var(--fg)}
+    .v{font-style:italic;font-weight:700} .m{fill:var(--muted)}
+  </style>
+  <text x="240" y="34" font-size="24" text-anchor="middle" style="fill:var(--muted)">from above</text>
+  <path d="M68.7 150.2 A250 250 0 0 1 309.4 382.6" fill="none" stroke="var(--fill2)" stroke-width="92"/><path d="M68.7 150.2 A250 250 0 0 1 309.4 382.6" fill="none" stroke="var(--muted)" stroke-width="3" stroke-dasharray="16 14" opacity="0.6"/>
+  <line x1="60" y1="400" x2="205.7" y2="254.3" stroke="var(--muted)" stroke-width="3" stroke-linecap="round" stroke-dasharray="4 9"/>
+  <circle cx="60" cy="400" r="7" fill="var(--muted)"/>
+  <text x="138" y="292" font-size="34" text-anchor="middle" style="fill:var(--muted)" class="v">R</text>
+  <text x="74" y="408" font-size="22" text-anchor="start" style="fill:var(--muted)">center</text>
+  <g transform="translate(236.8 223.2) rotate(-135)"><g transform="scale(1.05)" opacity="1"><rect x="-40" y="-21" width="80" height="42" rx="11" fill="var(--orange)"/><path d="M12 -15 H20 Q25 -15 25 -10 V10 Q25 15 20 15 H12 Z M-28 -14 H-20 V14 H-28 Z" fill="var(--fill)"/></g></g>
+  <g><line x1="202.8" y1="189.3" x2="152.6" y2="139.1" stroke="var(--k-vel)" stroke-width="7" stroke-linecap="round"/><polygon points="137.8,124.2 163.2,132.7 146.3,149.7" fill="var(--k-vel)"/></g>
+  <text x="115.8" y="118.2" font-size="34" text-anchor="middle" style="fill:var(--k-vel)" class="v">v</text>
+  <line x1="500" y1="20" x2="500" y2="400" stroke="var(--edge)" stroke-width="2.5" stroke-linecap="round"/>
+  <text x="750" y="34" font-size="24" text-anchor="middle" style="fill:var(--muted)">from the front, coming toward you</text>
+  <line x1="540" y1="330" x2="980" y2="330" stroke="var(--fg)" stroke-width="5" stroke-linecap="round"/>
+  <g transform="translate(780 330)"><path d="M-78 -24 V-78 Q-78 -88 -66 -90 L-50 -132 Q-46 -140 -36 -140 H36 Q46 -140 50 -132 L66 -90 Q78 -88 78 -78 V-24 Z" fill="var(--orange)"/><path d="M-52 -92 L-38 -128 H38 L52 -92 Z" fill="var(--fill)"/><circle cx="-54" cy="-62" r="10" fill="var(--fg)"/><circle cx="54" cy="-62" r="10" fill="var(--fg)"/><rect x="-30" y="-52" width="60" height="16" rx="4" fill="var(--fill)"/><rect x="-76" y="-26" width="24" height="26" rx="5" fill="var(--fill)" stroke="var(--fg)" stroke-width="4"/><rect x="52" y="-26" width="24" height="26" rx="5" fill="var(--fill)" stroke="var(--fg)" stroke-width="4"/></g>
+  <g><line x1="680" y1="232" x2="577" y2="232" stroke="var(--k-acc)" stroke-width="5" stroke-linecap="round" stroke-dasharray="3 11"/><polygon points="560,232 580,221 580,243" fill="var(--k-acc)"/></g>
+  <text x="610" y="208" font-size="22" text-anchor="middle" style="fill:var(--k-acc)">to the center</text>
+
+</svg>

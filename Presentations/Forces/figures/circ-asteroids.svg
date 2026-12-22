@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 244" width="1020" height="244">
+  <title>Three asteroids in a line</title>
+  <desc>Asteroid B sits between A and C. The distance from A to B is twice the distance from B to C. C has mass M and the mass of A is unknown.</desc>
+  <style>
+    svg{--fg:#F2F0E5;--muted:#B7B5AC;--line:#878580;--edge:#575653;--fill:#1C1B1A;--fill2:#343331;
+        --f-grav:#A699D0;--f-norm:#A0AF54;--f-tens:#66A0C8;--f-fric:#E8705F;--f-net:#E47DA8;
+        --k-vel:#5ABDAC;--k-acc:#DFB431;--orange:#EC8B49}
+    text{font-family:Inter,'Helvetica Neue',Helvetica,Arial,sans-serif;fill:var(--fg)}
+    .v{font-style:italic;font-weight:700} .m{fill:var(--muted)}
+  </style>
+  <g transform="translate(120 90) scale(1.35) rotate(0)"><path d="M-40 -12 L-26 -36 L4 -42 L32 -28 L42 2 L30 30 L-2 40 L-34 26 Z" fill="var(--line)" stroke="var(--fg)" stroke-width="2.2" stroke-linejoin="round"/><circle cx="-10" cy="-10" r="7" fill="var(--edge)"/><circle cx="14" cy="10" r="5" fill="var(--edge)"/></g>
+  <g transform="translate(640 90) scale(0.7) rotate(40)"><path d="M-40 -12 L-26 -36 L4 -42 L32 -28 L42 2 L30 30 L-2 40 L-34 26 Z" fill="var(--line)" stroke="var(--fg)" stroke-width="4.3" stroke-linejoin="round"/><circle cx="-10" cy="-10" r="7" fill="var(--edge)"/><circle cx="14" cy="10" r="5" fill="var(--edge)"/></g>
+  <g transform="translate(900 90) scale(0.95) rotate(110)"><path d="M-40 -12 L-26 -36 L4 -42 L32 -28 L42 2 L30 30 L-2 40 L-34 26 Z" fill="var(--line)" stroke="var(--fg)" stroke-width="3.2" stroke-linejoin="round"/><circle cx="-10" cy="-10" r="7" fill="var(--edge)"/><circle cx="14" cy="10" r="5" fill="var(--edge)"/></g>
+  <text x="120" y="176" font-size="26" text-anchor="middle" style="fill:var(--fg)">A: mass ?</text>
+  <text x="640" y="176" font-size="26" text-anchor="middle" style="fill:var(--fg)">B</text>
+  <text x="900" y="176" font-size="26" text-anchor="middle" style="fill:var(--fg)">C: mass <tspan class="v">M</tspan></text>
+  <line x1="120" y1="196" x2="120" y2="232" stroke="var(--muted)" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="640" y1="196" x2="640" y2="232" stroke="var(--muted)" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="900" y1="196" x2="900" y2="232" stroke="var(--muted)" stroke-width="2.5" stroke-linecap="round"/>
+  <g><line x1="380" y1="214" x2="135" y2="214" stroke="var(--muted)" stroke-width="3" stroke-linecap="round"/><polygon points="122,214 138,206 138,222" fill="var(--muted)"/></g>
+  <g><line x1="380" y1="214" x2="625" y2="214" stroke="var(--muted)" stroke-width="3" stroke-linecap="round"/><polygon points="638,214 622,222 622,206" fill="var(--muted)"/></g>
+  <g><line x1="770" y1="214" x2="655" y2="214" stroke="var(--muted)" stroke-width="3" stroke-linecap="round"/><polygon points="642,214 658,206 658,222" fill="var(--muted)"/></g>
+  <g><line x1="770" y1="214" x2="885" y2="214" stroke="var(--muted)" stroke-width="3" stroke-linecap="round"/><polygon points="898,214 882,222 882,206" fill="var(--muted)"/></g>
+  <rect x="352" y="196" width="56" height="36" fill="#100F0F"/><rect x="752" y="196" width="36" height="36" fill="#100F0F"/>
+  <text x="380" y="223" font-size="26" text-anchor="middle" style="fill:var(--muted)">2<tspan class="v">d</tspan></text>
+  <text x="770" y="223" font-size="26" text-anchor="middle" style="fill:var(--muted)" class="v">d</text>
+
+</svg>

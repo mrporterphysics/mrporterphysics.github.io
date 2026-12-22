@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 296" width="960" height="296">
+  <title>Universal gravitation</title>
+  <desc>Two masses pull on each other with equal and opposite gravitational forces along the line between their centers. The distance r is measured from center to center.</desc>
+  <style>
+    svg{--fg:#F2F0E5;--muted:#B7B5AC;--line:#878580;--edge:#575653;--fill:#1C1B1A;--fill2:#343331;
+        --f-grav:#A699D0;--f-norm:#A0AF54;--f-tens:#66A0C8;--f-fric:#E8705F;--f-net:#E47DA8;
+        --k-vel:#5ABDAC;--k-acc:#DFB431;--orange:#EC8B49}
+    text{font-family:Inter,'Helvetica Neue',Helvetica,Arial,sans-serif;fill:var(--fg)}
+    .v{font-style:italic;font-weight:700} .m{fill:var(--muted)}
+  </style>
+  <circle cx="170" cy="130" r="92" fill="#205EA6" stroke="var(--fg)" stroke-width="3"/><circle cx="800" cy="130" r="44" fill="var(--line)" stroke="var(--fg)" stroke-width="3"/>
+  <g><line x1="170" y1="130" x2="349" y2="130" stroke="var(--f-grav)" stroke-width="8" stroke-linecap="round"/><polygon points="370,130 346,142 346,118" fill="var(--f-grav)"/></g>
+  <g><line x1="800" y1="130" x2="621" y2="130" stroke="var(--f-grav)" stroke-width="8" stroke-linecap="round"/><polygon points="600,130 624,118 624,142" fill="var(--f-grav)"/></g>
+  <circle cx="170" cy="130" r="8" fill="var(--fg)"/>
+  <circle cx="800" cy="130" r="8" fill="var(--fg)"/>
+  <text x="372" y="112" font-size="30" text-anchor="start" class="v" style="fill:var(--f-grav)">F<tspan font-size="20" dy="7">g</tspan></text>
+  <text x="566" y="112" font-size="30" text-anchor="start" class="v" style="fill:var(--f-grav)">F<tspan font-size="20" dy="7">g</tspan></text>
+  <text x="170" y="100" font-size="30" class="v" text-anchor="middle" style="fill:var(--fg)">m<tspan font-size="19" dy="7">1</tspan></text>
+  <text x="800" y="72" font-size="30" class="v" text-anchor="middle" style="fill:var(--fg)">m<tspan font-size="19" dy="7">2</tspan></text>
+  <line x1="170" y1="240" x2="170" y2="282" stroke="var(--muted)" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="800" y1="192" x2="800" y2="282" stroke="var(--muted)" stroke-width="2.5" stroke-linecap="round"/>
+  <g><line x1="470" y1="264" x2="185" y2="264" stroke="var(--muted)" stroke-width="3" stroke-linecap="round"/><polygon points="172,264 188,256 188,272" fill="var(--muted)"/></g>
+  <g><line x1="500" y1="264" x2="785" y2="264" stroke="var(--muted)" stroke-width="3" stroke-linecap="round"/><polygon points="798,264 782,272 782,256" fill="var(--muted)"/></g>
+  <rect x="376" y="244" width="218" height="40" fill="#100F0F"/>
+  <text x="485" y="272" font-size="23" text-anchor="middle" style="fill:var(--muted)"><tspan class="v">r</tspan>, center to center</text>
+
+</svg>

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 360" width="1100" height="360">
+  <title>Three real forces that point to the center</title>
+  <desc>A car on a curve is held by friction, a bucket on a rope by tension, and the Moon by gravity. In each case the force arrow points to the center of the circle.</desc>
+  <style>
+    svg{--fg:#F2F0E5;--muted:#B7B5AC;--line:#878580;--edge:#575653;--fill:#1C1B1A;--fill2:#343331;
+        --f-grav:#A699D0;--f-norm:#A0AF54;--f-tens:#66A0C8;--f-fric:#E8705F;--f-net:#E47DA8;
+        --k-vel:#5ABDAC;--k-acc:#DFB431;--orange:#EC8B49}
+    text{font-family:Inter,'Helvetica Neue',Helvetica,Arial,sans-serif;fill:var(--fg)}
+    .v{font-style:italic;font-weight:700} .m{fill:var(--muted)}
+  </style>
+  <rect x="4" y="4" width="346" height="352" rx="18" fill="var(--fill)" stroke="var(--edge)" stroke-width="3"/>
+  <text x="177" y="336" font-size="25" text-anchor="middle" style="fill:var(--f-fric)" font-weight="700">friction</text>
+  <rect x="377" y="4" width="346" height="352" rx="18" fill="var(--fill)" stroke="var(--edge)" stroke-width="3"/>
+  <text x="550" y="336" font-size="25" text-anchor="middle" style="fill:var(--f-tens)" font-weight="700">tension</text>
+  <rect x="750" y="4" width="346" height="352" rx="18" fill="var(--fill)" stroke="var(--edge)" stroke-width="3"/>
+  <text x="923" y="336" font-size="25" text-anchor="middle" style="fill:var(--f-grav)" font-weight="700">gravity</text>
+  <path d="M47 246 A130 130 0 0 1 307 246" fill="none" stroke="var(--fill2)" stroke-width="66"/><path d="M47 246 A130 130 0 0 1 307 246" fill="none" stroke="var(--muted)" stroke-width="3" stroke-dasharray="14 12" opacity="0.6"/>
+  <g transform="translate(177 116)"><g transform="scale(0.95)" opacity="1"><rect x="-40" y="-21" width="80" height="42" rx="11" fill="var(--orange)"/><path d="M12 -15 H20 Q25 -15 25 -10 V10 Q25 15 20 15 H12 Z M-28 -14 H-20 V14 H-28 Z" fill="var(--fill)"/></g></g>
+  <g><line x1="177" y1="120" x2="177" y2="191" stroke="var(--f-fric)" stroke-width="8" stroke-linecap="round"/><polygon points="177,212 165,188 189,188" fill="var(--f-fric)"/></g>
+  <circle cx="177" cy="246" r="6" fill="var(--line)"/>
+  <text x="177" y="278" font-size="19" text-anchor="middle" style="fill:var(--muted)">center</text>
+  <text x="197" y="204" font-size="28" text-anchor="start" class="v" style="fill:var(--f-fric)">F<tspan font-size="19" dy="7">f</tspan></text>
+  <circle cx="550" cy="160" r="118" fill="none" stroke="var(--line)" stroke-width="3" stroke-dasharray="4 11" stroke-linecap="round" opacity="1"/>
+  <circle cx="550" cy="160" r="8" fill="var(--orange)"/>
+  <text x="550" y="192" font-size="19" text-anchor="middle" style="fill:var(--muted)">hand</text>
+  <line x1="550" y1="160" x2="646.7" y2="92.3" stroke="var(--muted)" stroke-width="3" stroke-linecap="round"/>
+  <g transform="translate(646.7 92.3) rotate(55)"><path d="M-20 -30 L-15 6 Q0 14 15 6 L20 -30 Z" fill="var(--orange)" stroke="var(--fg)" stroke-width="3" transform="translate(0 0)"/><ellipse cx="0" cy="-30" rx="20" ry="6" fill="var(--f-tens)"/></g>
+  <g><line x1="633.6" y1="101.5" x2="595.1" y2="128.5" stroke="var(--f-tens)" stroke-width="8" stroke-linecap="round"/><polygon points="577.9,140.5 590.6,116.9 604.4,136.6" fill="var(--f-tens)"/></g>
+  <text x="530" y="92" font-size="28" text-anchor="start" class="v" style="fill:var(--f-tens)">F<tspan font-size="19" dy="7">T</tspan></text>
+  <circle cx="923" cy="160" r="118" fill="none" stroke="var(--line)" stroke-width="3" stroke-dasharray="4 11" stroke-linecap="round" opacity="1"/>
+  <circle cx="923" cy="160" r="38" fill="#205EA6"/><path d="M901 142 Q917 130 927 142 Q925 156 911 158 Q899 156 901 142 Z M929 164 Q943 158 947 170 Q939 184 929 178 Z" fill="var(--f-norm)"/>
+  <g><line x1="1019.7" y1="92.3" x2="977.9" y2="121.6" stroke="var(--f-grav)" stroke-width="8" stroke-linecap="round"/><polygon points="960.7,133.6 973.5,110 987.2,129.7" fill="var(--f-grav)"/></g>
+  <circle cx="1019.7" cy="92.3" r="17" fill="var(--muted)"/><circle cx="1014.7" cy="88.3" r="4" fill="var(--line)"/><circle cx="1025.7" cy="97.3" r="3" fill="var(--line)"/>
+  <text x="911" y="96" font-size="28" text-anchor="start" class="v" style="fill:var(--f-grav)">F<tspan font-size="19" dy="7">g</tspan></text>
+
+</svg>
