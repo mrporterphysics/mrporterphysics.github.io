@@ -14,6 +14,35 @@ math: mathjax
 
 ---
 
+# 2026.12.23 **Earth Science**
+
+##### **❓ of the 📅**: Would you rather live where it only snows or the temperature never falls below 100 degrees? ❄️
+
+<div class ='columns'>
+
+ <div>
+
+#### 📋 Agenda
+1. [Marshmallow Catapults: build and tune](/Presentations/Marshmallow%20Catapults/talks/MarshmallowCatapults.html)
+2. [The Chimney Challenge](/Presentations/Marshmallow%20Catapults/talks/MarshmallowCatapults.html#10)
+
+</div>
+
+<div>
+
+### 🎯 Goals
+
+🥅 _Use test data to hit a target_
+
+### 📆 Upcoming
+
+- Winter break! Back Monday, January 4
+
+</div>
+</div>
+
+---
+
 # 2026.12.22 **Earth Science**
 
 ##### **❓ of the 📅**: If you could safely travel at the speed of light, where would you go first? 🚀
