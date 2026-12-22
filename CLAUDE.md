@@ -16,9 +16,9 @@ This is a Jekyll-based GitHub Pages website for Mr. Porter's Physics Classes, se
 
 ### Directory Structure
 
-- **`Daily Plan/`** - Organized by academic year (20242025/, 20232024/, etc.)
-  - `Daily Slides/` - Contains Marp-generated presentation slides (.md → .html)
-  - `images/` - Course-specific images and graphics
+- **`Daily Plan/`** - Organized by academic year; **`20262027/` is current**
+  - The agenda decks and their images sit directly in the year folder (earlier years used a `Daily Slides/` subfolder)
+  - `_config.yml` excludes older years from the published site; leave those exclusions alone
 - **`Presentations/`** - Subject-organized presentations (AP Review/, AP SHM/, Forces/, etc.)
 - **`ap-physics-quiz/`** - Standalone interactive quiz application (see existing CLAUDE.md)
 - **`Coding/`** - Student game projects and coding resources
@@ -36,7 +36,7 @@ This is a Jekyll-based GitHub Pages website for Mr. Porter's Physics Classes, se
 
 ### Adding New Content
 
-1. **Daily Agendas**: Add entries to appropriate `.md` file in `Daily Plan/YYYY2025/Daily Slides/`
+1. **Daily Agendas**: Add entries to the course's deck in `Daily Plan/20262027/` (see the table below)
 2. **New Presentations**: Create in subject-specific folder under `Presentations/`
 3. **Quiz Questions**: Edit CSV files in `ap-physics-quiz/data/`
 4. **Images/Assets**: Add to appropriate `images/` subdirectory
@@ -45,14 +45,24 @@ This is a Jekyll-based GitHub Pages website for Mr. Porter's Physics Classes, se
 Daily slides use YAML frontmatter:
 ```yaml
 ---
-title: Course Name YYYY-YYYY
+title: AP Physics 2026-2027
 marp: true
-theme: physics2024 
+theme: physicalSci
 paginate: true
-footer: Custom footer text
 math: mathjax
 ---
 ```
+
+Current decks in `Daily Plan/20262027/`:
+
+| File | Course | Theme |
+|---|---|---|
+| `APAgendas202627.md` | AP Physics, Section 1 | `physicalSci` |
+| `RPAgendas202627.md` | AP Physics, Section 2 (tagged "Regents Physics"; no Regents Physics course runs this year) | `physics-agenda` |
+| `EarthSci202627.md` | Earth Science | `lingo` |
+| `physicalScience2027.md` | Physical Science (starts Feb 2, 2027; still holds the 2026 deck) | `physicalSci` |
+
+The site links to the built `.html`, which is committed beside each `.md`. Editing the `.md` alone does not change the published page.
 
 ### Theme System
 - **Main Theme**: Flexoki-based modern theme (`css/flexoki-theme.css`)
@@ -62,7 +72,7 @@ math: mathjax
 - **Accessibility**: High contrast ratios and keyboard navigation support
 
 ### File Naming Conventions
-- Academic year format: YYYY2025 (e.g., 20242025)
+- Academic year format: both years run together (e.g., 20262027)
 - Course abbreviations: AP (AP Physics), RP (Regents Physics), EarthSci, etc.
 - Date format in slides: YYYY.MM.DD
 
@@ -77,7 +87,7 @@ math: mathjax
 ## Common Tasks
 
 ### Adding a New Daily Agenda Entry
-Edit the appropriate `.md` file in `Daily Plan/20242025/Daily Slides/` and add using the established format with date headers and agenda items.
+Edit the course's `.md` file in `Daily Plan/20262027/`. Newest day goes first, right after the title slide, in the format of the existing slides.
 
 ### Creating New Presentations
 1. Create new folder under `Presentations/` if needed

@@ -14,6 +14,34 @@ math: mathjax
 
 ---
 
+# 2026.12.22 **Earth Science**
+
+##### **❓ of the 📅**: If you could safely travel at the speed of light, where would you go first? 🚀
+
+<div class ='columns'>
+
+ <div>
+
+#### 📋 Agenda
+1. Practice Clusters (Regents Type questions)
+
+</div>
+
+<div>
+
+### 🎯 Goals
+
+🥅 _Practice applying Earth's history_
+
+### 📆 Upcoming
+
+- 
+
+</div>
+</div>
+
+---
+
 # 2026.12.21 **Earth Science**
 
 ##### **❓ of the 📅**: If you could experience life as any non-human organism for a day, what would you choose? 🦖

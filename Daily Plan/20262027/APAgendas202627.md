@@ -18,6 +18,54 @@ math: mathjax
 <!--- class: christmas--->
 
 
+<div class='do-now'> 
+ 
+ <div> 
+
+###### 2026.12.23 **AP Physics** Do Now
+
+Block A (2.0 kg) sits on a table and is tied over a light, frictionless pulley to block B (1.5 kg). The coefficient of kinetic friction between block A and the table is $\mu_k = 0.25$. The system is released from rest. Use $g = 10$ m/s².
+
+![center w:620](../../assets/screenshots/2012-APB-Q1-half-atwood.png)
+
+1. Calculate the acceleration of block B as it falls.
+2. Calculate the tension in the string.
+
+ </div> 
+
+ </div>
+
+---
+
+# 2026.12.22 **AP Physics**
+
+##### **❓ of the 📅**: If you could safely travel at the speed of light, where would you go first? 🚀
+
+<div class ='columns'>
+
+ <div>
+
+#### 📋 Agenda
+1. Quiz
+2. Finished worked examples in accelerating systems packet
+
+</div>
+
+<div>
+
+### 🎯 Goals
+
+🥅 _Apply Newton's Laws_
+
+### 📆 Upcoming
+
+- 
+
+</div>
+</div>
+
+---
+
 # 2026.12.21 **AP Physics**
 
 ##### **❓ of the 📅**: If you could experience life as any non-human organism for a day, what would you choose? 🦖
