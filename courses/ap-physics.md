@@ -43,7 +43,7 @@ College-level physics course focusing on mechanics, energy, momentum, rotation, 
 - [Linear Dynamics](/Presentations/Forces/talks/Dynamics2024.html)
 
 ### Unit 3: Circular Motion & Gravitation
-- [Circular Motion](/Presentations/Circular Motion/talks/CircularMotion2024-25.html)
+- [Circular Motion](/Presentations/Forces/talks/CircularMotion2026-27.html)
 
 ### Unit 4: Energy
 - [Energy Presentation](/Presentations/APETM/talks/APEnergy2025.html)

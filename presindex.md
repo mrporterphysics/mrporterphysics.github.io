@@ -12,7 +12,7 @@ title: Class Presentations
   - [Momentum](/mrporterphysics.github.io/Presentations/Momentum/talks/APmomentum2026.html) -->
   <!-- - [Linear Dynamics](/mrporterphysics.github.io/Presentations/Forces/talks/Dynamics2024.html)
   - [2D Motion](/mrporterphysics.github.io/Presentations/APCAPM/talks/twoDMotion.html)
-  - [Circular Motion](/mrporterphysics.github.io/Presentations/Circular%20Motion/talks/CircularMotion2024-25.html)
+  - [Circular Motion](/Presentations/Forces/talks/CircularMotion2026-27.html)
 
   - [Rotation](/mrporterphysics.github.io/Presentations/AP%20Rotation%20Representation/talks/Rotation2025.html)
   - [Oscillation](/mrporterphysics.github.io/Presentations/AP%20SHM/talks/SHM2025.html)

@@ -72,7 +72,7 @@ description: Complete collection of lecture slides and content presentations org
   <h3 class="card-title">Circular Motion</h3>
   <p class="card-description">Centripetal acceleration, uniform circular motion, and gravitational forces</p>
   <div class="card-links">
-    <a href="/Presentations/Circular Motion/talks/CircularMotion2024-25.html" class="card-link">→ View Slides</a>
+    <a href="/Presentations/Forces/talks/CircularMotion2026-27.html" class="card-link">→ View Slides</a>
   </div>
 </div>
 
