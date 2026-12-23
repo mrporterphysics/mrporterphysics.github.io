@@ -55,14 +55,14 @@ h1 { font-size: 62px; padding: 20px 28px 24px; display: inline-block; line-heigh
 
 <h1 class="box">Land a marshmallow<br>in the chimney</h1>
 <img class="range" src="../figures/range.svg" alt="A catapult at a line on the floor, with three houses in a row. Each house is a cup standing on a paper plate.">
-<p class="say">5 shots per team,<br>end of class</p>
+<p class="say">2 rounds of 3 shots.<br>Hit all 3 houses: +10</p>
 <div class="lab box n u" style="left:552px">1 m</div>
 <div class="lab box n u" style="left:824px">2 m</div>
 <div class="lab box n u" style="left:1096px">3 m</div>
 
 <!--
 Show the target first so every choice they make has a reason. Point at the real houses on the floor.
-Plate = roof, cup = chimney. If you move the houses, change the distances here and on the challenge slide.
+Plate = roof, cup = chimney. Say the bonus now: hitting all three is worth 10 extra, so teams should tune for every house, not just one. If you move the houses, change the distances here and on the challenge slide.
 -->
 
 ---
@@ -242,20 +242,24 @@ Use these three minutes to set out the houses and clear the practice lanes.
 <!-- _class: red -->
 <style scoped>
 .head { margin-bottom: 26px; }
-.head h1 { font-size: 54px; }
+.head h1 { font-size: 45px; white-space: nowrap; }
 .scene { position: absolute; left: 50px; top: 160px; width: 1168px; height: 340px; }
 .scene img { position: absolute; left: 105px; top: 2px; width: 940px; }
 .pt { position: absolute; top: 443px; transform: translateX(-50%); font-size: 24px; padding: 6px 12px 8px; border-width: 5px; box-shadow: 5px 5px 0 #000; white-space: nowrap; }
+.bonus { position: absolute; right: 76px; top: 175px; width: 316px; padding: 9px 18px 11px; transform: rotate(2deg); box-shadow: 8px 8px 0 #000; }
+.bonus .n { font-size: 32px; color: #fff; }
+.bonus p { font-size: 24px; line-height: 1.1; margin-top: 3px; font-weight: 900; }
 .how { position: absolute; left: 50px; right: 62px; top: 534px; display: grid; grid-template-columns: 1fr 1.05fr 1fr; gap: 26px; }
 .how p { padding: 13px 18px 15px; font-size: 25px; line-height: 1.16; }
 .how b { font-weight: 900; }
 </style>
 
-<div class="head"><h1 class="box">The chimney challenge</h1><span class="n box g" style="color:#fff">5 shots</span></div>
+<div class="head"><h1 class="box">The chimney challenge</h1><span class="n box g" style="color:#fff; font-size:30px; padding:17px 18px 19px">2 rounds of 3 shots</span></div>
 <div class="box ice scene"><img src="../figures/range.svg" alt="A catapult at the line and three houses in a row"></div>
 <div class="pt n u box" style="left:562px">1 m: 1 pt</div>
 <div class="pt n u box" style="left:775px">2 m: 2 pts</div>
 <div class="pt n u box" style="left:988px">3 m: 3 pts</div>
+<div class="box g bonus"><span class="n">Bonus +10</span><p>Hit all 3 houses in your 6 shots.</p></div>
 <div class="how">
 <p class="box"><b>Call your house</b> before every shot. Wrong house scores 0.</p>
 <p class="box"><b>Hit the roof</b> to score its points. First landing counts.</p>
@@ -263,9 +267,12 @@ Use these three minutes to set out the houses and clear the practice lanes.
 </div>
 
 <!--
-One team at a time, about two minutes each. Everyone else counts down.
+Every team shoots Round 1 before anyone starts Round 2. Keep each turn to about 90 seconds, with the next team loaded and ready.
+Between rounds, teams use Round 1 to adjust their settings.
+Bonus: 10 extra points for hitting each house at least once across both rounds. Once per team.
+Good strategy: go for a house you have not hit yet, until you have all three.
 Tie: one shot each at House 3, closest landing wins.
-Only two teams? Run it twice and add the scores.
+Short on time? Stop after Round 1. Only two teams? Add a third round.
 -->
 
 ---
